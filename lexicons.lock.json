@@ -4249,7 +4249,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.defs": {
-        "cid": "bafyreifhsyp4karv6w64zxy6obar2pbjngyzzvqcr3kfsd7hzcwtewlbky",
+        "cid": "bafyreiahmgyehifw3osbk6trlgaw2ls7k3emnali2iazowcqrdkwvk7vrm",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.dismissInvite": {
@@ -7026,6 +7026,10 @@
         "cid": "bafyreih6xy53edx72swj7trkpzz3zjvh7z5oghd4gr4g55u7tbamqm46mu",
         "did": "did:plc:crwol3wvv2w2lvvognhvd5cm"
       },
+      "at.postgame.ballot": {
+        "cid": "bafyreidfst5lgobdfv7u6kwy5iwhr3artgk66dadsjpgtvchmvh7g2yedi",
+        "did": "did:plc:crwol3wvv2w2lvvognhvd5cm"
+      },
       "at.postgame.follow": {
         "cid": "bafyreigb2ocp2laztobd423micbkxdnn5l75utu5ib32ley7uawyq3hgmy",
         "did": "did:plc:crwol3wvv2w2lvvognhvd5cm"
@@ -7047,7 +7051,7 @@
         "did": "did:plc:crwol3wvv2w2lvvognhvd5cm"
       },
       "at.postgame.settings": {
-        "cid": "bafyreibbjwyjth7ug4doon73eyz2rgtdususio6tq7lgsv6bbjxpmy6mk4",
+        "cid": "bafyreieoh7rbsouzljxair25242izqdtqwmtse24yqb6g4cy3jq7oit4i4",
         "did": "did:plc:crwol3wvv2w2lvvognhvd5cm"
       }
     },
@@ -7082,6 +7086,10 @@
       },
       "com.professorbutts.sports.contest": {
         "cid": "bafyreidt5ap4ukvivlwgiju7f53lde6vduzmp3yitmvoszhdlfcwcdlzam",
+        "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
+      },
+      "com.professorbutts.sports.coverage": {
+        "cid": "bafyreig6iwtjllh6j2zt43uhcbto7zl2dq5dlvdvrxflr3bcgchxqmzn5q",
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.defs": {
@@ -7363,7 +7371,7 @@
     },
     "rocksky.app": {
       "app.rocksky.actor.defs": {
-        "cid": "bafyreiedi5hhpswetkeaw2nykokgdbbutfnicgn5pt4amxh7d7o54gwvly",
+        "cid": "bafyreiesu4f7yhypf7ab6einx73v6labomepjrt4luiylwjqe6yonezu6u",
         "did": "did:plc:vegqomyce4ssoqs7zwqvgqty"
       },
       "app.rocksky.actor.getActorAlbums": {
@@ -10770,7 +10778,9 @@
       }
     }
   },
-  "unreachable": [],
+  "unreachable": [
+    "podping.at"
+  ],
   "unresolved": [
     "app.rocksky.mirror.defs",
     "app.rocksky.song.defs.songViewBasic",
@@ -10820,7 +10830,7 @@
     "gainforest.app": "2026-11-13",
     "gamesgamesgamesgames.games": "2026-11-16",
     "gamethesky.com": "2026-11-13",
-    "grain.social": "2026-11-28",
+    "grain.social": "2026-11-29",
     "hypercerts.org": "2026-11-17",
     "jgs.me": "2026-11-13",
     "keytrace.dev": "2026-11-13",
@@ -10845,13 +10855,13 @@
     "pinkleap.social": "2026-11-13",
     "plyr.fm": "2026-11-13",
     "podping.at": "2026-11-13",
-    "postgame.at": "2026-11-13",
-    "professorbutts.com": "2026-11-28",
+    "postgame.at": "2026-11-29",
+    "professorbutts.com": "2026-11-29",
     "publicdomainrelay.com": "2026-11-13",
     "pythonplayer123.dev": "2026-11-13",
     "rcape.org": "2026-11-13",
     "release.software": "2026-11-13",
-    "rocksky.app": "2026-11-13",
+    "rocksky.app": "2026-11-29",
     "rpg.actor": "2026-11-13",
     "sensorthings.dev": "2026-11-13",
     "sequential.work": "2026-11-17",

@@ -1,6 +1,6 @@
 # Supported services
 
-2576 of 2640 lexicons are packaged. Another 16 ship with the SDK itself.
+2578 of 2642 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -72,13 +72,13 @@
 | `pinkleap.social` | Full | 5 of 5 | 5 | 0 | 0 |  |  |
 | `plyr.fm` | Partial | 8 of 12 | 4 | 0 | 0 | 4 |  |
 | `podping.at` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
-| `postgame.at` | Full | 7 of 7 | 7 | 0 | 0 |  |  |
-| `professorbutts.com` | Full | 24 of 24 | 21 | 0 | 0 |  |  |
+| `postgame.at` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
+| `professorbutts.com` | Full | 25 of 25 | 22 | 0 | 0 |  |  |
 | `publicdomainrelay.com` | Partial | 38 of 38 | 25 | 1 | 11 |  | 11 |
 | `pythonplayer123.dev` | Full | 5 of 5 | 5 | 0 | 0 |  |  |
 | `rcape.org` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
 | `release.software` | Full | 5 of 5 | 4 | 0 | 0 |  |  |
-| `rocksky.app` | Partial | 83 of 83 | 15 | 40 | 15 | 2 | 7 |
+| `rocksky.app` | Partial | 83 of 83 | 15 | 40 | 15 | 2 | 6 |
 | `rpg.actor` | Full | 5 of 5 | 4 | 0 | 0 |  |  |
 | `sensorthings.dev` | Full | 11 of 11 | 10 | 0 | 0 |  |  |
 | `sequential.work` | Full | 17 of 17 | 12 | 0 | 0 |  |  |

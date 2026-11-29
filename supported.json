@@ -1098,11 +1098,11 @@
     {
       "domain": "postgame.at",
       "status": "full",
-      "lexicons": 7,
-      "generated": 7,
+      "lexicons": 8,
+      "generated": 8,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 7,
+        "record": 8,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -1114,11 +1114,11 @@
     {
       "domain": "professorbutts.com",
       "status": "full",
-      "lexicons": 24,
-      "generated": 24,
+      "lexicons": 25,
+      "generated": 25,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 21,
+        "record": 22,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -1221,7 +1221,6 @@
         "app.rocksky.mirror.putMirrorSource"
       ],
       "weakened_lexicons": [
-        "app.rocksky.actor.status",
         "app.rocksky.album.defs",
         "app.rocksky.artist.getArtistRecentListeners",
         "app.rocksky.feed.getStories",
@@ -1901,7 +1900,6 @@
     "Unresolved reference 'lex:social.colibri.richtext.facet#role' in social.colibri.richtext.facet: 'lex:social.colibri.richtext.facet#role' is not a reference.",
     "Unresolved reference 'lex:social.colibri.richtext.facet#link' in social.colibri.richtext.facet: 'lex:social.colibri.richtext.facet#link' is not a reference.",
     "Unresolved reference 'lex:social.colibri.richtext.facet#time' in social.colibri.richtext.facet: 'lex:social.colibri.richtext.facet#time' is not a reference.",
-    "Unresolved reference 'app.rocksky.actor.defs#trackView' in app.rocksky.actor.status: 'app.rocksky.actor.defs#trackView' names a definition that 'app.rocksky.actor.defs' does not have.",
     "Unresolved reference 'at.atpcraft.player.defs#endorsement' in at.atpcraft.player.skin: 'at.atpcraft.player.defs#endorsement' names a definition that 'at.atpcraft.player.defs' does not have.",
     "Unresolved reference 'network.attested.signature#signatures' in com.fedproxy.temp.xrpc.registration: 'network.attested.signature' (model 'Signatures') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
     "Unresolved reference 'network.attested.signature#signatures' in com.publicdomainrelay.temp.market.accept: 'network.attested.signature' (model 'Signatures') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",

@@ -1,6 +1,56 @@
 {
   "id": "app.rocksky.actor.defs",
   "defs": {
+    "trackView": {
+      "type": "object",
+      "required": [
+        "name",
+        "artist"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 512,
+          "minLength": 1,
+          "description": "The name of the track."
+        },
+        "album": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "The album name."
+        },
+        "artist": {
+          "type": "string",
+          "maxLength": 256,
+          "minLength": 1,
+          "description": "The primary artist name."
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Music service source, e.g. 'spotify' or 'listenbrainz'."
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Track duration in milliseconds."
+        },
+        "trackNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The track's position within its album, if known (>= 1)."
+        },
+        "albumCoverUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the album cover image."
+        },
+        "recordingMbId": {
+          "type": "string",
+          "description": "MusicBrainz recording ID, if available."
+        }
+      }
+    },
     "artistViewBasic": {
       "type": "object",
       "properties": {
@@ -13,9 +63,6 @@
         },
         "name": {
           "type": "string"
-        },
-        "weight": {
-          "type": "integer"
         },
         "picture": {
           "type": "string",
@@ -31,6 +78,10 @@
     },
     "profileViewBasic": {
       "type": "object",
+      "nullable": [
+        "avatar",
+        "displayName"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -73,7 +124,6 @@
         },
         "avatar": {
           "type": "string",
-          "format": "uri",
           "description": "The URL of the actor's avatar image."
         },
         "handle": {
@@ -84,10 +134,6 @@
         },
         "displayName": {
           "type": "string"
-        },
-        "similarityScore": {
-          "type": "integer",
-          "description": "The similarity score with the actor."
         },
         "sharedArtistsCount": {
           "type": "integer",
@@ -143,6 +189,13 @@
         "displayName": {
           "type": "string",
           "description": "The display name of the actor."
+        },
+        "spotifyUser": {
+          "ref": "app.rocksky.actor.defs#responseSpotifyUserView",
+          "type": "ref"
+        },
+        "spotifyConnected": {
+          "type": "boolean"
         }
       }
     },
@@ -167,15 +220,43 @@
             "type": "string"
           }
         },
-        "compatibilityPercentage": {
-          "type": "integer"
-        },
         "topSharedDetailedArtists": {
           "type": "array",
           "items": {
             "ref": "app.rocksky.actor.defs#artistViewBasic",
             "type": "ref"
           }
+        }
+      }
+    },
+    "responseSpotifyUserView": {
+      "type": "object",
+      "nullable": [
+        "xataVersion",
+        "userId",
+        "spotifyAppId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        },
+        "isBetaUser": {
+          "type": "boolean"
+        },
+        "xataVersion": {
+          "type": "integer"
+        },
+        "spotifyAppId": {
+          "type": "string"
         }
       }
     }

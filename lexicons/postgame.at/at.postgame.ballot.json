@@ -1,0 +1,50 @@
+{
+  "id": "at.postgame.ballot",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "award",
+          "round",
+          "sealed",
+          "createdAt"
+        ],
+        "properties": {
+          "award": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Which award the ballot is for. For (Post)game of the Year, the year: `2026`."
+          },
+          "round": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "The voting round: `nominate` picks finalists from the longlist, `final` ranks the finalists.",
+            "knownValues": [
+              "nominate",
+              "final"
+            ]
+          },
+          "sealed": {
+            "type": "string",
+            "maxLength": 8192,
+            "description": "The picks, encrypted: `v1.{keyId}.{wrappedKey}.{iv}.{ciphertext}`, base64url parts. An AES-256-GCM key encrypts the picks and is itself encrypted with the award's RSA-OAEP (SHA-256) public key."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "A ballot in a postgame award vote, such as (Post)game of the Year. One record per voting round, keyed `{award}-{round}` (e.g. `2026-nominate`), so voting again replaces it. The picks are sealed to postgame's award key so running totals stay hidden until the winners are announced; postgame opens them when counting."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
