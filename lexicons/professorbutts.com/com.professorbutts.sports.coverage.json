@@ -1,0 +1,142 @@
+{
+  "id": "com.professorbutts.sports.coverage",
+  "defs": {
+    "line": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "Over/under, e.g. '53.5'."
+        },
+        "spread": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "Points the favorite gives, e.g. '17' or '23.5'."
+        },
+        "favorite": {
+          "type": "string",
+          "knownValues": [
+            "home",
+            "away",
+            "even"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "description": "Betting line. Numbers are decimal text because atproto has no float type."
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "kind",
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 1024
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 32,
+          "knownValues": [
+            "gameThread",
+            "postgameThread",
+            "preview",
+            "watch",
+            "highlights"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 640,
+          "maxGraphemes": 64
+        }
+      }
+    },
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "game",
+          "updatedAt"
+        ],
+        "properties": {
+          "game": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The com.professorbutts.sports.game record this covers. Not a strongRef: game records are updated in place."
+          },
+          "line": {
+            "ref": "#line",
+            "type": "ref"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32,
+              "knownValues": [
+                "ranked",
+                "upset",
+                "upsetWatch",
+                "nailbiter",
+                "shootout",
+                "shutout",
+                "overtime",
+                "slugfest",
+                "bigPoints",
+                "exhibition"
+              ]
+            },
+            "maxLength": 8,
+            "description": "Short community tags for the game."
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "ref": "#link",
+              "type": "ref"
+            },
+            "maxLength": 8
+          },
+          "source": {
+            "type": "string",
+            "format": "uri",
+            "description": "Where this coverage came from."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "broadcasts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "maxLength": 4,
+            "description": "TV or streaming networks, e.g. 'Fox', 'ESPN+'."
+          },
+          "attribution": {
+            "type": "string",
+            "maxLength": 640,
+            "description": "Credit line viewers should show, e.g. 'r/CFB scoreboard · data by CollegeFootballData.com'.",
+            "maxGraphemes": 128
+          }
+        }
+      },
+      "description": "Record key is the game's record key, e.g. 'cfb-401856876'."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "Extra coverage for one game that the score itself doesn't carry: discussion threads, broadcast networks, the betting line and community tags. Sits next to a com.professorbutts.sports.game record."
+}

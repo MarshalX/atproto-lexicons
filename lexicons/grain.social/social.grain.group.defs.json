@@ -677,6 +677,11 @@
           "description": "The viewer is a member of this group, as its host says.",
           "type": "boolean"
         },
+        "membersOnlyUrl": {
+          "description": "Where an admin makes the group's galleries members-only, while they are public: grain-serve's start of an approval at the group's host that makes the group's pool (social.grain.group.pool) and connects Grain again to read it. For a viewer holding group.configure; the host makes the pool only for those whose roles may make spaces.",
+          "format": "uri",
+          "type": "string"
+        },
         "pending": {
           "description": "The viewer's request to join waits.",
           "type": "boolean"

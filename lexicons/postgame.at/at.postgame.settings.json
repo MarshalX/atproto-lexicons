@@ -104,6 +104,10 @@
             "type": "string",
             "maxLength": 64
           },
+          "showInCommunity": {
+            "type": "boolean",
+            "description": "Set to false to leave this account out of postgame's Community page. Absent means the account can appear there."
+          },
           "streamPlaceHandle": {
             "type": "string",
             "maxLength": 64
