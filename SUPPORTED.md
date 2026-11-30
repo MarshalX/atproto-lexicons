@@ -1,6 +1,6 @@
 # Supported services
 
-2578 of 2642 lexicons are packaged. Another 16 ship with the SDK itself.
+2579 of 2643 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -34,7 +34,7 @@
 | `cocore.dev` | Partial | 40 of 40 | 14 | 17 | 7 |  | 9 |
 | `colibri.social` | Partial | 223 of 231 | 40 | 61 | 93 | 10 | 17 |
 | `cosmik.network` | Partial | 8 of 10 | 6 | 0 | 0 | 2 |  |
-| `coves.social` | Full | 78 of 78 | 15 | 27 | 23 |  |  |
+| `coves.social` | Full | 79 of 79 | 15 | 28 | 23 |  |  |
 | `craftsky.social` | Full | 18 of 18 | 6 | 0 | 0 |  |  |
 | `currents.is` | Full | 23 of 23 | 5 | 14 | 0 |  |  |
 | `dailygame.space` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
