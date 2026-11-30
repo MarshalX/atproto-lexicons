@@ -14,6 +14,14 @@
           "type": "string",
           "description": "The copied message body."
         },
+        "embeds": {
+          "type": "array",
+          "items": {
+            "ref": "social.colibri.beta.embed.defs#linkEmbed",
+            "type": "ref"
+          },
+          "description": "Resolved link previews for the links in the copied body."
+        },
         "facets": {
           "type": "array",
           "items": {

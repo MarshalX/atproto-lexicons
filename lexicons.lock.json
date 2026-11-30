@@ -1423,7 +1423,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.defs": {
-        "cid": "bafyreie3gdpmymj5ovis7lvpma74edgliragqboja4lzdkisey273udxrm",
+        "cid": "bafyreididqoxyg33f4m5uqswkthjjclzamgeah47b3ei7xwr3angunuk7y",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.delete": {
@@ -2116,6 +2116,10 @@
       },
       "social.coves.actor.getComments": {
         "cid": "bafyreidxbpaeoq4s75zc5e7lr55q4ctejud66zplxdu5lrwqk5o2hiw3je",
+        "did": "did:web:coves.social"
+      },
+      "social.coves.actor.getLikes": {
+        "cid": "bafyreiar3r4mu7koywho2ebfuddvtga77dlzdehaw7ipfljpdvvbyoqpce",
         "did": "did:web:coves.social"
       },
       "social.coves.actor.getPosts": {
@@ -6347,7 +6351,7 @@
         "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
       },
       "net.olamaelcu.livtet.biblio.actor.profile": {
-        "cid": "bafyreigeyzsvo3n4auk7o6rbvwd35hoslkdment2n6lxb4ophaxonmv3pe",
+        "cid": "bafyreibbrwshpnkvmuhdkv7tqvrdgdwdrbupflrqxiitxvjagwub3a54pi",
         "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
       },
       "net.olamaelcu.livtet.biblio.bookClub": {
@@ -10778,9 +10782,7 @@
       }
     }
   },
-  "unreachable": [
-    "podping.at"
-  ],
+  "unreachable": [],
   "unresolved": [
     "app.rocksky.mirror.defs",
     "app.rocksky.song.defs.songViewBasic",
@@ -10815,9 +10817,9 @@
     "certified.app": "2026-11-13",
     "chavatar.app": "2026-11-13",
     "cocore.dev": "2026-11-13",
-    "colibri.social": "2026-11-27",
+    "colibri.social": "2026-11-30",
     "cosmik.network": "2026-11-13",
-    "coves.social": "2026-11-22",
+    "coves.social": "2026-11-30",
     "craftsky.social": "2026-11-13",
     "currents.is": "2026-11-13",
     "dailygame.space": "2026-11-20",
@@ -10849,7 +10851,7 @@
     "nahdig.com": "2026-11-13",
     "nerdballot.com": "2026-11-13",
     "offprint.app": "2026-11-13",
-    "olamaelcu.net": "2026-11-27",
+    "olamaelcu.net": "2026-11-30",
     "opnshelf.xyz": "2026-11-13",
     "pckt.blog": "2026-11-13",
     "pinkleap.social": "2026-11-13",

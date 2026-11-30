@@ -449,12 +449,12 @@
     {
       "domain": "coves.social",
       "status": "full",
-      "lexicons": 78,
-      "generated": 78,
+      "lexicons": 79,
+      "generated": 79,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 15,
-        "query": 27,
+        "query": 28,
         "procedure": 23,
         "subscription": 0
       },

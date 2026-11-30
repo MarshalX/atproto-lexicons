@@ -59,6 +59,16 @@
             "description": "When true, new and edited notes are mirrored to the reader's repo as readingProgress annotation records.",
             "type": "boolean"
           },
+          "readingPresence": {
+            "default": "off",
+            "description": "Who may see that this reader is reading a book right now. Absent means off. `connections` = readers who share a companion read, a reading list or club, or a mutual follow; `public` = any opted-in reader of the same book.",
+            "knownValues": [
+              "off",
+              "connections",
+              "public"
+            ],
+            "type": "string"
+          },
           "shareWeeklyReport": {
             "default": false,
             "description": "When true, each weekly report and its card are published at /weekly/<did>/<start>; absent means private.",
