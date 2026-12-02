@@ -1,0 +1,61 @@
+{
+  "id": "com.professorbutts.sports.spoilers",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "mode",
+          "updatedAt"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "off: show scores. myTeams: cover posts about games your teams play (your com.professorbutts.sports.list#favorites list). all: cover every game.",
+            "knownValues": [
+              "off",
+              "myTeams",
+              "all"
+            ]
+          },
+          "games": {
+            "type": "array",
+            "items": {
+              "ref": "#gameSetting",
+              "type": "ref"
+            },
+            "maxLength": 200,
+            "description": "Exceptions to mode, one per game."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "A person's spoiler settings for sports posts: which games' scores apps should cover (using the score spoiler labels). One per account."
+    },
+    "gameSetting": {
+      "type": "object",
+      "required": [
+        "game",
+        "cover"
+      ],
+      "properties": {
+        "game": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "The com.professorbutts.sports.game record."
+        },
+        "cover": {
+          "type": "boolean",
+          "description": "true: cover this game's spoilers even when mode wouldn't; false: show them even when it would."
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

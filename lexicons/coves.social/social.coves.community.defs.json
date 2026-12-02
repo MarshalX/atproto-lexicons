@@ -4,6 +4,14 @@
     "viewerState": {
       "type": "object",
       "properties": {
+        "role": {
+          "type": "string",
+          "description": "The viewer's usable role in this community. Absent when the viewer holds no role, the role is suspended, or this instance does not host the community. Instance admin status is not a role.",
+          "knownValues": [
+            "owner",
+            "moderator"
+          ]
+        },
         "banUri": {
           "type": "string",
           "format": "at-uri",
@@ -25,9 +33,24 @@
           "type": "boolean",
           "description": "Whether the viewer created this community"
         },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the viewer has pinned this community as a favorite. Present only when subscribed."
+        },
+        "banReason": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "Reason given in the ban record if the viewer is banned and the record states one",
+          "maxGraphemes": 2000
+        },
         "moderator": {
           "type": "boolean",
           "description": "Whether the viewer is a moderator of this community"
+        },
+        "invitation": {
+          "ref": "#viewerInvitation",
+          "type": "ref",
+          "description": "The viewer's pending invitation to a role in this community. Absent when the viewer has none; never served to anyone but the invitee."
         },
         "reputation": {
           "type": "integer",
@@ -37,10 +60,36 @@
           "type": "boolean",
           "description": "Whether the viewer is subscribed to this community"
         },
+        "banExpiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the viewer's ban ends. Omitted for a permanent ban."
+        },
         "subscriptionUri": {
           "type": "string",
           "format": "at-uri",
           "description": "AT-URI of the viewer's subscription record if subscribed"
+        },
+        "contentVisibility": {
+          "type": "integer",
+          "maximum": 5,
+          "minimum": 1,
+          "description": "The viewer's contentVisibility setting for this community (1=only best content, 5=all content). Present only when subscribed."
+        },
+        "communityModeration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "ban-account",
+              "unban-account",
+              "grant-role",
+              "remove-role",
+              "transfer-ownership"
+            ]
+          },
+          "description": "Community moderation actions the viewer may take on this community. A moderator may ban-account and unban-account; the owner, or an instance admin acting for the community, may also grant-role, remove-role and transfer-ownership (the modlog action tokens). Omitted when there are none."
         }
       },
       "description": "The viewing user's relationship to this community"
@@ -88,9 +137,19 @@
               "type": "boolean",
               "description": "Whether the viewer blocks this community from aggregate feeds"
             },
+            "favorite": {
+              "type": "boolean",
+              "description": "Whether the viewer has pinned this community as a favorite. Present only when subscribed."
+            },
             "subscribed": {
               "type": "boolean",
               "description": "Whether the viewer is subscribed"
+            },
+            "contentVisibility": {
+              "type": "integer",
+              "maximum": 5,
+              "minimum": 1,
+              "description": "The viewer's contentVisibility setting for this community (1=only best content, 5=all content). Present only when subscribed."
             }
           },
           "description": "Simplified viewer state for list views"
@@ -184,6 +243,90 @@
       },
       "description": "Aggregated statistics for a community"
     },
+    "invitationView": {
+      "type": "object",
+      "required": [
+        "id",
+        "community",
+        "subject",
+        "role",
+        "inviter",
+        "createdAt",
+        "expiresAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "ID of the invitation"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The role the invitation offers",
+          "knownValues": [
+            "owner",
+            "moderator"
+          ]
+        },
+        "inviter": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the account that made the invitation: the owner, or an instance admin"
+        },
+        "subject": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the invited account"
+        },
+        "community": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the community"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the invitation was made"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the invitation lapses, 14 days after createdAt"
+        }
+      },
+      "description": "An invitation to a role in a community. Invitations are AppView state, not records; only the community's owner, instance admins and the invitee see them."
+    },
+    "viewerInvitation": {
+      "type": "object",
+      "required": [
+        "id",
+        "role",
+        "expiresAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "ID of the invitation, which acceptInvitation and declineInvitation take"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The role the invitation offers",
+          "knownValues": [
+            "owner",
+            "moderator"
+          ]
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the invitation lapses, 14 days after it was made"
+        }
+      },
+      "description": "The viewer's pending invitation to a role in a community."
+    },
     "communityViewDetailed": {
       "type": "object",
       "required": [
@@ -225,6 +368,13 @@
           "type": "string",
           "maxLength": 253,
           "description": "Instance this community actually lives on (hostname only, e.g. lemmy.world). Validated by the AppView at index time."
+        },
+        "status": {
+          "type": "string",
+          "description": "Absent for a live community. 'removed' while the instance has removed the community: displayName, description, descriptionFacets, avatar and banner are withheld.",
+          "knownValues": [
+            "removed"
+          ]
         },
         "viewer": {
           "ref": "#viewerState",

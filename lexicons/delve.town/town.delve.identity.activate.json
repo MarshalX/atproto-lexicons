@@ -1,0 +1,81 @@
+{
+  "id": "town.delve.identity.activate",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "expectedRevision",
+            "expectedCommit"
+          ],
+          "properties": {
+            "profileChoice": {
+              "enum": [
+                "shared",
+                "empty"
+              ],
+              "type": "string",
+              "description": "Deprecated compatibility input. Ignored: graph transition does not select profile presentation."
+            },
+            "expectedCommit": {
+              "type": "string",
+              "format": "cid"
+            },
+            "expectedRevision": {
+              "type": "string",
+              "format": "tid"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "SnapshotChanged"
+        },
+        {
+          "name": "SnapshotInvalid"
+        },
+        {
+          "name": "SnapshotUnavailable"
+        },
+        {
+          "name": "ConversionIncomplete"
+        },
+        {
+          "name": "ProfileChoiceChanged"
+        },
+        {
+          "name": "UnsupportedIndexer"
+        },
+        {
+          "name": "MembershipRequired"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "activated"
+          ],
+          "properties": {
+            "revision": {
+              "type": "string",
+              "format": "tid"
+            },
+            "activated": {
+              "type": "boolean",
+              "description": "Legacy graph transition has been verified. This does not certify repository cleanup: clients must conditionally retire remaining legacy Follow/Block records."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Account-bound legacy graph transition. Verifies the current signed repository without selecting or copying profile presentation."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -2,8 +2,8 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "Everything a Grain app does as an account: write and delete Grain's records in its repository, and call Grain's methods at the service the include names (`include:social.grain.authFull?aud=did:web:grain.social%23grain_appview`). Grows as Grain does: a collection or method added here reaches signed-in accounts as their tokens are refreshed.",
-      "detail": "Post, edit and delete your galleries, photos, stories, comments, favorites, follows, blocks and profile on Grain, and use Grain as you",
+      "description": "Everything a Grain app does as an account: write and delete Grain's records in its repository and in its own repo of each group's pool it is in, and call Grain's methods at the service the include names (`include:social.grain.authFull?aud=did:web:grain.social%23grain_appview`). Grows as Grain does: a collection or method added here reaches signed-in accounts as their tokens are refreshed.",
+      "detail": "Post, edit and delete your galleries, photos, stories, comments, favorites, follows, blocks and profile on Grain and in your groups, and use Grain as you",
       "permissions": [
         {
           "collection": [
@@ -20,6 +20,25 @@
             "social.grain.story"
           ],
           "resource": "repo",
+          "type": "permission"
+        },
+        {
+          "action": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "authority": "*",
+          "collection": [
+            "social.grain.comment",
+            "social.grain.favorite",
+            "social.grain.gallery",
+            "social.grain.gallery.item",
+            "social.grain.photo",
+            "social.grain.photo.exif"
+          ],
+          "resource": "space",
+          "spaceType": "social.grain.group.pool",
           "type": "permission"
         },
         {
@@ -56,6 +75,7 @@
             "social.grain.group.getRules",
             "social.grain.group.listGroups",
             "social.grain.group.muteGroup",
+            "social.grain.group.setGalleryMode",
             "social.grain.moderation.describeLabels",
             "social.grain.notification.getUnreadCount",
             "social.grain.notification.listNotifications",

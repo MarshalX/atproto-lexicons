@@ -1,0 +1,30 @@
+{
+  "id": "town.delve.identity.getState",
+  "defs": {
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "activated"
+          ],
+          "properties": {
+            "revision": {
+              "type": "string",
+              "format": "tid"
+            },
+            "activated": {
+              "type": "boolean",
+              "description": "Shared projection authority is active, including after shared profile deletion. This does not certify repository cleanup: clients must verify and retire remaining legacy Follow/Block records after activation using repository CAS."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Account-bound shared identity authority. Activation verifies the current signed repository; it never accepts client records."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -1,0 +1,35 @@
+{
+  "id": "com.suibari.nagi.private.diaryDay",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "updatedAt"
+        ],
+        "properties": {
+          "timezone": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "IANA のタイムゾーン名。無ければ自動検出の値を使う。"
+          },
+          "startHour": {
+            "type": "integer",
+            "maximum": 23,
+            "minimum": 0,
+            "description": "区切りの時刻（18〜23, 0〜6）。無ければ22時。"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "日記の1日の区切りのうち、本人が選んだ値。ブラウザから自動で届くタイムゾーンは AppView が持ち、ここには書かない。 rkey は self。updatedAt は端末間の後勝ちの判定に使う。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

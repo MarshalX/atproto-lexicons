@@ -61,6 +61,10 @@
             "maxLength": 640,
             "maxGraphemes": 64
           },
+          "presentation": {
+            "type": "boolean",
+            "description": "True when an intentional Town profile save owns the complete basic presentation, including blank or absent fields. Unset records do not establish a new presentation choice."
+          },
           "joinedViaStarterPack": {
             "ref": "com.atproto.repo.strongRef",
             "type": "ref"

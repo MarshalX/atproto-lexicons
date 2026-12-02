@@ -1,0 +1,86 @@
+{
+  "id": "town.delve.agent.enrollKey",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "did",
+            "loginKey"
+          ],
+          "properties": {
+            "did": {
+              "type": "string",
+              "format": "did"
+            },
+            "loginKey": {
+              "type": "string",
+              "maxLength": 256,
+              "description": "The agent's login key: a P-256 public key in did:key form. It signs the agent's OAuth approvals (signed authorize). Never a PLC rotation key."
+            },
+            "keepSessions": {
+              "type": "boolean",
+              "description": "Keep the account's OAuth sessions, for a planned rotation where the old key isn't compromised. When the principal re-keys, they end by default with the old key (and service auth they minted is refused on this PDS's agent routes): a re-key shuts out what that key opened. When an account without a principal re-keys itself, they're kept by default, since they include apps it signed in to with its password. The password and its sessions are untouched either way."
+            },
+            "loginKeyProof": {
+              "type": "string",
+              "maxLength": 4096,
+              "description": "Proof that the caller holds the login key: a compact JWT signed by the login key (ES256), header typ 'agent-key-proof+jwt', with iss = the calling account's DID (the principal, or the account itself on its own enrollKey), aud = this PDS's DID, sub = the account's DID, lxm = this method, iat (at most 5 minutes old) and a single-use jti. A bare did:key is refused. Optional in the schema; this server requires it."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "AgentNotFound",
+          "description": "No agent account with this DID on this PDS."
+        },
+        {
+          "name": "NotPrincipal",
+          "description": "The caller is not this account's recorded principal."
+        },
+        {
+          "name": "UnsupportedKeyType"
+        },
+        {
+          "name": "KeyInUse",
+          "description": "This login key is enrolled on another account."
+        },
+        {
+          "name": "InvalidKeyProof",
+          "description": "loginKeyProof is missing, invalid, expired, for another target or method, or replayed."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "did",
+            "loginKey",
+            "enrolledAt"
+          ],
+          "properties": {
+            "did": {
+              "type": "string",
+              "format": "did"
+            },
+            "loginKey": {
+              "type": "string"
+            },
+            "enrolledAt": {
+              "type": "string",
+              "format": "datetime"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Enroll a login key, replacing all of the account's login keys (this server holds one per account). Allowed for its recorded principal with service auth. An account without a principal may also enroll its own key with a full password session (not OAuth, not an app password); an agent may not, so only its principal can lift a suspension. Lifts a suspension set by revokeSessions. When the principal re-keys, it also ends the account's OAuth sessions by default (see keepSessions); the password and its sessions stay. On this PDS, a principal's service auth for this method can be minted only with a full (main password) session, or by an OAuth session that explicitly holds rpc:<this method>?aud=<this PDS's DID>#atproto_pds; never with an app password, transition:generic or a wildcard rpc: scope. The token lives at most an hour. A principal on another PDS is bound by that PDS's rules instead."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

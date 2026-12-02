@@ -1,0 +1,39 @@
+{
+  "id": "com.suibari.nagi.private.bookmarkFolder",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "isDefault",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 320,
+            "maxGraphemes": 80
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "ブックマークのフォルダ。rkey は UUID。既定フォルダは1つだけ（isDefault）。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

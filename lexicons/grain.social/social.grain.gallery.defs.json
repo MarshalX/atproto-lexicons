@@ -165,6 +165,10 @@
         "record": {
           "type": "unknown"
         },
+        "space": {
+          "description": "The permissioned space the gallery is in, as an at:space/ URI: a group's members-only pool (social.grain.group.pool), whose members alone see it. Absent for a public gallery.",
+          "type": "string"
+        },
         "title": {
           "type": "string"
         },

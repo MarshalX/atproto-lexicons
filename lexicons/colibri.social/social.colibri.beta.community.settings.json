@@ -35,6 +35,15 @@
               "none"
             ]
           },
+          "channelOrder": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "record-key",
+              "description": "A channel's space key."
+            },
+            "description": "The order of the channels outside any category. They are displayed above the first category."
+          },
           "categoryOrder": {
             "type": "array",
             "items": {

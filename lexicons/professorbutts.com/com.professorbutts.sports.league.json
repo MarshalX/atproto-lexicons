@@ -72,6 +72,12 @@
             "maxLength": 3,
             "description": "ISO 3166-1 alpha-3, when the league is national."
           },
+          "logoUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 512,
+            "description": "League logo for light backgrounds, e.g. ESPN's."
+          },
           "ageGroup": {
             "type": "string",
             "maxLength": 32,
@@ -132,6 +138,12 @@
               "type": "ref"
             },
             "maxLength": 16
+          },
+          "logoUrlDark": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 512,
+            "description": "The same logo for dark backgrounds, when it differs."
           }
         }
       },

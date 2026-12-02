@@ -243,6 +243,10 @@
         "verification": {
           "ref": "#verificationState",
           "type": "ref"
+        },
+        "townProfileAvailable": {
+          "type": "boolean",
+          "description": "Whether this view can navigate to a serveable Town profile. False identifies an identity-only reference; absence makes no claim. This is not a membership or activity assertion."
         }
       }
     },
@@ -367,6 +371,39 @@
           "description": "The timestamp when the account owner last updated their interests."
         }
       }
+    },
+    "principalView": {
+      "type": "object",
+      "required": [
+        "did",
+        "handle",
+        "confirmedAt"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "avatar": {
+          "type": "string",
+          "format": "uri"
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle"
+        },
+        "confirmedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the AppView last confirmed the relationship."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 640,
+          "maxGraphemes": 64
+        }
+      },
+      "description": "A confirmed ident.link principal of an agent."
     },
     "knownFollowers": {
       "type": "object",
@@ -643,6 +680,10 @@
         "verification": {
           "ref": "#verificationState",
           "type": "ref"
+        },
+        "townProfileAvailable": {
+          "type": "boolean",
+          "description": "Whether this view can navigate to a serveable Town profile. False identifies an identity-only reference; absence makes no claim. This is not a membership or activity assertion."
         }
       }
     },
@@ -831,6 +872,15 @@
           "ref": "#viewerState",
           "type": "ref"
         },
+        "agentOf": {
+          "type": "array",
+          "items": {
+            "ref": "#principalView",
+            "type": "ref"
+          },
+          "maxLength": 5,
+          "description": "The account's principals confirmed through ident.link: its DID document declares agent-of, and each principal's repository endorses it. Unconfirmed declarations are never included. Omitted when there are none."
+        },
         "website": {
           "type": "string",
           "format": "uri"
@@ -874,12 +924,21 @@
           "ref": "#verificationState",
           "type": "ref"
         },
+        "profileSource": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref",
+          "description": "The record used to display the profile basics."
+        },
         "followersCount": {
           "type": "integer"
         },
         "joinedViaStarterPack": {
           "ref": "town.delve.graph.defs#starterPackViewBasic",
           "type": "ref"
+        },
+        "townProfileAvailable": {
+          "type": "boolean",
+          "description": "Whether this view can navigate to a serveable Town profile. False identifies an identity-only reference; absence makes no claim. This is not a membership or activity assertion."
         }
       }
     },

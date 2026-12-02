@@ -30,6 +30,39 @@
       ],
       "type": "object"
     },
+    "dismissedNotice": {
+      "properties": {
+        "notice": {
+          "description": "The announcement dismissed: groups, the Home feed's card introducing groups.",
+          "knownValues": [
+            "groups"
+          ],
+          "maxLength": 64,
+          "type": "string"
+        }
+      },
+      "required": [
+        "notice"
+      ],
+      "type": "object"
+    },
+    "dismissedNoticesPref": {
+      "description": "The announcements the viewer dismissed in Grain, such as the Home feed's card introducing groups, which Grain shows them no more.",
+      "properties": {
+        "items": {
+          "items": {
+            "ref": "#dismissedNotice",
+            "type": "ref"
+          },
+          "maxLength": 100,
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
     "messageMe": {
       "properties": {
         "messageMeUrl": {
@@ -166,7 +199,8 @@
           "#photoMetadataPref",
           "#themePref",
           "#notificationsPref",
-          "#dismissedInvitesPref"
+          "#dismissedInvitesPref",
+          "#dismissedNoticesPref"
         ],
         "type": "union"
       },

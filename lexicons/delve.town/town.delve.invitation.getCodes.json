@@ -1,0 +1,69 @@
+{
+  "id": "town.delve.invitation.getCodes",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "MembershipRequired"
+        },
+        {
+          "name": "MembershipSuspended"
+        },
+        {
+          "name": "MembershipChanged"
+        },
+        {
+          "name": "MembershipDisabled"
+        },
+        {
+          "name": "AccountUnavailable"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "codes",
+            "collection"
+          ],
+          "properties": {
+            "codes": {
+              "type": "array",
+              "items": {
+                "ref": "com.atproto.server.defs#inviteCode",
+                "type": "ref"
+              }
+            },
+            "collection": {
+              "enum": [
+                "enabled",
+                "disabled",
+                "unconfigured",
+                "external"
+              ],
+              "type": "string"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "includeUsed": {
+            "type": "boolean",
+            "default": false
+          },
+          "createAvailable": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "description": "Read assigned Town invitations and explicitly collect earned codes according to the account's Town policy, independently of host."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

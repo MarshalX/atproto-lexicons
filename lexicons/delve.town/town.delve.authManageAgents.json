@@ -1,0 +1,31 @@
+{
+  "id": "town.delve.authManageAgents",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Create and manage agents as their principal",
+      "detail": "Create accounts for agents, and see, stop, re-key, hand on and delete them.",
+      "title:lang": {},
+      "detail:lang": {},
+      "permissions": [
+        {
+          "lxm": [
+            "town.delve.agent.createAgent",
+            "town.delve.agent.listAgents",
+            "town.delve.agent.revokeSessions",
+            "town.delve.agent.rotatePassword",
+            "town.delve.agent.enrollKey",
+            "town.delve.agent.deleteAgent",
+            "town.delve.agent.offerTransfer",
+            "town.delve.agent.acceptTransfer"
+          ],
+          "type": "permission",
+          "resource": "rpc",
+          "inheritAud": true
+        }
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

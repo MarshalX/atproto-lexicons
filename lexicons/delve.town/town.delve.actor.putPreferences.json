@@ -10,14 +10,28 @@
             "preferences"
           ],
           "properties": {
+            "privateAge": {
+              "type": "boolean",
+              "description": "Replace only host-owned personalDetailsPref using original PDS full-access authorization. Other preferences and derived-age writes are rejected; ordinary Town settings remain application-owned."
+            },
             "preferences": {
               "ref": "town.delve.actor.defs#preferences",
               "type": "ref"
+            },
+            "adoptIfAbsent": {
+              "type": "boolean",
+              "description": "Import legacy preferences only if this account has never written AppView preferences. Existing empty state and deletion count as written."
             }
           }
         },
         "encoding": "application/json"
       },
+      "errors": [
+        {
+          "name": "AlreadyStored",
+          "description": "Preferences were already written. Read the current AppView state; do not retry as an unconditional replacement."
+        }
+      ],
       "description": "Set the private preferences attached to the account."
     }
   },

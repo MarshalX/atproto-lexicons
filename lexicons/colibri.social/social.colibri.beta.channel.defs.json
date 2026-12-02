@@ -361,9 +361,11 @@
         },
         "attachmentKind": {
           "type": "string",
-          "description": "What the first attachment is, when the message has any. Images and videos are image, everything else is file.",
+          "description": "What the first attachment is, when the message has any. GIF images are gif, other images are image, videos are video, everything else is file.",
           "knownValues": [
             "image",
+            "gif",
+            "video",
             "file"
           ]
         },

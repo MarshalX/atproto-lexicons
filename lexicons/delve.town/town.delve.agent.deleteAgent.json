@@ -1,0 +1,47 @@
+{
+  "id": "town.delve.agent.deleteAgent",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "did"
+          ],
+          "properties": {
+            "did": {
+              "type": "string",
+              "format": "did"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "AgentNotFound",
+          "description": "No agent account with this DID on this PDS."
+        },
+        {
+          "name": "NotPrincipal",
+          "description": "The caller is not this account's recorded principal."
+        },
+        {
+          "name": "HasAgents",
+          "description": "The agent still has agents of its own (named in the message, up to 20). Delete those first: deleting never leaves agents linked to a deleted account."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {}
+        },
+        "encoding": "application/json"
+      },
+      "description": "Delete the agent account and its repo from this PDS. Refused while the agent has agents of its own (HasAgents). The DID is not tombstoned: the principal still holds one of its rotation keys (after the host's recovery key). Requires service auth from the agent's recorded principal (aud = this PDS's DID, lxm = this method). Recorded in the agent audit log. On this PDS, a principal's service auth for this method can be minted only with a full (main password) session, or by an OAuth session that explicitly holds rpc:<this method>?aud=<this PDS's DID>#atproto_pds; never with an app password, transition:generic or a wildcard rpc: scope. The token lives at most an hour. A principal on another PDS is bound by that PDS's rules instead."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
