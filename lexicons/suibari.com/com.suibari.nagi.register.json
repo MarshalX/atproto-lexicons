@@ -1,0 +1,31 @@
+{
+  "id": "com.suibari.nagi.register",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "registered",
+            "created"
+          ],
+          "properties": {
+            "created": {
+              "type": "boolean",
+              "description": "True when this call created the registration."
+            },
+            "registered": {
+              "type": "boolean",
+              "const": true
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Register the authenticated account as a Nagi user. Records from accounts that have not registered are not indexed. Idempotent: calling it again keeps the original registration time."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

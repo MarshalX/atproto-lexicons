@@ -33,6 +33,16 @@
               },
               "description": "Communities in preferred sidebar order. Absent leaves the current value unchanged."
             },
+            "listeningSource": {
+              "type": "string",
+              "description": "Which listening activities others see. all shows every live one. A source shows only one, preferring that source. Absent leaves the current value unchanged.",
+              "knownValues": [
+                "all",
+                "teal.fm",
+                "rocksky.app",
+                "atradio.fm"
+              ]
+            },
             "clientPreferences": {
               "ref": "social.colibri.beta.actor.defs#clientPreferences",
               "type": "ref",

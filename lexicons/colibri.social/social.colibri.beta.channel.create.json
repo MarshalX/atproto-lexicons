@@ -9,8 +9,7 @@
           "required": [
             "community",
             "type",
-            "name",
-            "category"
+            "name"
           ],
           "properties": {
             "name": {
@@ -31,7 +30,7 @@
             "category": {
               "type": "string",
               "format": "record-key",
-              "description": "The category to list the channel under."
+              "description": "The category to list the channel under. Without one, the channel is uncategorized."
             },
             "community": {
               "type": "string",

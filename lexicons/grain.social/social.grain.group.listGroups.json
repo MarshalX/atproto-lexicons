@@ -2,7 +2,7 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "Groups worth browsing, most recently active first. With `gallery`, each group carries the viewer's standing for that gallery. With `member`, the groups that account is in whose galleries are members-only (a new gallery's Post to). No auth needed; the viewer's standing needs it.",
+      "description": "Groups worth browsing, most recently active first. With `gallery`, each group carries the viewer's standing for that gallery. With `member`, the groups that account is in whose galleries Grain reads, public or members-only, by name (a new gallery's Post to, each with the viewer's `post`). No auth needed; the viewer's standing needs it.",
       "output": {
         "encoding": "application/json",
         "schema": {
@@ -40,7 +40,7 @@
             "type": "integer"
           },
           "member": {
-            "description": "An account: only the members-only groups it is in.",
+            "description": "An account: only the groups it is in whose galleries Grain reads.",
             "format": "at-identifier",
             "type": "string"
           }

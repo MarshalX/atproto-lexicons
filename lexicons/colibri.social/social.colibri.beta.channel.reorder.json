@@ -8,14 +8,13 @@
           "type": "object",
           "required": [
             "community",
-            "category",
             "channels"
           ],
           "properties": {
             "category": {
               "type": "string",
               "format": "record-key",
-              "description": "The category to reorder."
+              "description": "The category to reorder. Absent reorders the channels outside any category."
             },
             "channels": {
               "type": "array",
@@ -24,7 +23,7 @@
                 "format": "record-key",
                 "description": "A channel's space key."
               },
-              "description": "The complete new order for the category's channels, by channel space key."
+              "description": "The complete new order for the category's channels, or for the channels outside any category, by channel space key."
             },
             "community": {
               "type": "string",
@@ -54,7 +53,7 @@
         },
         {
           "name": "InvalidRequest",
-          "description": "The given channels do not match the category's current set of channels."
+          "description": "The given channels do not match the current set of channels in the category, or outside any category."
         },
         {
           "name": "CredentialsUnavailable",
@@ -68,7 +67,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "Sets the channel order within one category."
+      "description": "Sets the channel order within one category, or of the channels outside any category."
     }
   },
   "$type": "com.atproto.lexicon.schema",

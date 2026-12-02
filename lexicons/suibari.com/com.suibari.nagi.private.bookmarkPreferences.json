@@ -1,0 +1,29 @@
+{
+  "id": "com.suibari.nagi.private.bookmarkPreferences",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "updatedAt"
+        ],
+        "properties": {
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "lastFolder": {
+            "type": "string",
+            "format": "record-key",
+            "description": "bookmarkFolder の rkey。無ければ既定フォルダ。"
+          }
+        }
+      },
+      "description": "最後に使ったブックマークフォルダ。 rkey は self。updatedAt は端末間の後勝ちの判定に使う。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

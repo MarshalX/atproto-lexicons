@@ -144,7 +144,7 @@
           "type": "string"
         },
         "galleries": {
-          "description": "How the group connected Grain: public galleries (ordinary galleries with a social.grain.group.submission), members-only ones (the social.grain.group.pool space), or none yet.",
+          "description": "The group's gallery mode, where its new galleries go: public galleries (ordinary galleries with a social.grain.group.submission), members-only ones (the social.grain.group.pool space), or none yet, for a group Grain is not connected to. A group with a pool goes either way (social.grain.group.setGalleryMode), and keeps the galleries it holds of both kinds: its pool's to its members, and its public ones to its members and, while it is public, to anyone who sees it.",
           "knownValues": [
             "public",
             "members",
@@ -560,6 +560,22 @@
       ],
       "type": "object"
     },
+    "postTarget": {
+      "description": "Where a member's gallery posted to a group goes: one of its two keys, by how the group's galleries are kept.",
+      "properties": {
+        "pool": {
+          "description": "The group, whose galleries are members-only: the gallery, its photos and items go into the viewer's repo in the group's social.grain.group.pool space.",
+          "format": "did",
+          "type": "string"
+        },
+        "submission": {
+          "description": "The group, whose galleries are public: the gallery goes into the viewer's own repo, with a social.grain.group.submission naming the group beside it.",
+          "format": "did",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "rule": {
       "description": "One of a group's rules, an org.atgrp.rule in its meta space, in the group's order.",
       "properties": {
@@ -655,6 +671,10 @@
           "description": "The viewer may post here: a member, and for members-only galleries, on a PDS that serves spaces.",
           "type": "boolean"
         },
+        "canSetGalleryMode": {
+          "description": "The viewer may set the group's gallery mode, members-only or public, at once (social.grain.group.setGalleryMode): their roles hold group.configure, and the group has its pool.",
+          "type": "boolean"
+        },
         "connectUrl": {
           "description": "Where an admin connects Grain to the group, while Grain reads none of it (galleries none): grain-serve's start of the approval at the group's host. For a viewer holding group.configure, or for anyone signed in where Grain knows no roster of the group to tell its admins by; the host lets only those its roles allow approve it.",
           "format": "uri",
@@ -678,13 +698,18 @@
           "type": "boolean"
         },
         "membersOnlyUrl": {
-          "description": "Where an admin makes the group's galleries members-only, while they are public: grain-serve's start of an approval at the group's host that makes the group's pool (social.grain.group.pool) and connects Grain again to read it. For a viewer holding group.configure; the host makes the pool only for those whose roles may make spaces.",
+          "description": "Where an admin makes the group's galleries members-only, while they are public and it has no pool yet: grain-serve's start of an approval at the group's host that makes the group's pool (social.grain.group.pool) and connects Grain again to read it. For a viewer holding group.configure; the host makes the pool only for those whose roles may make spaces. Once it has a pool, canSetGalleryMode says so instead.",
           "format": "uri",
           "type": "string"
         },
         "pending": {
           "description": "The viewer's request to join waits.",
           "type": "boolean"
+        },
+        "post": {
+          "description": "Where a gallery the viewer posts to this group goes, for a member of a group whose galleries Grain reads; given with spacesUnsupported too, where it is not yet possible.",
+          "ref": "#postTarget",
+          "type": "ref"
         },
         "role": {
           "description": "The role to show beside the viewer's name, such as Admin; none for a plain member.",

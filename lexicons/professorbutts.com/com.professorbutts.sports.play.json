@@ -169,11 +169,14 @@
         "role": {
           "type": "string",
           "maxLength": 32,
+          "description": "How the player is credited. 'kicker': kicked the extra point or conversion; 'two-point': scored a two-point conversion; 'two-point-passer': threw it.",
           "knownValues": [
             "scorer",
             "assist",
             "passer",
-            "kicker"
+            "kicker",
+            "two-point",
+            "two-point-passer"
           ]
         },
         "personRef": {

@@ -35,6 +35,10 @@
               "maxLength": 256,
               "description": "The channel's topic. Absent leaves the current value unchanged."
             },
+            "removeCategory": {
+              "type": "boolean",
+              "description": "Moves the channel out of its category, to the end of the channels outside any category. Can't be combined with category."
+            },
             "removeLinkEmbeds": {
               "type": "boolean",
               "description": "Clears the channel's link preview setting so the community default applies. Ignored when linkEmbeds is also given."

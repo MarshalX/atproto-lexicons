@@ -470,6 +470,10 @@
         "cid": "bafyreibnwvcyn4yoga7twumhewegpopmkk4ff4kiqnqvrdyerce6jx3pdu",
         "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
       },
+      "at.atmosynth.band": {
+        "cid": "bafyreigln4bsvhh5r3edx7qz75fnkgqy4vofvfrvlmveskkwxcj3tzxmwi",
+        "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
+      },
       "at.atmosynth.chain": {
         "cid": "bafyreihtczsmnzh6t54mvhb5bstdtyupe4ejchte5w7zwxhhlbg5bmaboi",
         "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
@@ -1195,7 +1199,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.clientPreferences": {
-        "cid": "bafyreidrykqly2ymxbok67rpevbivv75uxmlwpofttljy2f2u6ismnpk4y",
+        "cid": "bafyreib6sl463qeeofsefdoiclwykctpjdkjjftnpseb545xez4tjchroi",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.composerState": {
@@ -1203,7 +1207,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.defs": {
-        "cid": "bafyreiaszswgl6pko7fmff4uo23boqsfa57hfzkhhmhagdn75sagylcx7q",
+        "cid": "bafyreifldbjgu6f42p6czizfvt26vdmr233gbsjevdbjigc2dxmakhm4vu",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.deleteAccount": {
@@ -1251,7 +1255,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.putSettings": {
-        "cid": "bafyreibljftfksyao3vxxdzudavnn7nzdkexdqjo5fjwjrz37punubxhie",
+        "cid": "bafyreidpiq45gy34kazzwheevzun32jjtt2x2xrgyhdb5vbx5tsqmrs75m",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.putSpaceModeration": {
@@ -1271,7 +1275,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.settings": {
-        "cid": "bafyreiaqcf36enrgyjilc2uu7xdy26nzjyhcfpctgep5htwmenii2dstfe",
+        "cid": "bafyreietk2nypqqoh4nr3holqu7zh76cq5o64nnnq6gfih3ayrhxrgjedm",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.spaceModeration": {
@@ -1419,11 +1423,11 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.create": {
-        "cid": "bafyreibope3vhzs4kpmx5lezlhbdupa6xbbirbectsbffowg5fw2rwze5m",
+        "cid": "bafyreiabkkfoxy7oiwhqd26kgglj7oq3qkceyszc6pg4oxmkfdkt7ypnau",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.defs": {
-        "cid": "bafyreididqoxyg33f4m5uqswkthjjclzamgeah47b3ei7xwr3angunuk7y",
+        "cid": "bafyreicjwr4qvri4s7iy6zddy4b4gyqqep36ujj3ppsbof37bi7nru2eme",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.delete": {
@@ -1459,7 +1463,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.reorder": {
-        "cid": "bafyreihuccuejrvaqqbixeuobqrt2fr6cf52cgewc4ttopiamg5q775p3i",
+        "cid": "bafyreiddywqtr6eioisicq5q5zwtavda6nngvb2x7vvbvkby3ot3vn6u2e",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.text": {
@@ -1471,7 +1475,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.update": {
-        "cid": "bafyreib2szpal3ts3edy7qcrue6hmnfybhook5v6hlyawlhxm2e4rxisx4",
+        "cid": "bafyreibz5gf4u2wpidhvtdohmkdk2mefo4lxuunmwxtpppjl5tesgfm3ce",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.channel.voice": {
@@ -1495,7 +1499,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.authorizeHost": {
-        "cid": "bafyreihw2q4mhuktmnz5t5gegt5six6mbttz5th773bcgt7an454wfns4u",
+        "cid": "bafyreicljxst5v5ker74gh6yvnawbkifd7jz6fmbslcutfl7qz3bxoo6ey",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.ban": {
@@ -1643,7 +1647,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.settings": {
-        "cid": "bafyreifjukk4j6irgfrhbkfbdetlkutpv7cwy7sq6shzt6lt4hifo5ttfq",
+        "cid": "bafyreiby7dxi4izfnml7pf4eseslbjkgezfodjqxmp5zq4rob2cuz2jns4",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.transferOwnership": {
@@ -1742,6 +1746,18 @@
         "cid": "bafyreihbonovyrdy2ubjdukdzhytuhj5d6qctnbvl3uebob2hmzjse6r74",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
+      "social.colibri.beta.federation.deliverNotification": {
+        "cid": "bafyreidbs2lvrsuhtaoemqfik2fosnzrw7d3yu3kkxravnutzhqxpknn4y",
+        "did": "did:plc:mprdjqjluoswa7awzggaggj3"
+      },
+      "social.colibri.beta.federation.deliverRead": {
+        "cid": "bafyreia5nsaqp4mfm7drfq6l7nr6saia3afkrjhp6rjtp2bqzkngqsu4lq",
+        "did": "did:plc:mprdjqjluoswa7awzggaggj3"
+      },
+      "social.colibri.beta.federation.retract": {
+        "cid": "bafyreihusfr25tiz6ypuzhecmoxspacndtj6iqgpuvgktndk4otarx3xie",
+        "did": "did:plc:mprdjqjluoswa7awzggaggj3"
+      },
       "social.colibri.beta.label": {
         "cid": "bafyreif7qdmhnmpjsjsle76iqle5se4g3eybwr4jqgh6iacihdlvxs4ria",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
@@ -1808,6 +1824,10 @@
       },
       "social.colibri.beta.permissionCommunity": {
         "cid": "bafyreif7fm2wgnbgkavyd56ae7fmjkijqf6y7gtiqwakqmmag6fax5riy4",
+        "did": "did:plc:mprdjqjluoswa7awzggaggj3"
+      },
+      "social.colibri.beta.permissionHost": {
+        "cid": "bafyreiglhs6hkq7ggcekcghutemqi2t2dqbyt7vhpl5mwzqptmcqk33dbq",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.permissionMessaging": {
@@ -2207,7 +2227,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.comment.create": {
-        "cid": "bafyreihf26dbc6x5tizakgrfnx24nkrzxtwaujjuw5iuh6zdak6bwogeka",
+        "cid": "bafyreifupiujfls44xkd6czlmbolbmttpompbfyfiuaryqzykzyurtdzxy",
         "did": "did:web:coves.social"
       },
       "social.coves.community.comment.defs": {
@@ -2223,7 +2243,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.comment.update": {
-        "cid": "bafyreigstd4ub23apc5aidmde4hbykx6tyhhpmh5ix4w4ks2mfo5ofpvwu",
+        "cid": "bafyreifzcy2kusaxouptjfcgwvtai3pt256dlpygp4zhyxqqy7ecqoudsm",
         "did": "did:web:coves.social"
       },
       "social.coves.community.create": {
@@ -2231,7 +2251,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.defs": {
-        "cid": "bafyreicdukagltctsfewxlzzx2l54szvdvg2cd5hhqf44btnzsevqyfru4",
+        "cid": "bafyreiehqct2gz5wr53k5j44hdptd4hjs6pgh3x6ufogx2jmipxn2auoby",
         "did": "did:web:coves.social"
       },
       "social.coves.community.get": {
@@ -2259,7 +2279,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.post.create": {
-        "cid": "bafyreibufhaxbk55fypzglxhd5fxqmxhqc4xuwmcg3cwmau3wpel5yfg6m",
+        "cid": "bafyreihxdgtiwgsqklu7ny44djs3skliiubqv6ei5aicwavogy2ahdx64a",
         "did": "did:web:coves.social"
       },
       "social.coves.community.post.defs": {
@@ -2291,7 +2311,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.removal": {
-        "cid": "bafyreig6waah53no6lq5aqv7wlbj2hxlnhhhpoumtoq7z5qyx4wpai2dbm",
+        "cid": "bafyreifkxzju2yjozgw3hklidv4ytpilduujculngsz5b6g6twrfmsmiee",
         "did": "did:web:coves.social"
       },
       "social.coves.community.search": {
@@ -2299,11 +2319,11 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.subscribe": {
-        "cid": "bafyreif26lb2ey5g35evys64tdml6clhyptylqjkjavfokrj2psz5auiaa",
+        "cid": "bafyreidluldlw6hmxjdy77mkxyjbwrvnpjnuhcjtbystk43nmzuswqwdbm",
         "did": "did:web:coves.social"
       },
       "social.coves.community.subscription": {
-        "cid": "bafyreifu276gqfyyp3qprjndjau4x246e33ve2sh5bj4mcr7jkyjw4yomy",
+        "cid": "bafyreiflt4fktucjcs5gnuovab5ct3ei5falmvnql24wnixmc23v2rrgte",
         "did": "did:web:coves.social"
       },
       "social.coves.community.unsubscribe": {
@@ -2375,11 +2395,11 @@
         "did": "did:web:coves.social"
       },
       "social.coves.feed.searchPosts": {
-        "cid": "bafyreidg56gq2ss4wn262vrmc2l6tapd4kvlfzlok2uukszm5p3o64th24",
+        "cid": "bafyreic2a7no7hs3n5dyd6wqn55en3y6w33rcbupqcuwrdsqh6ull6qirq",
         "did": "did:web:coves.social"
       },
       "social.coves.feed.sendInteractions": {
-        "cid": "bafyreigubowdacngg6hmty35f2o2xmhbjdmohevyemtjhvqalvadplldly",
+        "cid": "bafyreib4ludz37b57jjmkikk344heef7ueek6uwz3jb4tcrmkuxrobfpaq",
         "did": "did:web:coves.social"
       },
       "social.coves.feed.vote": {
@@ -2387,7 +2407,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.feed.vote.create": {
-        "cid": "bafyreieuk4seoxbwignvmhlpaxdkbtrwrwqbhiocypfqn5q5q6mqunlkrm",
+        "cid": "bafyreiceaoqen4mzs3obo64ngw6cpc26b3czba7ulpzxl4r4yy77vqiixq",
         "did": "did:web:coves.social"
       },
       "social.coves.feed.vote.delete": {
@@ -2395,7 +2415,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.notification.defs": {
-        "cid": "bafyreihaogrprfmeepytq7nymw3s3m446tzuizirj72ydsxxijpkavw5jm",
+        "cid": "bafyreicjibdcorasynr7d7x24s6w2ppkbzlxhfd2reb32dwxoo2czayd4y",
         "did": "did:web:coves.social"
       },
       "social.coves.notification.getPreferences": {
@@ -2605,7 +2625,7 @@
         "did": "did:plc:ai5s6bbqotd4wbimmawo32zo"
       },
       "space.dailygame.score": {
-        "cid": "bafyreic3m2nuwgpkkuq4fdrnpxu53y622butl2ercstdyti5vd2cy4g2ti",
+        "cid": "bafyreidrklsavz26vsbjek7auzxn6hyfzcawza6yrd2rloxgwr7vqr6ynq",
         "did": "did:plc:ai5s6bbqotd4wbimmawo32zo"
       }
     },
@@ -2615,11 +2635,11 @@
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.actor.defs": {
-        "cid": "bafyreicccbrg22fxshzm5qpqd4hdqnvgsgqg5cm7osb5utourqejhl5tgq",
+        "cid": "bafyreigk3ra224g2de2urmkxocafxatxtydnsciay7dls3c4jesxh3luo4",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.actor.getPreferences": {
-        "cid": "bafyreiauupsc5si5rkzsytlz6a56fxctph5q2kjpus4htsag5ckftfmplq",
+        "cid": "bafyreids2asqqzvef7brdsobfrfe4tzbdkz7znb4bpt5zkqohozxjxbhlq",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.actor.getProfile": {
@@ -2635,11 +2655,11 @@
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.actor.profile": {
-        "cid": "bafyreihbcbb2b4v2t6yklwlugs7vcgoa6ss63ijhvkufy2cqmx3r7egvlu",
+        "cid": "bafyreibchgd6o6gxxqkxg7yh24k5oxxrsbxvjcvjut2vxns2m37bgznvie",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.actor.putPreferences": {
-        "cid": "bafyreieyn4r7xy5kajqh4jbizu2ro7x226m5pdet4nv4yjjz6b2jsolc6u",
+        "cid": "bafyreif52gq7jgoestpmngcnsq6zg7dzhena5cdv7e7haoipjb4icmgnk4",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.actor.searchActors": {
@@ -2652,6 +2672,10 @@
       },
       "town.delve.actor.status": {
         "cid": "bafyreicplhz2mlf4qr6erxf7cj7xk7ug2775vbog5kjuuzcxqqtbmxldg4",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.admin.getInviteCodes": {
+        "cid": "bafyreiask5nith6ayjwspnvdtijl55cbkn4q7vhndcabrqdjrodxrgtr6m",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.ageassurance.begin": {
@@ -2670,6 +2694,34 @@
         "cid": "bafyreiaj3e5tsfi33u7d4q3bws3djzy74czl7ng5vxjtsc2aqxojkzxwqq",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
+      "town.delve.agent.createAgent": {
+        "cid": "bafyreib5crsg5ozdncca5vvzsho4tnk2ozlao3wkty2knad6n7x5zdhxze",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.agent.defs": {
+        "cid": "bafyreicrlvrr3oshoo3dlvla4pt74psva34et6w66a6suejmghdd6uilgu",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.agent.deleteAgent": {
+        "cid": "bafyreigdhj27p4v5g5lgrsc5vxqaj2ukeajtpyibs3mxwgzz5ielpelwdi",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.agent.enrollKey": {
+        "cid": "bafyreiha67o7y6a5ce6bxh4qibos6zql65om5tndqwq3stwu5cfhhauhhi",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.agent.listAgents": {
+        "cid": "bafyreihzz5uzmrb2fatuobs4bozrbu7htozommu2ced5hjcq3to57lozi4",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.agent.revokeSessions": {
+        "cid": "bafyreigeiqn3iyoaopjdzyejlhjypoz6erznwuukdghg7jwl2gmqiu2gha",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.agent.rotatePassword": {
+        "cid": "bafyreibvrazfjuuul52ryxrlbe237y3a5dgljcn6xwlnawd3kvyijcigiq",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
       "town.delve.authCreatePosts": {
         "cid": "bafyreie6yxqkyizoujdxoiqxvcykpx76i74jjwi4prgndi7brar4tqaw3y",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
@@ -2680,6 +2732,10 @@
       },
       "town.delve.authFullApp": {
         "cid": "bafyreiddgujxy5lvgurn7272d6fis5yy3qfa7s7p4vk2jjjkgrkwz5ep2e",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.authManageAgents": {
+        "cid": "bafyreibnfqzvt7snytb5crqem7k2br64bbtxnq2grwtbhfap4zb24mehri",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.authManageFeedDeclarations": {
@@ -2859,7 +2915,7 @@
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.feed.getPostThread": {
-        "cid": "bafyreihic6i2eeo6d2spvycl5gqcp5kdualmggtz6urc6ao743lvwfnfga",
+        "cid": "bafyreieyo3fo6x77qrfxzndziq5uug5fqixfkf7ytwfpkvv7wx7towztja",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.feed.getPosts": {
@@ -3046,6 +3102,18 @@
         "cid": "bafyreigkajg2dtmp23xba6k5uunzrjnu7zq64qbtm5h5hw7ctx556lscqm",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
+      "town.delve.identity.activate": {
+        "cid": "bafyreib5m3wm523rzrxu5tnjgsfwg3yhxd5tt2y6bc7gzuox43gd6gmybm",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.identity.getState": {
+        "cid": "bafyreicolx2be5twrkt2dmntmih5kyunxo2bjcq65u2umexaph5sukcdra",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.invitation.getCodes": {
+        "cid": "bafyreiebrhnr3r5l3dvs5sgtj7agvqrmfqucgm7twzthrxui6erjfhrabm",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
       "town.delve.labeler.defs": {
         "cid": "bafyreianitkdrlusztysnyen6hp3e45g6pdajroptl6z4t3omf7njtpxfu",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
@@ -3059,15 +3127,19 @@
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.membership.defs": {
-        "cid": "bafyreia6km6qj64biqfjrujlvtcaddueu4trcfgkxhj4mhnvsn5boxv7vm",
+        "cid": "bafyreifewj7eq4hd4vhwkcf2vsswwpq65n32uytnlswc2jyi5mtkpaakga",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.membership.getMembership": {
         "cid": "bafyreicxrywhhxnzmkfqxiejniam53oxaagtnwy5vkth2ln5ibfq2sksmq",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
+      "town.delve.membership.getMembershipOf": {
+        "cid": "bafyreia4rllsawtah5se4odlwpg7mo45zp744lbeuthaebmdumvu3hqrau",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
       "town.delve.membership.join": {
-        "cid": "bafyreihdbi25x4eljtrec64u7ffxbzrxu23q5lela5opz2aoijmk427pz4",
+        "cid": "bafyreiefdnabakelyc3wv3asqq6qsjmg6a3cw3roahitmbdy2xz6c6acjq",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.membership.withdraw": {
@@ -3124,6 +3196,14 @@
       },
       "town.delve.richtext.facet": {
         "cid": "bafyreia4ouwzewbnascbirwpv3ulobhsh5ud6dxyhkqmal6jziximb6tza",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.space.agent": {
+        "cid": "bafyreibumn5x2difs6hn4s7eziu7xf7jk4zodk55cohpmq7zgowtwjs7ke",
+        "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
+      },
+      "town.delve.space.feed": {
+        "cid": "bafyreibc3vl6camt5k2gscbc42xocx2ydmvhthtgnghfmgb4tagu5puov4",
         "did": "did:plc:qzqct2rrq4u2gmy5g3mjxske"
       },
       "town.delve.unspecced.defs": {
@@ -4013,7 +4093,7 @@
     },
     "grain.social": {
       "social.grain.actor.defs": {
-        "cid": "bafyreieipye3gfwgk3zsigyacp3brs6n4k4ow7x3oi3xl7xgujrdqfmyzq",
+        "cid": "bafyreie53zghkjlak55g6muaaymbcdb6mnmztoyn5wmkyqt3xztcikayji",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.actor.getFavorites": {
@@ -4049,7 +4129,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.actor.setPreference": {
-        "cid": "bafyreic4i45vko4lgjilsd5wnptzeg3oweqf44x2ic6wgsl4oqlkpwz2pa",
+        "cid": "bafyreidx6bp23mq7mhfbfz6e6pknuwkwepqzkmee5hrpogwfkpegynzfoq",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.actOnReview": {
@@ -4129,11 +4209,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.authFull": {
-        "cid": "bafyreic73v5wyt5c6eim2ib2u67xomdjxfz7rdx3mvismc2j66s5rmloou",
-        "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-      },
-      "social.grain.basePermissions": {
-        "cid": "bafyreial56vdj4byetdtm2bbrdz3etayyvqteyaxkd3p3bebkp4dtwzcmq",
+        "cid": "bafyreig6e5vc5nsgxnvxk3zjnqp2reghoc3nqq4tu3qhrvl2iplgonqeue",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.comment": {
@@ -4173,7 +4249,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.gallery.defs": {
-        "cid": "bafyreiandhwi32o4kf543zivsq3oldyk52d74yptrcagmmf6uticuldrpu",
+        "cid": "bafyreigk5m57v53glfghlx3at2giype2oocyl4s3y5ozlh3mtwrf4yrw7q",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.gallery.deleteGallery": {
@@ -4253,7 +4329,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.defs": {
-        "cid": "bafyreiahmgyehifw3osbk6trlgaw2ls7k3emnali2iazowcqrdkwvk7vrm",
+        "cid": "bafyreidkhn2nonhv2c6ccuhsxcjaxqch3pokgozjn3klmqbee4olkvmyau",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.dismissInvite": {
@@ -4269,7 +4345,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.listGroups": {
-        "cid": "bafyreid562wplafnh23lhmm5cbl6h4ek6cwbf4dt2shlnil4nzahddfukm",
+        "cid": "bafyreieayfsetvyorpyzknmzonx2ukhs76ijswbgjz4t42r4vpkydjyfxq",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.muteGroup": {
@@ -4277,7 +4353,11 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.pool": {
-        "cid": "bafyreiffyrt5zcx6lhd3wethekdfr4lztixpd2cgtdavnm62jlyige3ajy",
+        "cid": "bafyreia6r5wmshzkyzk44a3s4c2ccjbl6jnn52636gzo77n3o7gdisip7e",
+        "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
+      },
+      "social.grain.group.setGalleryMode": {
+        "cid": "bafyreid3pxg64zvfteqmpl7rni5jigth7xf5wmsmmvfrsq3ngkqg3vmahq",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.submission": {
@@ -4326,10 +4406,6 @@
       },
       "social.grain.photo.exif": {
         "cid": "bafyreidt3xb6sn7553zkorb4xexmhrmwrdh3ipvpxs3abmihqgbgn4wedm",
-        "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-      },
-      "social.grain.privateGallery": {
-        "cid": "bafyreibu3oqgoo6u5vcot5szg2dilbavf2bx5pfmvdk3kg35ndzrqmpnzy",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.repo.applyWrites": {
@@ -6345,384 +6421,7 @@
         "did": "did:plc:pgjkomf37an4czloay5zeth6"
       }
     },
-    "olamaelcu.net": {
-      "net.olamaelcu.livtet.authLivtetCore": {
-        "cid": "bafyreiethybhgjjkqkho2hjdfa4sn63f2fo25ujt4abwfthigko72zlozy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.actor.profile": {
-        "cid": "bafyreibbrwshpnkvmuhdkv7tqvrdgdwdrbupflrqxiitxvjagwub3a54pi",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookClub": {
-        "cid": "bafyreibrgcuebblglqnfgfvrkw52jxi6ou6djqt6m4iyx5ycfiqk6go4ba",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookClub.activeRead": {
-        "cid": "bafyreiezpk6ics572kerztx5ie3yz57sy6oziny7shrt5o3jdknovuznxe",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookClub.meta": {
-        "cid": "bafyreibo2rustsnmvxbtyv3yc2ga5l4htzy24vxu2mc6pgjmgwm7bmqnjy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookClub.post": {
-        "cid": "bafyreiefokpklkgafb5fquwoaqw2o2yytaq36pf5gfdcdvvfu373llqh5i",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookClub.read": {
-        "cid": "bafyreigjt6gy6saof673mzoqlsq74az5tenrb7oraydpildbwdhiqtspya",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookClub.role": {
-        "cid": "bafyreic56la6ikr4jrqyybayui4s3n3idmzup37hqhfz4kvkggan72cvoi",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookClub.roleAssignment": {
-        "cid": "bafyreiaq43lvkhgsa5yrgvlgfle5ono7f6mqfrbpuz6cdouekayww4o2mu",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookClub.thread": {
-        "cid": "bafyreibj23s3c7foz6n2rbdld2edbdq6ct7cxxrcle56tbiro254pl534m",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.bookStatus": {
-        "cid": "bafyreietzovk6fcqrc4w6t5cwfyqxhq32z662yqmkifcq7ed4uy4sy63pm",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.clubBookmarks": {
-        "cid": "bafyreibeyt2usdk36qyzfdhswfjylga5nf2yeu2u5li423u4ck4laslmlm",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.clubInvite": {
-        "cid": "bafyreieqwnc4iqxxthqzwvcm7pmgoc4yb6frm4b3z6qzp6d63risvdhnoy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.clubInvite.decision": {
-        "cid": "bafyreibyff3gpdggl6quxdcf6j7gq2q4fq26szalqrdwc5pmsh4ykhin6m",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.clubInvite.request": {
-        "cid": "bafyreihceymscxuitahl3r7buyjogdln4tslr5wyrbfvgzrm637zh3cxim",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.contributor": {
-        "cid": "bafyreib2xbapf5kjgw7z6teqep2yhuwzoycyyvrszotor76etgx34wjqa4",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.contributorClaim": {
-        "cid": "bafyreiflwsg7pfdn2bz4sskkee3fzlso67r7ufidfr7ar7mkso6syan3ua",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.defs": {
-        "cid": "bafyreiekgpftdnjvbmrz5xzgkl2sz5yzlcyh5c6b6idorcap2uv3rcq4su",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.ensureEdition": {
-        "cid": "bafyreibvbzvak4clyqisbmb3dl7jw3zdrzmxm4ksctil5trurwcox3mxyu",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.follow": {
-        "cid": "bafyreibnrim7ksueek2bq5wp3grxiqtqswr74cslnnwennccu7pfiqhhga",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getActorProfile": {
-        "cid": "bafyreifgo3bcy5lfdynlr3pvcpihwyswjfpf67iqayk3ajvhfihwi3w2oi",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getBookNotes": {
-        "cid": "bafyreigdfv6gthaomxhd2he6gg6buqzquv6ytr6uttugg35nplyv63exfy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getBookOnShelf": {
-        "cid": "bafyreiclperd5mcezznkkxjx2rhkhrdpuhquasz7jpe2yjgfff7z46l2zy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getContributor": {
-        "cid": "bafyreiadshpxdfwlzxdkehtas4gnkknqiso3cp7jorjqjxaig7a33hdg5y",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getContributorLink": {
-        "cid": "bafyreibh62kk5xlfmdqcifce7ozhoaqz5qpukgdmow3w3vuytmsh56l2si",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getGenresOfBook": {
-        "cid": "bafyreidfws7jshmwqglui3zgjg2qb4yzdc6g4xyjh255mila2qancsm2le",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getIdentifiedFormats": {
-        "cid": "bafyreibspnl45ewpcekndeom2utr7isqx5xjlskgc4qe2obfrkpp52iylm",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getMutes": {
-        "cid": "bafyreigjcqndojdfbuzoys774z6yeh33wtyz7hqyl7sgqqm5gj3jsucqaa",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getPublisher": {
-        "cid": "bafyreibtwhs7ijfanttfebg37nto6dih3ppiujaatm7da2rf5p6wd4df6i",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getReadingGoal": {
-        "cid": "bafyreickotg7m5vyd4ovoyribkqahurusr6za556hqan7va5rl2f3goahi",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getReviewsByBook": {
-        "cid": "bafyreibkxtczzpafejrz4dxjayzdqef723tx3nftea7xfc6vibsk2wuogu",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getShelf": {
-        "cid": "bafyreievetrysvpaxbsikxi75bfshr6fairz7mnozexiluh46pexply43i",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getShelversOfBook": {
-        "cid": "bafyreih6pljf4z2lmo7x5dhnguwzvt6vdprnvpbutauamqkrzsjaa6cba4",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.getShelvingOfBook": {
-        "cid": "bafyreiakoqkmxxkb5yz5oag4t4gjs6jmn2vv64imrexkyqrj47trtciydm",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.giveaway.draw": {
-        "cid": "bafyreihvw7ibiqro72p3mnwcmefn3blrgjf4w4u7egim5blzkthpihs24i",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.giveaway.entry": {
-        "cid": "bafyreicwbo6ymgalzrcirnd5sbgm4k4p7nboncu3njuoigjnwu7x5qstzi",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.giveaway.event": {
-        "cid": "bafyreib5jxjjry4j66usxndukgw7qdgm23333jar6wu7uxf7bebcxs43nq",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.giveaway.extend": {
-        "cid": "bafyreibi5qtfzvkxt2l7r5owt7qa7eyhzms6rqmmsnwfpnb3dw4ne6icqu",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.giveaway.getReport": {
-        "cid": "bafyreiaooxwg6k46ys64fokrbq3fwgolzerrqkqu742ai7kdqrkitbuyoq",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.giveaway.listEntries": {
-        "cid": "bafyreibbxnt4xs63dqqbex7bm3w5rszdfo2plnyto4imfhuyva7r4nmsge",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.giveaway.listGiveaways": {
-        "cid": "bafyreifu53kklrz6viltbj33xilzncafruzhzorj22owszjvkxcj5yoi3i",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.graph.follow": {
-        "cid": "bafyreidyaf342k6k3hih3pici5ffirttwua6koncvflq6q24rnbe34cuae",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.graph.isFollowing": {
-        "cid": "bafyreignbabm7rh65o676ozdrvekkbruajlcdq4gjhbgf5lgttvck6rpka",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.graph.listFollowees": {
-        "cid": "bafyreic64h4fgvqjklfhgcqwglbi5g4ap5vppcp72xgxxotpu43hsvvwny",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.graph.listFollowers": {
-        "cid": "bafyreib7tfwkw4a4hk35xdu34dgo4jabaoffuatzbuedbrp2fcizrwwcra",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.graph.unfollow": {
-        "cid": "bafyreihebjbzu5ztonavypthnnfa4diggb2pzhco6fuuf64cmirwgtx334",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.isMuted": {
-        "cid": "bafyreibfllmi6tnljp7cfieqoze56uin73h6ry4ac5nme6a4s6ug4c66fa",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.knownContributor": {
-        "cid": "bafyreiejd4pbw3y5w7wsne4s5aj4meowklimk7lj25uxiy5b52ornm5pva",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listBookHighlights": {
-        "cid": "bafyreia6mwbdhcv3sq47fclyu5bvwhfftbsiz5rtoek7e526daeafmyiem",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listBooksOnShelf": {
-        "cid": "bafyreicgkj3rshqtbesobvfeoqcew6jlcubjzczlrkppwypbngh6u2jehy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listEditions": {
-        "cid": "bafyreigla23ekjqe7j2shwfoo37bnbzrvesxydn6pqkbvqcch3hq2vtn2i",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listEditionsByContributor": {
-        "cid": "bafyreih3gxvjnol7djlgd2nurd5qxxeipxhrwjoh4bbqketyr35soavlze",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listGenres": {
-        "cid": "bafyreifz6upzz6pesuaezvnpycnnpcgpmavhj74pzjo3jyklmhim2k35ha",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listReactions": {
-        "cid": "bafyreic6jbnlfzkt3to73wcclfcwirqtbp46ciza6ge2i4z244wsxbz5q4",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listRecentShelving": {
-        "cid": "bafyreibytnay4eyxleb2xcfk3mffjvy7x4wsrlhwtp6lm6iq4plihzmaju",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listReviewReplies": {
-        "cid": "bafyreibav73zty2eicohuwb23u3ovmvtkhpmyg3mm6npjhvebnnp6e3cbi",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listReviewsByActor": {
-        "cid": "bafyreibqrcxyas2ujwwuylwsksbjbu7io63ida34jjhy2qaxm2fau4tdna",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listShelfItems": {
-        "cid": "bafyreibzonaxqw22yq6wxtwgj5jc42agaqny4fdfv3wptkfr7lzke3pffa",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listShelfItemsByBook": {
-        "cid": "bafyreiayjorovj52wkok2d4wddycwyjcotlmljkvdy6gwbybdfk7rynxo4",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listShelves": {
-        "cid": "bafyreiasjynzmv6n4pfcaoyk356c3pcozkzcgkafbymzypg3x33dhrub7u",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.listShelvesWithBooks": {
-        "cid": "bafyreifomf75wcwiriem2ltnix4nkdnfwpsrczmnlbzt3jarc6bedprasm",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.profile.set": {
-        "cid": "bafyreieoqr5zypoqml2ktszputxkgds4ak2caars5o6yhlorchb4oz5vtq",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.publisher": {
-        "cid": "bafyreiaerzhfiov4cz2pkwscppomog2bvfrnep77ady4k3jv4gsmjhgi4e",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingGoal": {
-        "cid": "bafyreifsghriuegz3mr5fhxy5crh2qpktpnpnu6pmtzvs2cg37dmovcxky",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingGoal.set": {
-        "cid": "bafyreigrvhpal5x5zzevcjffiqukiz3gtjkdxaykhjzcihxti75vpe4owm",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingList": {
-        "cid": "bafyreiaqr6bvhgtrbqhuvc3umjzmdjpuiv3fnrwvlsxnkevxxkqyw5elfi",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingList.entry": {
-        "cid": "bafyreifaihx4y6bl7pixnvic5yfpwawcaqzqk2glwf4aku2vsbmfeqdta4",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingList.meta": {
-        "cid": "bafyreihystolkezz55judombuh6f3lzj5bulusjg2nv3fnocbhgyto6twe",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingList.role": {
-        "cid": "bafyreihzcg7ubris5cibyunxphmryuwancmomol7jgo4lj5vl7tsdoa4wy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingList.roleAssignment": {
-        "cid": "bafyreiet4rabf2n6efuclefv6yttge7z2l2v4yzsgoon37ismhgrpej4um",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingPlan": {
-        "cid": "bafyreifabqyicvqlecrcks6vql36cmi4mnieyzeuxpn4scj4ydt5sgopie",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.readingProgress": {
-        "cid": "bafyreibhvmkslha2gcdocph5b2m2qyzlxu6msacpneos3x4ppvpjtgjqe4",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.resolveContributors": {
-        "cid": "bafyreiasocps6stw6mevhfoxquczur6quslsqutunqoq4vn2daifkrnq2u",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.resolvePublishers": {
-        "cid": "bafyreiec4nuchhoidwgxfkyb6no6e6nb6zrkrmduapcybnew7ssxbtxadu",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.review.create": {
-        "cid": "bafyreia35yb5wjsmnqr43iepbxgspaebnhdt4lcaoc7qal5eigzk3z5bba",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.review.delete": {
-        "cid": "bafyreiarzurzdtdktzhyio76qpfi2rvfgaxjr3z7ivnchomvjzw5jqe7wm",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.review.update": {
-        "cid": "bafyreie3lwzdj4gzf6l5fnmuddzhrerl3pbypafvktapjemprbwx67q2cy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.reviewReply": {
-        "cid": "bafyreid5qm7k5btxeakku4iumx2lbo7viwngvqsfkvff2uhbyfhui3xupy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.searchActors": {
-        "cid": "bafyreiakfbw3yzcnitwtuvn2yunylwhyxeyoglzc4ovt2cx77fdiyryicy",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.searchContributors": {
-        "cid": "bafyreihspcosrkje5rbrugucgj3b56m4spcvuyeya4zz7wex7fyjcyqkdq",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.searchEditionsTypeahead": {
-        "cid": "bafyreiazhtafk2sqfu5hsn23jp73gysybekdbbvvnmzsbkjgclnzaejvbe",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.searchPublishers": {
-        "cid": "bafyreiha3mgwtwdmjfjvhthw3qav2pkhzshaidjz6farukpi3ackpxq7nu",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.setMute": {
-        "cid": "bafyreicg23zgh332dvsxam2jnkhb3go4fx5mnisthqs5guc3q2rkwvktju",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.shelf": {
-        "cid": "bafyreiehd4yurpsw4c7aoqlcmcjbxn5qezr6y6zam35mo73xzyo2ga5k7e",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.shelf.addBooks": {
-        "cid": "bafyreic44xl7dopwo4ursqd7hrgmqduhbmuu5oeg43ddj4cgdonfgfi26q",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.shelf.addItem": {
-        "cid": "bafyreieu75qkl4fjo3vhxcyhvwuucbbli25x6a7ni6cnpylca6cbwnvy6q",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.shelf.create": {
-        "cid": "bafyreigzi6c3waw4v362aoo4ehdqzgyoyuifqpgrk4kolo75ok3ses6reu",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.shelf.delete": {
-        "cid": "bafyreigquynpbln2j73yflwlgjsl3orta73rzncenqnbetgy3464twgkim",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.shelf.removeItem": {
-        "cid": "bafyreicizs2tpmty55fuumcc44myglecam7vbwgfxql5qkm7bbzx4qnuje",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.shelf.update": {
-        "cid": "bafyreihd2mogizosfhypx4bj4owextkfjl5fuv6r6swhgdec6gsu4o46te",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.shelfItem": {
-        "cid": "bafyreicokdk372l36v4d3zqbyizdvbaikajqezb2jo7axenexm3a4o3fym",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.status.clear": {
-        "cid": "bafyreiglzpaltl3z7qrdtfoy35sjbzcff765ugdfqrm27bp2auzuvumfja",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.status.set": {
-        "cid": "bafyreibkjbz6ljstsr4ebcdaankfz4244dwylcpj5nvhvuwg2md575csle",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      },
-      "net.olamaelcu.livtet.biblio.topBook": {
-        "cid": "bafyreig3creobhrh2usopokhkf5sspg4hgsy2tvzy2yv332b3vzmbh4fz4",
-        "did": "did:plc:e2x3ihw2ntxt7pcgzmtu3abi"
-      }
-    },
+    "olamaelcu.net": {},
     "opnshelf.xyz": {
       "xyz.opnshelf.core": {
         "cid": "bafyreibut2vk22kp2o4bwb4y7yutef6qgnc3fdy4yd27skdk46lwouuita",
@@ -7109,7 +6808,7 @@
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.league": {
-        "cid": "bafyreickyoadytjhsn6arqiv4wkv4kf6i5obz766xtqu3wckg2zu34flb4",
+        "cid": "bafyreic64puqqhtoeys3lbz5mqpgbypgrivmd3zp6j2yi5mxjts63zrgcy",
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.list": {
@@ -7125,7 +6824,7 @@
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.play": {
-        "cid": "bafyreigaye4vfrwjsxjwd5q3mmglttvupsgp45xsxbcrmauhr6exwa2skm",
+        "cid": "bafyreiddr2rkeiqgqqzrq7how67gk2dmfcn7kk4v6ejrbjgijrq4thqq7a",
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.prediction": {
@@ -7146,6 +6845,10 @@
       },
       "com.professorbutts.sports.sealed": {
         "cid": "bafyreibtorsidtw7vp7em5hijvwdg6n3tt2dt42aaxircfwkp4pyugcqim",
+        "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
+      },
+      "com.professorbutts.sports.spoilers": {
+        "cid": "bafyreibx2zja4jemr3t2rwhmsc4sbd3loo7igfbniwqvhkigowxh57e6ou",
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.standings": {
@@ -9028,12 +8731,20 @@
         "cid": "bafyreics4y7s4uz7ea3y6m2ozikndu7cxer6rwcr6tiqlj5mqmb7fisdaq",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
+      "com.suibari.nagi.abortPrivateSpaceMigration": {
+        "cid": "bafyreiglxg57u5p2a2qeizdxa5d5ka2zo26sqqzl6iy457yrttsmr3mfaq",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
       "com.suibari.nagi.appLinks": {
         "cid": "bafyreighvracja4hk2tu7bkabrxu3wzvno3tvluvk5atcimgrwacxzb2tu",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.appviewAccess": {
-        "cid": "bafyreihmr55dw747b3podx5gtbymxmyvg32clmh7ecoqz66al66dso7cni",
+        "cid": "bafyreid4ushbzppdz3tfsmbhgzmcpakwdm44mahrndrxdgqkcgdpnulqie",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.beginPrivateSpaceMigration": {
+        "cid": "bafyreibnfwm242dwplwr3bamgvilqzktddlfyfd2uv5gciardsqbtp45se",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.bluemoji": {
@@ -9046,6 +8757,10 @@
       },
       "com.suibari.nagi.channel": {
         "cid": "bafyreihm6c6ieylixmg3vfioxszdzb5knt2vayolmiwgevqz4dinuhufym",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.completePrivateSpaceMigration": {
+        "cid": "bafyreieio7jihtnx6klru4penfs7sjwljfzfcck2r6eogz36atpujj2bpq",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.createEmojiGeneration": {
@@ -9106,6 +8821,10 @@
       },
       "com.suibari.nagi.ensureRecord": {
         "cid": "bafyreihnsadv7p3nttgzhe2tbcfg5lttttbzowz46gegxitgvtmk3gv5ry",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.exportPrivateData": {
+        "cid": "bafyreigbtlqzh3jzyqqmd5ytsd4hdfwqucnqzu3wf5px5nlbkw36dk4mpm",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.generatePostAssist": {
@@ -9240,6 +8959,10 @@
         "cid": "bafyreih2f2rsf3zr2qka76m56r5vus25zrqy34bf5x4ftawrxy42jdhtz4",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
+      "com.suibari.nagi.getPrivateSpaceStatus": {
+        "cid": "bafyreiaoidj4fwqe5qnpdgsoidjklesvbg5mstyawcbnxcxyzzv5q57aua",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
       "com.suibari.nagi.getProfile": {
         "cid": "bafyreieczdrrzqweonbxgl2nbekjifn5wsy5kbfd7a4uf36wv5ashatqpm",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
@@ -9308,6 +9031,62 @@
         "cid": "bafyreicukwks42o5h3d2ljvzffzpxtxvbhzeg7q4yoocxsxqdq634hb5dy",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
+      "com.suibari.nagi.private": {
+        "cid": "bafyreigcxoaclqkmu66u3qkjbx3vrlmkfafuojsbbmbj6bzm36cee5gdpy",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.bookmark": {
+        "cid": "bafyreiaesg5q2tmuomflwqhxcyaqoedw76necwsofax6ztysudjtqaltda",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.bookmarkFolder": {
+        "cid": "bafyreibafx6x5b7jzljvi4l7adpddith2ddtuotbuemdszcjzxfenk4t4a",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.bookmarkPreferences": {
+        "cid": "bafyreidr7glg5dfuracaavtp4dss2qlwnirhqpklgmeirqaa2cmztpkncm",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.diaryDay": {
+        "cid": "bafyreideuxhdnwzjkhzxycqpfe3n77mjdz5cnnugjmh4cegqs3fl4k62qm",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.draft": {
+        "cid": "bafyreierhf3k6l7qkufj5wud6ne7myfbyqmzfkaxlepjemtn2ln2bvzpxi",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.emojiFavorites": {
+        "cid": "bafyreiccaovm5nrn73wp2cyuwyud77mzawasoa2lmb2mg53zlhtonqvwki",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.feedTabs": {
+        "cid": "bafyreiemfxrlyyfpinctbrgyrf2rnwcpfxymbspvac37ur7ljhptukl6ja",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.languagePreferences": {
+        "cid": "bafyreif7lalt2xsdb6lr4jwomwwfsboopdfwhxjozcxmmbb36vhzesmka4",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.listMember": {
+        "cid": "bafyreig6f6wsscc5tawey6b4267top4rcakak6543waoe2fvdu5eojpkki",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.moderationPreferences": {
+        "cid": "bafyreieh5tynrbhfucz5hhngjwh24gatpk2dkby2jbdrjb5n3fmx6tgusq",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.mute": {
+        "cid": "bafyreihv4dpppzcugfpvltwpcs6vb4fbgajyc4w2kmcx6rpinyqaoix7k4",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.notificationPreferences": {
+        "cid": "bafyreiglyr4sxiurdbnxcdvqmhd35yunj5eewgb3bys7d7iizeyhg6w75u",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.private.tagFavorites": {
+        "cid": "bafyreicvljhaovzygmcoxbn7547k3udqjjj2ftgeh5e6gkrstted7ckpru",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
       "com.suibari.nagi.profile": {
         "cid": "bafyreiahaj6npwfcytlpjyuttcctkkrj4v72f6wifpjvwjmhxgxaqidvfm",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
@@ -9342,6 +9121,10 @@
       },
       "com.suibari.nagi.refreshPushSubscription": {
         "cid": "bafyreiee5bqu3te4mfi5cmwksyr35o4omlzxiw22hqbtgzwbggb6zvtoxa",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.register": {
+        "cid": "bafyreicohojirgenp34jesm2cxmvaovhu26laifuz32kh7dqjiw77tbnru",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.registerPushSubscription": {
@@ -9402,6 +9185,10 @@
       },
       "com.suibari.nagi.setPrivateListMember": {
         "cid": "bafyreicxb4xnclycg5upir6k4aiky3mo5bctmtjwtmrwixnnftpqncrhae",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.syncPrivateSpace": {
+        "cid": "bafyreicqm27jvomuplye6zj57l7t6tp4f2c3jmmwtdrqsikewowdjtlpyu",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.takeBoardCard": {
@@ -10803,7 +10590,7 @@
     "astro-colibri.science": "2026-11-13",
     "atcr.io": "2026-11-13",
     "atmo.rsvp": "2026-11-13",
-    "atmosynth.at": "2026-11-23",
+    "atmosynth.at": "2026-12-02",
     "atmowx.net": "2026-11-13",
     "atni.me": "2026-11-15",
     "atpcraft.at": "2026-11-13",
@@ -10817,13 +10604,13 @@
     "certified.app": "2026-11-13",
     "chavatar.app": "2026-11-13",
     "cocore.dev": "2026-11-13",
-    "colibri.social": "2026-11-30",
+    "colibri.social": "2026-12-02",
     "cosmik.network": "2026-11-13",
-    "coves.social": "2026-11-30",
+    "coves.social": "2026-12-02",
     "craftsky.social": "2026-11-13",
     "currents.is": "2026-11-13",
-    "dailygame.space": "2026-11-20",
-    "delve.town": "2026-11-13",
+    "dailygame.space": "2026-12-02",
+    "delve.town": "2026-12-02",
     "destinationcharged.com": "2026-11-13",
     "dracome.social": "2026-11-13",
     "fedproxy.com": "2026-11-13",
@@ -10832,7 +10619,7 @@
     "gainforest.app": "2026-11-13",
     "gamesgamesgamesgames.games": "2026-11-16",
     "gamethesky.com": "2026-11-13",
-    "grain.social": "2026-11-29",
+    "grain.social": "2026-12-02",
     "hypercerts.org": "2026-11-17",
     "jgs.me": "2026-11-13",
     "keytrace.dev": "2026-11-13",
@@ -10851,14 +10638,14 @@
     "nahdig.com": "2026-11-13",
     "nerdballot.com": "2026-11-13",
     "offprint.app": "2026-11-13",
-    "olamaelcu.net": "2026-11-30",
+    "olamaelcu.net": "2026-12-02",
     "opnshelf.xyz": "2026-11-13",
     "pckt.blog": "2026-11-13",
     "pinkleap.social": "2026-11-13",
     "plyr.fm": "2026-11-13",
     "podping.at": "2026-11-13",
     "postgame.at": "2026-11-29",
-    "professorbutts.com": "2026-11-29",
+    "professorbutts.com": "2026-12-02",
     "publicdomainrelay.com": "2026-11-13",
     "pythonplayer123.dev": "2026-11-13",
     "rcape.org": "2026-11-13",
@@ -10876,7 +10663,7 @@
     "standard.site": "2026-11-13",
     "stream.place": "2026-11-13",
     "substratum.cloud": "2026-11-13",
-    "suibari.com": "2026-11-28",
+    "suibari.com": "2026-12-02",
     "sylvanus.garden": "2026-11-13",
     "syui.ai": "2026-11-13",
     "tangled.org": "2026-11-13",

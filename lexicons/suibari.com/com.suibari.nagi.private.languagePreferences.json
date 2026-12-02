@@ -1,0 +1,29 @@
+{
+  "id": "com.suibari.nagi.private.languagePreferences",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "preferences",
+          "updatedAt"
+        ],
+        "properties": {
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "preferences": {
+            "ref": "com.suibari.nagi.getPreferences#languagePreferences",
+            "type": "ref"
+          }
+        }
+      },
+      "description": "投稿・翻訳の言語設定。 rkey は self。updatedAt は端末間の後勝ちの判定に使う。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

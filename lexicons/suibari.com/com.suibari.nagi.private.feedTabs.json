@@ -1,0 +1,33 @@
+{
+  "id": "com.suibari.nagi.private.feedTabs",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "tabs",
+          "updatedAt"
+        ],
+        "properties": {
+          "tabs": {
+            "type": "array",
+            "items": {
+              "ref": "com.suibari.nagi.getPreferences#feedTab",
+              "type": "ref"
+            },
+            "maxLength": 32
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "フィードのタブ構成。順序がそのまま表示順。 rkey は self。updatedAt は端末間の後勝ちの判定に使う。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

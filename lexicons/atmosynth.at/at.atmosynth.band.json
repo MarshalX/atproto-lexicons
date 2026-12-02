@@ -1,0 +1,19 @@
+{
+  "id": "at.atmosynth.band",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "ATMOSYNTH band",
+      "collections": [
+        "at.atmosynth.patch",
+        "at.atmosynth.patchPresentation",
+        "at.atmosynth.module",
+        "at.atmosynth.jam.room"
+      ],
+      "description": "A band's patches: each member's own, in their own repository, shared among the band's members. The space lives in a group account (Atmosphere Groups)."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

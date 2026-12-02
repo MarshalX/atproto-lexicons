@@ -1,0 +1,70 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Set where a group's new galleries go. For a viewer whose roles in the group hold group.configure (viewerState.canSetGalleryMode).",
+      "errors": [
+        {
+          "description": "Grain keeps no group of that DID.",
+          "name": "NotFound"
+        },
+        {
+          "description": "The viewer's roles in the group do not configure it.",
+          "name": "Forbidden"
+        },
+        {
+          "description": "The group has no members-only pool yet: an admin makes its galleries members-only at its host first.",
+          "name": "NoPool"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "group": {
+              "format": "did",
+              "type": "string"
+            },
+            "mode": {
+              "description": "Where new galleries go: the group's pool, for its members alone, or its members' public galleries. Galleries already in the group keep theirs.",
+              "knownValues": [
+                "members",
+                "public"
+              ],
+              "maxLength": 16,
+              "type": "string"
+            }
+          },
+          "required": [
+            "group",
+            "mode"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "mode": {
+              "description": "The group's gallery mode now, as groupView.galleries says it.",
+              "knownValues": [
+                "members",
+                "public"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "description": "Set a group's gallery mode, members-only or public, either way and as often as its admins like, once the group has its members-only pool (social.grain.group.pool), which an admin makes once at the group's host (viewerState.membersOnlyUrl). The mode decides only where new galleries go: the pool is kept as it is, and the galleries already in the group stay as they were, its public ones to anyone who sees it, its pool's to its members. Grain's alone.",
+  "id": "social.grain.group.setGalleryMode",
+  "lexicon": 1
+}

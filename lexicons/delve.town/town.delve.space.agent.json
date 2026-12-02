@@ -1,0 +1,14 @@
+{
+  "id": "town.delve.space.agent",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "space",
+      "title": "Agent",
+      "collections": [],
+      "description": "An agent's private state: its memory, conversations and tool calls. The space's authority is the agent's principal (ident.link agent-of). The principal and the agent are its read/write members."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

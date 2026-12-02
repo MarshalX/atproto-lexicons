@@ -1,0 +1,69 @@
+{
+  "id": "town.delve.admin.getInviteCodes",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "AccountUnavailable"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "codes",
+            "collection"
+          ],
+          "properties": {
+            "codes": {
+              "type": "array",
+              "items": {
+                "ref": "com.atproto.server.defs#inviteCode",
+                "type": "ref"
+              }
+            },
+            "invitedBy": {
+              "ref": "com.atproto.server.defs#inviteCode",
+              "type": "ref",
+              "description": "The redeemed invitation recorded at first Town admission, when available. Its assignee is the inviter, regardless of who created the code."
+            },
+            "collection": {
+              "enum": [
+                "enabled",
+                "disabled",
+                "unconfigured",
+                "external"
+              ],
+              "type": "string"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "did"
+        ],
+        "properties": {
+          "did": {
+            "type": "string",
+            "format": "did"
+          },
+          "includeUsed": {
+            "type": "boolean",
+            "default": false
+          },
+          "createAvailable": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "description": "Read Town invitation inventory and collection policy for an assignee. Only the configured moderation service may call this route."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

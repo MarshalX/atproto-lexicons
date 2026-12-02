@@ -1,0 +1,36 @@
+{
+  "id": "com.suibari.nagi.private.emojiFavorites",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "choices",
+          "updatedAt"
+        ],
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "refs": [
+                "com.suibari.nagi.getPreferences#unicodeFavorite",
+                "com.suibari.nagi.getPreferences#customFavorite"
+              ],
+              "type": "union"
+            },
+            "maxLength": 64
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "お気に入り絵文字のパレット。順序がそのまま表示順。 rkey は self。updatedAt は端末間の後勝ちの判定に使う。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

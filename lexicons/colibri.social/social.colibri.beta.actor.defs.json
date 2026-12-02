@@ -394,6 +394,16 @@
           },
           "description": "Communities in preferred sidebar order."
         },
+        "listeningSource": {
+          "type": "string",
+          "description": "Which listening activities others see. all shows every live one. A source shows only one, preferring that source.",
+          "knownValues": [
+            "all",
+            "teal.fm",
+            "rocksky.app",
+            "atradio.fm"
+          ]
+        },
         "spaceModerations": {
           "type": "array",
           "items": {

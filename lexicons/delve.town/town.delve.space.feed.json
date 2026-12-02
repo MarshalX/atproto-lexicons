@@ -1,0 +1,18 @@
+{
+  "id": "town.delve.space.feed",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "space",
+      "title": "Shared feed",
+      "collections": [
+        "town.delve.feed.post",
+        "town.delve.feed.like",
+        "town.delve.feed.repost"
+      ],
+      "description": "A space of town posts, likes and reposts under any authority, typically a group's discussion space under the group's DID on its group host. Members write in their own repos; the authority's policy decides who reads and writes."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

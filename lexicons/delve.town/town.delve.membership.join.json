@@ -14,6 +14,14 @@
             "inviteCode": {
               "type": "string",
               "maxLength": 128
+            },
+            "participation": {
+              "enum": [
+                "human18Plus",
+                "aiSystem"
+              ],
+              "type": "string",
+              "description": "Explicit participation declaration, independent of identity age. An active, unsuspended, already admitted member may fill a missing declaration with the current positive revision. Does not replace a retained declaration or constitute provider age assurance."
             }
           }
         },
@@ -33,6 +41,12 @@
         {
           "name": "MembershipDisabled",
           "description": "This AppView does not admit accounts by membership."
+        },
+        {
+          "name": "ParticipationNotAllowed"
+        },
+        {
+          "name": "InvalidParticipation"
         }
       ],
       "output": {
@@ -50,7 +64,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "Join the town, or rejoin after withdrawing. An account hosted on the town's own PDS needs no code; any other account presents an invite code: either a town invite or a code a member took from Settings on the town's PDS, which the join then spends. Requires auth."
+      "description": "Join the town, or rejoin after withdrawing. New members present a Town invitation regardless of account host. Previously admitted members rejoin without another code. Requires auth."
     }
   },
   "$type": "com.atproto.lexicon.schema",

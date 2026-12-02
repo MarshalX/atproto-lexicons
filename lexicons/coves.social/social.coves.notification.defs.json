@@ -8,7 +8,9 @@
         "postReply",
         "commentReply",
         "mention",
-        "upvote"
+        "upvote",
+        "communityInvitation",
+        "communityReport"
       ]
     },
     "preferences": {
@@ -44,8 +46,7 @@
       "required": [
         "reason",
         "sortAt",
-        "isRead",
-        "rootPost"
+        "isRead"
       ],
       "properties": {
         "author": {
@@ -226,6 +227,16 @@
             }
           }
         },
+        "community": {
+          "ref": "social.coves.community.post.defs#communityRef",
+          "type": "ref",
+          "description": "The community a communityInvitation invites the account to a role in, whose author is the inviter, or the community whose report queue a communityReport announces; present only for those reasons."
+        },
+        "reportCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Open reports in the community's moderation queue that its moderators can act on; present only for communityReport, which names no reporter."
+        },
         "upvoteCount": {
           "type": "integer",
           "minimum": 0,
@@ -241,7 +252,7 @@
           "description": "Up to 3 most recent qualifying voters on this network, newest first; absent when there are none, for example when every upvote is bridged. Newest is by when this AppView indexed the vote, not the vote record's createdAt."
         }
       },
-      "description": "One notification in the authenticated account's list."
+      "description": "One notification in the authenticated account's list. Every reason but communityInvitation and communityReport has rootPost."
     }
   },
   "$type": "com.atproto.lexicon.schema",
