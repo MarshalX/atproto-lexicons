@@ -28,12 +28,12 @@
           "createdAt": {
             "type": "string",
             "format": "datetime",
-            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix."
+            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was first created."
           },
           "updatedAt": {
             "type": "string",
             "format": "datetime",
-            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix."
+            "description": "Optional canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was last updated."
           },
           "currencyCode": {
             "type": "string",
@@ -54,7 +54,7 @@
           "catalogTarget": {
             "ref": "social.dracome.work.defs#catalogTarget",
             "type": "ref",
-            "description": "The work, and edition, this acquisition is about."
+            "description": "The work and edition that this acquisition is about."
           },
           "invoiceNumber": {
             "type": "string",

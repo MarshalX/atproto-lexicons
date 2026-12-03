@@ -494,6 +494,10 @@
           "type": "string",
           "format": "datetime",
           "description": "When it stops being redeemable, if ever."
+        },
+        "skipApproval": {
+          "type": "boolean",
+          "description": "Whether redeeming it admits the user directly in a community that requires approval to join."
         }
       },
       "description": "An invitation code."

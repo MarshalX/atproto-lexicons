@@ -4,9 +4,11 @@
     "contributorRole": {
       "type": "string",
       "maxLength": 64,
-      "description": "The role a person played in creating a book. Currently only 'author' is known. Additional roles (translator, illustrator, narrator, editor, etc.) are expected to be added over time by appending to knownValues — adding a new role is an additive, backwards-compatible lexicon change, not a versioning event. Consumers MUST tolerate unknown values.",
+      "description": "The role a person played in creating a book. Known roles are 'author', 'translator', and 'narrator'. Additional roles (illustrator, editor, etc.) are expected to be added over time by appending to knownValues — adding a new role is an additive, backwards-compatible lexicon change, not a versioning event. Consumers MUST tolerate unknown values.",
       "knownValues": [
-        "author"
+        "author",
+        "translator",
+        "narrator"
       ]
     },
     "creditedContributor": {

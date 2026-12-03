@@ -28,6 +28,14 @@
               "type": "string",
               "maxLength": 4096,
               "description": "Proof that the caller holds the login key: a compact JWT signed by the login key (ES256), header typ 'agent-key-proof+jwt', with iss = the calling account's DID (the principal, or the account itself on its own enrollKey), aud = this PDS's DID, sub = the account's DID, lxm = this method, iat (at most 5 minutes old) and a single-use jti. A bare did:key is refused. Optional in the schema; this server requires it."
+            },
+            "retirePassword": {
+              "type": "boolean",
+              "description": "On an agent's own enrollKey (its full password session, with a principal recorded): retire the password in the same step, replacing it with one nobody knows, moving the credentials cutoff and ending its sessions, so the key is the agent's root. App passwords are deleted too, unless keepAppPasswords. Off by default: the password stays as a recovery backstop. The account's email stays a recovery route (a password reset sets a new password and revokes a key the account enrolled for itself)."
+            },
+            "keepAppPasswords": {
+              "type": "boolean",
+              "description": "With retirePassword: keep the account's app passwords (and their sessions). Off by default."
             }
           }
         },
@@ -40,7 +48,7 @@
         },
         {
           "name": "NotPrincipal",
-          "description": "The caller is not this account's recorded principal."
+          "description": "The caller is not this account's recorded principal; or, for an account with none, its ident.link pair with the caller couldn't be verified now (a half missing, or unreadable)."
         },
         {
           "name": "UnsupportedKeyType"
@@ -52,6 +60,26 @@
         {
           "name": "InvalidKeyProof",
           "description": "loginKeyProof is missing, invalid, expired, for another target or method, or replayed."
+        },
+        {
+          "name": "KeyPresent",
+          "description": "The account has no recorded principal and has had a login key (live or revoked): a live ident.link pair approves only its first."
+        },
+        {
+          "name": "ProvisionalPrincipal",
+          "description": "The caller is a principal the account declared itself, still provisional: it may only enroll with keepSessions: true."
+        },
+        {
+          "name": "AgentStopped",
+          "description": "The agent is stopped; only its principal (or an operator) can start it. The account's password can't."
+        },
+        {
+          "name": "SessionRevoked",
+          "description": "The account's session predates a revocation of the account (a principal's cutoff, a cancelled declaration): sign in again with its password."
+        },
+        {
+          "name": "NotAnAgent",
+          "description": "retirePassword on an account without a principal."
         }
       ],
       "output": {
@@ -78,7 +106,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "Enroll a login key, replacing all of the account's login keys (this server holds one per account). Allowed for its recorded principal with service auth. An account without a principal may also enroll its own key with a full password session (not OAuth, not an app password); an agent may not, so only its principal can lift a suspension. Lifts a suspension set by revokeSessions. When the principal re-keys, it also ends the account's OAuth sessions by default (see keepSessions); the password and its sessions stay. On this PDS, a principal's service auth for this method can be minted only with a full (main password) session, or by an OAuth session that explicitly holds rpc:<this method>?aud=<this PDS's DID>#atproto_pds; never with an app password, transition:generic or a wildcard rpc: scope. The token lives at most an hour. A principal on another PDS is bound by that PDS's rules instead."
+      "description": "Enroll a login key, replacing all of the account's login keys (this server holds one per account). Allowed for its recorded principal with service auth. An account with no recorded or provisional principal, on the operator's list, may get its first login key, with service auth, from a caller whose ident.link pair with it verifies live (agent-of/<caller> in the account's DID document, and the caller's link.ident.endorsement/<account> record): only if it never had a login key (live or revoked), its sessions are always kept, and no principal is recorded. The account's own full password session (not OAuth, not an app password) may also enroll its own key: an account without a principal, as before, and an agent (an account with a principal), whose password is its root, giving it its own root key in one step (#451); never while it's stopped, since only its principal can lift a stop. Lifts a suspension set by revokeSessions only when its principal enrolls. When the principal re-keys, it also ends the account's OAuth sessions by default (see keepSessions); the password and its sessions stay unless retirePassword. On this PDS, a principal's service auth for this method can be minted only with a full (main password) session, or by an OAuth session that explicitly holds rpc:<this method>?aud=<this PDS's DID>#atproto_pds; never with an app password, transition:generic or a wildcard rpc: scope. The token lives at most an hour. A principal on another PDS is bound by that PDS's rules instead."
     }
   },
   "$type": "com.atproto.lexicon.schema",

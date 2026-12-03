@@ -40,6 +40,15 @@
             "format": "at-uri",
             "description": "AT-URI of the app.bsky.feed.post record this metadata belongs to."
           },
+          "tones": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 7
+            },
+            "maxLength": 5,
+            "description": "A black-and-white cover image's tones: up to five contrasting neutral greys as #rrggbb, darkest first, found by clustering the image's CIE L* lightness. What `palette` is to a colour image; displayed as swatches and placed on the Zone System scale (Zone 0 black to Zone X white, 10 L* per zone). Present only when `monochrome` is true. Absent on records written before tones existed."
+          },
           "colors": {
             "type": "array",
             "items": {
@@ -79,7 +88,7 @@
               "maxLength": 7
             },
             "maxLength": 8,
-            "description": "The cover image's actual colours, as #rrggbb, most prominent first. Up to eight: the largest distinct colours, plus accents — small but vivid regions a viewer notices first, which selection by area alone never surfaces. Displayed as unnamed swatches; `colors` remains what search filters on. Empty when monochrome. Absent on records written before palette extraction, which fall back to the hue buckets' stand-in colours."
+            "description": "The cover image's actual colours, as #rrggbb, most prominent first. Up to five distinct colours: each separate hue family in the frame gets one first — so a small colour opposite the rest is kept, which selection by area alone never surfaces — then the most prominent of the rest. Displayed as five equal swatches and a colour wheel; `colors` remains what search filters on. Records written before five-colour palettes hold up to eight; readers pick the same five from them. Empty when monochrome, which carries `tones` instead. Absent on records written before palette extraction, which fall back to the hue buckets' stand-in colours."
           },
           "location": {
             "type": "string",
@@ -125,6 +134,16 @@
           "monochrome": {
             "type": "boolean",
             "description": "True if the cover image is black-and-white / grayscale. Detected client-side at upload by averaging HSV saturation across a downscaled bitmap (threshold 0.05). Powers the Black & White feed."
+          },
+          "toneShares": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0
+            },
+            "maxLength": 5,
+            "description": "How much of the cover image each `tones` grey stands for, in basis points, positionally aligned with `tones`. Same shape as `paletteShares`."
           },
           "locationLat": {
             "type": "integer",
@@ -266,6 +285,15 @@
           "type": "ref",
           "description": "EXIF for THIS image, by embed position. Multi-image posts can mix cameras/lenses; the post page shows the entry matching the visible carousel image. The record-level exif field holds the first image's data for backward compatibility (search indexing, older clients)."
         },
+        "tones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 7
+          },
+          "maxLength": 5,
+          "description": "Tones for THIS image when it is black-and-white, by embed position, same shape as the record-level `tones`."
+        },
         "palette": {
           "type": "array",
           "items": {
@@ -287,7 +315,17 @@
         },
         "monochrome": {
           "type": "boolean",
-          "description": "True if THIS image is black-and-white. Carried per image because a post can mix a colour frame with a monochrome one, and a monochrome image's palette is deliberately ABSENT rather than a ramp of greys: on a B&W frame every histogram cell is grey and the swatches would describe sensor noise."
+          "description": "True if THIS image is black-and-white. Carried per image because a post can mix a colour frame with a monochrome one, and a monochrome image's palette is deliberately ABSENT rather than a ramp of greys: on a B&W frame every histogram cell is grey and the swatches would describe sensor noise. Its tonal range is recorded in `tones` instead."
+        },
+        "toneShares": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "maximum": 10000,
+            "minimum": 0
+          },
+          "maxLength": 5,
+          "description": "Coverage of each grey in THIS image's `tones`, in basis points, positionally aligned with it. Same shape as the record-level `toneShares`."
         },
         "locationLat": {
           "type": "integer",

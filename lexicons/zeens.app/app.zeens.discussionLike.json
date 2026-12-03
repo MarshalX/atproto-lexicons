@@ -1,0 +1,34 @@
+{
+  "id": "app.zeens.discussionLike",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "createdAt",
+          "app.zeens.v"
+        ],
+        "properties": {
+          "subject": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The app.zeens.discussion or app.zeens.discussionReply."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "app.zeens.v": {
+            "type": "integer"
+          }
+        }
+      },
+      "description": "A like on a group discussion or reply, in the liker's own repo. Zeens' own rather than app.bsky.feed.like, so group conversation stays out of Bluesky's like counts and notifications. Deleting it unlikes."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

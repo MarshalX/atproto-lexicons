@@ -14,7 +14,7 @@
           "bio": {
             "type": "string",
             "maxLength": 8192,
-            "description": "Optional free-text biography.",
+            "description": "Optional short plain-text biography.",
             "maxGraphemes": 2048
           },
           "mood": {
@@ -26,8 +26,17 @@
           "name": {
             "type": "string",
             "maxLength": 1024,
-            "description": "Display name in natural reading order (given name(s) before family name, e.g. 'Jane Doe', not library-cataloging order 'Doe, Jane').",
+            "description": "Display name: a real name, pen name or pseudonym. A personal name is written in natural reading order ('Jane Doe', not catalog order 'Doe, Jane').",
             "maxGraphemes": 256
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "ref": "social.dracome.actor.defs#link",
+              "type": "ref"
+            },
+            "maxLength": 10,
+            "description": "Optional ordered list of up to 10 links, in display order."
           },
           "avatar": {
             "ref": "social.dracome.embed.defs#image",
@@ -42,12 +51,12 @@
           "createdAt": {
             "type": "string",
             "format": "datetime",
-            "description": "ISO 8601 UTC datetime with trailing Z when this profile was created."
+            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was first created."
           },
           "updatedAt": {
             "type": "string",
             "format": "datetime",
-            "description": "Optional ISO 8601 UTC datetime with trailing Z when this profile was last updated."
+            "description": "Optional canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was last updated."
           },
           "personalName": {
             "type": "string",
@@ -57,7 +66,7 @@
           }
         }
       },
-      "description": "A shared base profile for any Dracome user, published to the user's own PDS as a singleton record. Carries the user's display name and optional biographical information."
+      "description": "A shared base profile for any Dracome user, stored as a singleton record. Carries the user's display name and optional biographical information."
     }
   },
   "$type": "com.atproto.lexicon.schema",

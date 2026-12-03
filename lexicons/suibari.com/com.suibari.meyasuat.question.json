@@ -1,0 +1,72 @@
+{
+  "id": "com.suibari.meyasuat.question",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "text",
+          "url",
+          "createdAt"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the meyasuat message page."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 30000,
+            "description": "The question text.",
+            "maxGraphemes": 10000
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "image"
+              ],
+              "properties": {
+                "alt": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "image": {
+                  "type": "blob",
+                  "accept": [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                  ],
+                  "maxSize": 1000000
+                }
+              }
+            },
+            "maxLength": 4
+          },
+          "subject": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the meyasuat box owner the question was sent to."
+          },
+          "anonymous": {
+            "type": "boolean",
+            "description": "True for an anonymous question that the box owner imported into their own repo in the box space. The record's author is then the owner, not the sender. Defaults to false when absent."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "A question sent through meyasuat. A named question is recorded in the sender's own repo: in the box owner's com.suibari.meyasuat.box space when both sides support it (private until answered), otherwise in the sender's public repo. An anonymous question is imported by the box owner into their own repo in that space."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

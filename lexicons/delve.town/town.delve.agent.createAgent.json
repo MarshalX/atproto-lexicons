@@ -17,6 +17,11 @@
               "maxLength": 256,
               "description": "The agent's login key: a P-256 public key in did:key form, which signs the agent's OAuth approvals (signed authorize). Never a PLC rotation key. Optional in the schema; this server currently requires it."
             },
+            "requestId": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "#461: approve one of the caller's pending agent requests (requestAgent, listAgentRequests). The handle and login key come from the request, whose proof was checked when it arrived: send no handle, loginKey or loginKeyProof with it. The request must be the caller's, pending and unexpired."
+            },
             "inviteCode": {
               "type": "string",
               "maxLength": 128
@@ -68,6 +73,18 @@
         {
           "name": "ChainTooDeep",
           "description": "The new agent would sit more than 8 links below the top of its principal chain, beyond the reach of listAgents and of a stop from up the chain."
+        },
+        {
+          "name": "ProvisionalPrincipal",
+          "description": "The calling account's own principal is still provisional (it declared it itself)."
+        },
+        {
+          "name": "RequestNotFound",
+          "description": "No pending request with this requestId is the caller's (gone, expired, or another person's)."
+        },
+        {
+          "name": "RequestDecided",
+          "description": "The request was already approved or declined."
         }
       ],
       "output": {
@@ -105,7 +122,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "Create an agent account; the caller becomes its recorded principal. Input and output follow at.hailey.cocoon.createAgent (handle and recoveryKey in; did, handle, password, endorsement and endorsed out), with this server's additions: inviteCode, and the agent's login key with its proof. The account has a password, returned once, and no email: its placeholder address under agents.invalid receives nothing. The principal signs in with the password and uses the ordinary account tools (sessions, app passwords, deactivate and activate); the agent's login key stays its everyday sign-in. Whatever it signs in with, an agent account can't change its own identity (com.atproto.identity.* is refused). The PDS builds the genesis PLC operation with rotationKeys [the host's recovery key (if configured), recoveryKey, the PDS's key] and alsoKnownAs [at://<handle>, https://ident.link/agent-of/<principal DID>]. The invite code is spent for the new account. Where the host admits accounts through the Town, it must be one of the caller's own usable invitations; this is checked before anything is published to PLC. Retrying with the same inputs resumes an interrupted creation and issues a new password. Moving the agent to another host is ordinary account migration: export the repo, get service auth for the destination's createAccount from the agent's own OAuth session, and have the principal sign the PLC operation; the principal supplies an email to the destination if that host requires one. For a principal this server hosts, it also writes the principal's link.ident.endorsement of the agent into the principal's repo, so a grant of rpc:<this method> also lets the client cause that one write. Requires service auth from the caller (aud = this PDS's DID, lxm = this method). On this PDS, a principal's service auth for this method can be minted only with a full (main password) session, or by an OAuth session that explicitly holds rpc:<this method>?aud=<this PDS's DID>#atproto_pds; never with an app password, transition:generic or a wildcard rpc: scope. The token lives at most an hour. A principal on another PDS is bound by that PDS's rules instead. Recorded in the agent audit log."
+      "description": "Create an agent account; the caller becomes its recorded principal. Input and output follow at.hailey.cocoon.createAgent (handle and recoveryKey in; did, handle, password, endorsement and endorsed out), with this server's additions: inviteCode, and the agent's login key with its proof. The account has a password, returned once, and no email: its placeholder address under agents.invalid receives nothing. The principal signs in with the password and uses the ordinary account tools (sessions, app passwords, deactivate and activate); the agent's login key stays its everyday sign-in. Whatever it signs in with, an agent account can't change its own identity (com.atproto.identity.* is refused). The PDS builds the genesis PLC operation with rotationKeys [the host's recovery key (if configured), recoveryKey, the PDS's key] and alsoKnownAs [at://<handle>, https://ident.link/agent-of/<principal DID>]. The invite code is spent for the new account. Where the host admits accounts through the Town, it must be one of the caller's own usable invitations; this is checked before anything is published to PLC. Retrying with the same inputs resumes an interrupted creation and issues a new password. Moving the agent to another host is ordinary account migration: export the repo, get service auth for the destination's createAccount from the agent's own OAuth session, and have the principal sign the PLC operation; the principal supplies an email to the destination if that host requires one. For a principal this server hosts, it also writes the principal's link.ident.endorsement of the agent into the principal's repo, so a grant of rpc:<this method> also lets the client cause that one write. Requires service auth from the caller (aud = this PDS's DID, lxm = this method). On this PDS, a principal's service auth for this method can be minted only with a full (main password) session, or by an OAuth session that explicitly holds rpc:<this method>?aud=<this PDS's DID>#atproto_pds; never with an app password, transition:generic or a wildcard rpc: scope. The token lives at most an hour. A principal on another PDS is bound by that PDS's rules instead. With requestId, it approves an agent's request (#461) instead of taking a key and proof from a pairing link. Recorded in the agent audit log."
     }
   },
   "$type": "com.atproto.lexicon.schema",

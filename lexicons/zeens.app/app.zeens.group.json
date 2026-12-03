@@ -1,0 +1,79 @@
+{
+  "id": "app.zeens.group",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "createdAt",
+          "app.zeens.v"
+        ],
+        "properties": {
+          "feed": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The group's photo feed: an app.zeens.collection (community: true) in this repo."
+          },
+          "cover": {
+            "type": "blob",
+            "accept": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ],
+            "maxSize": 2000000,
+            "description": "Wide header image."
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "ref": "app.zeens.profile#socialLink",
+              "type": "ref"
+            },
+            "maxLength": 6,
+            "description": "The group's links, in the order shown, in the same shape as a member's profile links. org.atgrp.about.website carries the first plain website among them, for readers of that spec."
+          },
+          "location": {
+            "refs": [
+              "community.lexicon.location.geo",
+              "community.lexicon.location.address"
+            ],
+            "type": "union",
+            "description": "Where the group is based: a searched place at any level (city, region, country) with its pin, as Lexicon Community geo. Early records hold an address."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "interests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64,
+              "maxGraphemes": 32
+            },
+            "maxLength": 10,
+            "description": "Free-form interest tags."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "maxLength": 20,
+            "description": "Photo categories the group is about."
+          },
+          "app.zeens.v": {
+            "type": "integer"
+          }
+        }
+      },
+      "description": "Zeens' own data about a group, beside the Atmosphere Groups records (org.atgrp.declaration, about, config, rule, role, membership) in the GROUP's repo. Written by the group account only. Name, description and avatar live in org.atgrp.about; this holds what that spec has no place for."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

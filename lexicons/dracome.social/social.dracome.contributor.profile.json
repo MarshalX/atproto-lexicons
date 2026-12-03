@@ -13,12 +13,12 @@
           "createdAt": {
             "type": "string",
             "format": "datetime",
-            "description": "ISO 8601 UTC datetime with trailing Z when this profile was created."
+            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was first created."
           },
           "updatedAt": {
             "type": "string",
             "format": "datetime",
-            "description": "Optional ISO 8601 UTC datetime with trailing Z when this profile was last updated."
+            "description": "Optional canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was last updated."
           },
           "identifiers": {
             "type": "array",
@@ -31,7 +31,7 @@
           }
         }
       },
-      "description": "An optional sibling profile for anyone credited on a book, published to the person's own PDS as a singleton record. Holds only the delta beyond the base actor profile — external identifiers from authority sources. Carries no name of its own; the display name always comes from the base social.dracome.actor.profile on the same identity."
+      "description": "An optional sibling profile for anyone credited on a book, stored as a singleton record. Holds only the delta beyond the base actor profile — external identifiers from authority sources. Carries no name of its own; the display name always comes from the base social.dracome.actor.profile on the same identity."
     }
   },
   "$type": "com.atproto.lexicon.schema",

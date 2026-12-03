@@ -98,60 +98,44 @@
               "butter"
             ]
           },
-          "frameWidget": {
-            "type": "object",
-            "required": [
-              "kind",
-              "place"
-            ],
-            "properties": {
-              "kind": {
-                "type": "string",
-                "description": "Which widget, as in to.atpota.poe.overlay.",
-                "knownValues": [
-                  "card",
-                  "strip",
-                  "badge",
-                  "apps",
-                  "forecast",
-                  "pulse",
-                  "moon",
-                  "mark",
-                  "loader",
-                  "tid",
-                  "flushes",
-                  "status",
-                  "music",
-                  "chat"
-                ]
-              },
-              "place": {
-                "type": "string",
-                "description": "Under the screen, or in the column beside it, under the camera.",
-                "knownValues": [
-                  "below",
-                  "beside"
-                ]
-              },
-              "scale": {
-                "type": "integer",
-                "maximum": 100,
-                "minimum": 50,
-                "description": "How much of its tile on the frame it fills, in percent: 100 fills it."
-              },
-              "style": {
-                "type": "string",
-                "maxLength": 32,
-                "description": "How it looks, for a widget with styles, as in to.atpota.poe.overlay."
-              }
-            }
-          },
           "showWidgets": {
             "type": "boolean",
             "description": "Whether the weather widgets from the overlay's settings show on this scene too."
+          },
+          "secondCamera": {
+            "ref": "#secondCamera",
+            "type": "ref"
           }
         }
       }
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "string",
+          "description": "The screen's size on the 1920x1080 canvas: 1440x810, 1280x720 or 1120x630.",
+          "knownValues": [
+            "big",
+            "medium",
+            "small"
+          ]
+        },
+        "words": {
+          "type": "boolean",
+          "description": "Whether the bar with the title and the line under it shows under the screen."
+        },
+        "widgets": {
+          "type": "array",
+          "items": {
+            "ref": "#frameWidget",
+            "type": "ref"
+          },
+          "maxLength": 16,
+          "description": "The overlay's widgets on the frame, each once, each a tile that fills its place."
+        }
+      },
+      "description": "The rest of the screen share's frame: how big the screen is, whether the bar with the title shows under it, and which widgets go round it. Without it, a big screen, the bar, and the weather badge under the camera."
     },
     "camera": {
       "type": "object",
@@ -206,6 +190,100 @@
         }
       },
       "description": "The starting screen's countdown: to a time, or a timer that starts when the scene is shown."
+    },
+    "frameWidget": {
+      "type": "object",
+      "required": [
+        "kind",
+        "place"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "Which widget, as in to.atpota.poe.overlay.",
+          "knownValues": [
+            "card",
+            "strip",
+            "badge",
+            "apps",
+            "forecast",
+            "pulse",
+            "moon",
+            "mark",
+            "loader",
+            "tid",
+            "flushes",
+            "status",
+            "music",
+            "chat"
+          ]
+        },
+        "place": {
+          "type": "string",
+          "description": "Under the screen, or in the column beside it, under the camera.",
+          "knownValues": [
+            "below",
+            "beside"
+          ]
+        },
+        "scale": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 50,
+          "description": "How much of its tile on the frame it fills, in percent: 100 fills it."
+        },
+        "style": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "How it looks, for a widget with styles, as in to.atpota.poe.overlay."
+        }
+      }
+    },
+    "secondCamera": {
+      "type": "object",
+      "required": [
+        "place"
+      ],
+      "properties": {
+        "size": {
+          "type": "string",
+          "description": "320, 400 or 480 pixels wide when wide; 200, 260 or 320 square. Smaller where there's less room (under the screen, under the camera). Without it, small.",
+          "knownValues": [
+            "small",
+            "medium",
+            "big"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "A name tag on its rim (\"dog cam\"). Empty for none.",
+          "maxGraphemes": 24
+        },
+        "place": {
+          "type": "string",
+          "description": "Where it goes. A corner is the canvas's on most screens, and on the screen share the screen's own (the window sits over the screen capture). column (under the camera) and below (under the screen, at the camera's end) are the screen share's; on another screen they're its top right and bottom right corners.",
+          "knownValues": [
+            "none",
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right",
+            "column",
+            "below"
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "description": "16:9, a rounded square, or a circle. Without it, wide.",
+          "knownValues": [
+            "wide",
+            "rounded",
+            "circle"
+          ]
+        }
+      },
+      "description": "One more window cut out of the screen, for another video under the overlay in OBS (a dog cam, a hands cam, a second angle). Any screen can have one. Without it, none."
     }
   },
   "$type": "com.atproto.lexicon.schema",

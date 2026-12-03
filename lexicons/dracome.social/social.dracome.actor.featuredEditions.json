@@ -18,7 +18,7 @@
               "type": "ref"
             },
             "maxLength": 5,
-            "description": "Ordered list of up to 5 featured edition targets."
+            "description": "Ordered list of up to 5 featured editions. An empty list is valid."
           },
           "createdAt": {
             "type": "string",

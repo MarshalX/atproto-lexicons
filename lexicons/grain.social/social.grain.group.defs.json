@@ -144,7 +144,7 @@
           "type": "string"
         },
         "galleries": {
-          "description": "The group's gallery mode, where its new galleries go: public galleries (ordinary galleries with a social.grain.group.submission), members-only ones (the social.grain.group.pool space), or none yet, for a group Grain is not connected to. A group with a pool goes either way (social.grain.group.setGalleryMode), and keeps the galleries it holds of both kinds: its pool's to its members, and its public ones to its members and, while it is public, to anyone who sees it.",
+          "description": "The group's gallery mode, where its new galleries go: public galleries (ordinary galleries with a social.grain.group.submission), members-only ones (the social.grain.group.pool space), or none yet, for a group Grain is not connected to. A group with a pool goes either way (social.grain.group.setGalleryMode) while its face is anyone's, and keeps the galleries it holds of both kinds: its pool's to its members, and its public ones to its members and, while it is public, to anyone who sees it. A secret group, whose face is its members' alone, is always members-only, whichever way it was set: its new galleries go into its pool, or nowhere until it has one.",
           "knownValues": [
             "public",
             "members",
@@ -668,17 +668,22 @@
           "type": "boolean"
         },
         "canPost": {
-          "description": "The viewer may post here: a member, and for members-only galleries, on a PDS that serves spaces.",
+          "description": "The viewer may post here: a member, and for members-only galleries, of a group with its pool, on a PDS that serves spaces.",
           "type": "boolean"
         },
         "canSetGalleryMode": {
-          "description": "The viewer may set the group's gallery mode, members-only or public, at once (social.grain.group.setGalleryMode): their roles hold group.configure, and the group has its pool.",
+          "description": "The viewer may set the group's gallery mode, members-only or public, at once (social.grain.group.setGalleryMode): their roles hold group.configure, the group has its pool, and its face is anyone's, as a secret group's galleries are members-only.",
           "type": "boolean"
         },
         "connectUrl": {
           "description": "Where an admin connects Grain to the group, while Grain reads none of it (galleries none): grain-serve's start of the approval at the group's host. For a viewer holding group.configure, or for anyone signed in where Grain knows no roster of the group to tell its admins by; the host lets only those its roles allow approve it.",
           "format": "uri",
           "type": "string"
+        },
+        "galleryCount": {
+          "description": "How many of the viewer's galleries the group's members-only pool holds, for them to delete there (social.grain.group.getPoolDeletionPlan). Absent where it holds none.",
+          "minimum": 1,
+          "type": "integer"
         },
         "inviteDismissed": {
           "description": "The viewer dismissed this group's invite in Grain (social.grain.group.dismissInvite), so Grain shows it no more. Only on a group's profile.",
@@ -698,7 +703,7 @@
           "type": "boolean"
         },
         "membersOnlyUrl": {
-          "description": "Where an admin makes the group's galleries members-only, while they are public and it has no pool yet: grain-serve's start of an approval at the group's host that makes the group's pool (social.grain.group.pool) and connects Grain again to read it. For a viewer holding group.configure; the host makes the pool only for those whose roles may make spaces. Once it has a pool, canSetGalleryMode says so instead.",
+          "description": "Where an admin makes the group's galleries members-only, while it has no pool yet: grain-serve's start of an approval at the group's host that makes the group's pool (social.grain.group.pool) and connects Grain again to read it. For a viewer holding group.configure; the host makes the pool only for those whose roles may make spaces. A secret group needs its pool before anyone posts to it. Once it has a pool, canSetGalleryMode says so instead.",
           "format": "uri",
           "type": "string"
         },
@@ -707,7 +712,7 @@
           "type": "boolean"
         },
         "post": {
-          "description": "Where a gallery the viewer posts to this group goes, for a member of a group whose galleries Grain reads; given with spacesUnsupported too, where it is not yet possible.",
+          "description": "Where a gallery the viewer posts to this group goes, for a member of a group whose galleries Grain reads; given with spacesUnsupported too, where it is not yet possible. None for a secret group with no pool yet: nothing is posted to it until it has one.",
           "ref": "#postTarget",
           "type": "ref"
         },
@@ -716,7 +721,7 @@
           "type": "string"
         },
         "spacesUnsupported": {
-          "description": "Members-only galleries, and the viewer's PDS serves no spaces.",
+          "description": "Members-only galleries in the group's pool, and the viewer's PDS serves no spaces.",
           "type": "boolean"
         },
         "submission": {

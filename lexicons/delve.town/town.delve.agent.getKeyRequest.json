@@ -1,0 +1,60 @@
+{
+  "id": "town.delve.agent.getKeyRequest",
+  "defs": {
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "knownValues": [
+                "none",
+                "pending",
+                "approved",
+                "declined",
+                "expired"
+              ]
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "principal": {
+              "type": "string",
+              "format": "did"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "did",
+          "loginKey"
+        ],
+        "properties": {
+          "did": {
+            "type": "string",
+            "format": "did"
+          },
+          "loginKey": {
+            "type": "string",
+            "maxLength": 256
+          }
+        }
+      },
+      "description": "What became of an account's first-key request for this key (requestFirstKey). No authentication: it is keyed by the account and the key, and says nothing else."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

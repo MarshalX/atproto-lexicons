@@ -3,12 +3,12 @@
     {
       "domain": "4000.radio",
       "status": "full",
-      "lexicons": 0,
-      "generated": 0,
+      "lexicons": 13,
+      "generated": 13,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 0,
-        "query": 0,
+        "record": 5,
+        "query": 6,
         "procedure": 0,
         "subscription": 0
       },
@@ -34,17 +34,19 @@
     },
     {
       "domain": "aesthetic.computer",
-      "status": "full",
-      "lexicons": 7,
-      "generated": 7,
+      "status": "partial",
+      "lexicons": 9,
+      "generated": 8,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 7,
+        "record": 8,
         "query": 0,
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [],
+      "skipped_lexicons": [
+        "computer.aesthetic.space"
+      ],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -206,7 +208,7 @@
     },
     {
       "domain": "atpota.to",
-      "status": "partial",
+      "status": "full",
       "lexicons": 8,
       "generated": 8,
       "provided_by_sdk": 0,
@@ -218,9 +220,7 @@
       },
       "skipped_lexicons": [],
       "skipped_methods": [],
-      "weakened_lexicons": [
-        "to.atpota.poe.scene"
-      ]
+      "weakened_lexicons": []
     },
     {
       "domain": "atstore.fyi",
@@ -514,13 +514,13 @@
     {
       "domain": "delve.town",
       "status": "partial",
-      "lexicons": 184,
-      "generated": 182,
+      "lexicons": 199,
+      "generated": 197,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 19,
-        "query": 91,
-        "procedure": 41,
+        "query": 95,
+        "procedure": 52,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -549,11 +549,11 @@
     {
       "domain": "dracome.social",
       "status": "full",
-      "lexicons": 18,
-      "generated": 18,
+      "lexicons": 25,
+      "generated": 25,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 12,
+        "record": 18,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -666,13 +666,13 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 124,
-      "generated": 118,
+      "lexicons": 128,
+      "generated": 122,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 11,
-        "query": 66,
-        "procedure": 31,
+        "query": 69,
+        "procedure": 32,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -1188,8 +1188,8 @@
     {
       "domain": "release.software",
       "status": "full",
-      "lexicons": 5,
-      "generated": 5,
+      "lexicons": 6,
+      "generated": 6,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 4,
@@ -1427,16 +1427,17 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 124,
-      "generated": 123,
+      "lexicons": 131,
+      "generated": 129,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 27,
-        "query": 52,
+        "record": 32,
+        "query": 53,
         "procedure": 41,
         "subscription": 0
       },
       "skipped_lexicons": [
+        "com.suibari.meyasuat.box",
         "com.suibari.nagi.private"
       ],
       "skipped_methods": [],
@@ -1728,11 +1729,11 @@
     {
       "domain": "zeens.app",
       "status": "full",
-      "lexicons": 61,
-      "generated": 61,
+      "lexicons": 67,
+      "generated": 67,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 18,
+        "record": 24,
         "query": 42,
         "procedure": 0,
         "subscription": 0
@@ -1787,8 +1788,10 @@
     "Skipped buzz.bookhive.getPersonalBookCover.json: defs.main.query.output.encoding: Value error, Encoding must be a single MIME type without parameters",
     "Skipped buzz.bookhive.getPersonalBookFile.json: defs.main.query.output.encoding: Value error, Encoding must be a single MIME type without parameters",
     "Skipped buzz.bookhive.uploadPersonalBook.json: defs.main.procedure.input.encoding: Value error, Encoding must be a single MIME type without parameters",
+    "Skipped com.suibari.meyasuat.box.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped com.suibari.nagi.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped community.lexicon.calendar.collection.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
+    "Skipped computer.aesthetic.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped dev.knotless.orgSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped dev.knotless.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped fm.plyr.privateMedia.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
@@ -1924,7 +1927,6 @@
     "Unresolved reference 'lex:social.colibri.message#attachment' in social.colibri.message: 'lex:social.colibri.message#attachment' is not a reference.",
     "Unresolved reference 'lex:social.colibri.moderation#subject' in social.colibri.moderation: 'lex:social.colibri.moderation#subject' is not a reference.",
     "Unresolved reference 'lex:social.colibri.role#channelOverride' in social.colibri.role: 'lex:social.colibri.role#channelOverride' is not a reference.",
-    "Unresolved reference '#frame' in to.atpota.poe.scene: '#frame' names a definition that 'to.atpota.poe.scene' does not have.",
     "Unresolved reference 'dev.cocore.defs#activityWindows' in dev.cocore.compute.modelActivity: 'dev.cocore.defs' (model 'ActivityWindows') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
     "Skipped method app.rocksky.feed.getStories: its body 'app.rocksky.feed.defs#storiesView' is not available",
     "Skipped method app.rocksky.mirror.putMirrorSource: its body 'app.rocksky.mirror.defs#mirrorSourceView' is not available",

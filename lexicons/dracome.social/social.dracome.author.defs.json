@@ -1,0 +1,31 @@
+{
+  "id": "social.dracome.author.defs",
+  "defs": {
+    "editionListEntry": {
+      "type": "object",
+      "required": [
+        "edition"
+      ],
+      "properties": {
+        "link": {
+          "ref": "social.dracome.actor.defs#link",
+          "type": "ref",
+          "description": "Optional link, for example to a pre-order page, with an optional short title."
+        },
+        "edition": {
+          "ref": "social.dracome.actor.defs#featuredEdition",
+          "type": "ref",
+          "description": "The edition and its portable identity snapshot, captured when this entry was last written."
+        },
+        "publicationDate": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "Publication date of the edition at the precision known: YYYY, YYYY-MM or YYYY-MM-DD. Required by the write service on every entry of a preOrders list, where readers use it to stop showing the entry once the edition is released."
+        }
+      },
+      "description": "A single entry of a social.dracome.author.editionList record: the featured edition (exact target plus portable identity snapshot) with an optional publication date and an optional link."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

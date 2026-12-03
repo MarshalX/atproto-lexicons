@@ -1,48 +1,48 @@
 {
-  "id": "at.atpcraft.player.chat",
+  "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
+      "description": "One chat message per player. The record key is the server's signing key id.",
       "key": "any",
-      "type": "record",
       "record": {
-        "type": "object",
+        "properties": {
+          "dimension": {
+            "description": "The dimension where the player was when they sent the message, e.g. minecraft:overworld.",
+            "maxLength": 256,
+            "type": "string"
+          },
+          "message": {
+            "description": "The plain text of the chat message.",
+            "maxLength": 1024,
+            "type": "string"
+          },
+          "position": {
+            "description": "The player's position when the message was sent.",
+            "ref": "at.atpcraft.player.defs#position",
+            "type": "ref"
+          },
+          "sentAt": {
+            "description": "When the message was sent (ISO 8601).",
+            "format": "datetime",
+            "type": "string"
+          },
+          "server": {
+            "description": "Identifier of the server where the message was sent.",
+            "maxLength": 256,
+            "type": "string"
+          }
+        },
         "required": [
           "sentAt",
           "message",
           "server"
         ],
-        "properties": {
-          "sentAt": {
-            "type": "string",
-            "format": "datetime",
-            "description": "When the message was sent (ISO 8601)."
-          },
-          "server": {
-            "type": "string",
-            "maxLength": 256,
-            "description": "Identifier of the server where the message was sent."
-          },
-          "message": {
-            "type": "string",
-            "maxLength": 1024,
-            "description": "The plain text of the chat message."
-          },
-          "position": {
-            "ref": "at.atpcraft.player.defs#position",
-            "type": "ref",
-            "description": "The player's position when the message was sent."
-          },
-          "dimension": {
-            "type": "string",
-            "maxLength": 256,
-            "description": "The dimension where the player was when they sent the message, e.g. minecraft:overworld."
-          }
-        }
+        "type": "object"
       },
-      "description": "One chat message per player. The record key is the server's signing key id."
+      "type": "record"
     }
   },
-  "$type": "com.atproto.lexicon.schema",
-  "lexicon": 1,
-  "description": "Player chat message records for ATPcraft. Each message sent by a player is stored as a record in their PDS."
+  "description": "Player chat message records for ATPcraft. Each message sent by a player is stored as a record in their PDS.",
+  "id": "at.atpcraft.player.chat",
+  "lexicon": 1
 }
