@@ -1,0 +1,51 @@
+{
+  "id": "app.zeens.groupModeration",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "action",
+          "createdAt",
+          "app.zeens.v"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The org.atgrp.rule it broke, when one was named."
+          },
+          "action": {
+            "type": "string",
+            "knownValues": [
+              "hide"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "subject": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The discussion or reply."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "app.zeens.v": {
+            "type": "integer"
+          }
+        }
+      },
+      "description": "A group moderator's decision about a member's record, written by the GROUP account in its own repo: the member's record stays in their repo, and readers leave it out of the group. Stands in for a com.atproto.label.record (!takedown) in the group's space until groups move onto atproto spaces. Deleting it undoes the decision."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

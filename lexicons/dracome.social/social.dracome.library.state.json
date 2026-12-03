@@ -26,7 +26,7 @@
           "createdAt": {
             "type": "string",
             "format": "datetime",
-            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix."
+            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was first created."
           },
           "startedAt": {
             "type": "string",
@@ -36,7 +36,7 @@
           "updatedAt": {
             "type": "string",
             "format": "datetime",
-            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix."
+            "description": "Optional canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was last updated."
           },
           "finishedAt": {
             "type": "string",

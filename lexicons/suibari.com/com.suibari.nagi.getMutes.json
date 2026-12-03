@@ -27,6 +27,13 @@
               "items": {
                 "type": "unknown"
               }
+            },
+            "contents": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              },
+              "description": "ミュートした投稿・リアクション・カスタム絵文字（通報時に「自分には表示しない」を選んだもの）。表示用の情報付き。"
             }
           }
         },

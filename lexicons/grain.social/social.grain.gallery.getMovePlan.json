@@ -1,0 +1,73 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Plan moving one of the viewer's public galleries into the members-only pool (the social.grain.group.pool space) of a group it was submitted to whose galleries are members-only: the gallery and its photos' records as they are, each photo with its EXIF, for an app to write into the viewer's repo in that space first, then delete the public ones as social.grain.gallery.getDeletionPlan plans. The photos' blobs are those their records hold, already in the viewer's repository. Without group, gallery or photos where it cannot be moved: no such group with its pool, the viewer no member of it, their PDS serving no spaces, or more photos than one send writes. Requires auth.",
+      "errors": [
+        {
+          "description": "The viewer has no gallery by that URI.",
+          "name": "NotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "gallery": {
+              "description": "The social.grain.gallery record, as it is.",
+              "type": "unknown"
+            },
+            "group": {
+              "description": "The group whose pool it moves into: the first it was submitted to that can take it.",
+              "ref": "social.grain.group.defs#groupViewBasic",
+              "type": "ref"
+            },
+            "photos": {
+              "description": "Its photos, in the order its items place them.",
+              "items": {
+                "ref": "#photo",
+                "type": "ref"
+              },
+              "maxLength": 21,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "gallery": {
+            "description": "The viewer's gallery to move.",
+            "format": "at-uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "gallery"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "photo": {
+      "description": "One photo of the gallery to move.",
+      "properties": {
+        "exif": {
+          "description": "Its social.grain.photo.exif record, as it is, where it has one.",
+          "type": "unknown"
+        },
+        "record": {
+          "description": "The social.grain.photo record, as it is, its blob already in the viewer's repository.",
+          "type": "unknown"
+        }
+      },
+      "required": [
+        "record"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "social.grain.gallery.getMovePlan",
+  "lexicon": 1
+}

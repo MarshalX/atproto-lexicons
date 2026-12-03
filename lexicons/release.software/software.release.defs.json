@@ -112,6 +112,58 @@
       ],
       "type": "object"
     },
+    "httpArtifact": {
+      "description": "A named downloadable file hosted at an external HTTPS URL. The URL locates the file; the CID identifies its bytes. Consumers MUST verify both CID and size before executing, installing, or extracting the file. Consumers fetching URLs MUST apply appropriate network access restrictions, including to redirects.",
+      "properties": {
+        "cid": {
+          "description": "Content identifier for the complete artifact file bytes, after decoding HTTP transfer and content encodings but before unpacking any artifact archive. MUST use CIDv1, lowercase base32 encoding, the raw codec (0x55), and a 32-byte SHA-256 (0x12) or BLAKE3 (0x1e) digest, following DASL (https://dasl.ing/cid.html) or BDASL (https://dasl.ing/bdasl.html). Consumers MUST support SHA-256 and MAY support BLAKE3. Publishers SHOULD use SHA-256 for broad interoperability. Consumers MUST NOT treat unsupported hash algorithms as verified. A BLAKE3 CID alone does not supply the proofs or transport needed for verified streaming or range retrieval.",
+          "format": "cid",
+          "type": "string"
+        },
+        "fileName": {
+          "description": "Suggested download filename, not a path. MUST NOT contain slashes, backslashes, or control characters, and MUST NOT be dot or dot-dot. Consumers MUST handle it as untrusted input and ensure it is safe for the destination filesystem. Filenames do not define target compatibility.",
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        "metadata": {
+          "description": "Typed ecosystem-specific metadata fragments. Metadata supplements core artifact fields and MUST NOT override or contradict them. Consumers may display or offer downloads of artifacts with unknown fragment types, but MUST NOT assume those fragments impose no additional requirements for automated installation. Unknown fragment types do not establish compatibility or suitability for automated installation.",
+          "items": {
+            "closed": false,
+            "refs": [],
+            "type": "union"
+          },
+          "type": "array"
+        },
+        "mimeType": {
+          "description": "Optional publisher-declared media type of the artifact file.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "size": {
+          "description": "Expected size in bytes of the file identified by the CID, after decoding HTTP content encodings but before unpacking any artifact archive.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "target": {
+          "description": "Intended runtime target. Omission means compatibility is unspecified, not universal.",
+          "ref": "#target",
+          "type": "ref"
+        },
+        "url": {
+          "description": "HTTPS download URL. Publishers SHOULD use durable URLs without embedded credentials or expiring access tokens. Redirects MUST remain HTTPS. A change in the bytes served does not change the artifact's declared identity.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fileName",
+        "url",
+        "cid",
+        "size"
+      ],
+      "type": "object"
+    },
     "target": {
       "description": "Coarse runtime compatibility for an artifact, not its build host. This is not a complete compatibility guarantee: OS versions, ABI, libc, and CPU features may impose additional requirements. Unknown values MUST NOT be treated as compatibility matches by consumers that do not understand them.",
       "properties": {

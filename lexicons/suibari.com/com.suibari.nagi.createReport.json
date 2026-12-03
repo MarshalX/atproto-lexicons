@@ -34,6 +34,11 @@
                   "format": "at-uri",
                   "description": "通報する com.suibari.nagi.post。reactor を付けたときは、リアクションが付いた投稿。"
                 },
+                "emoji": {
+                  "type": "string",
+                  "format": "at-uri",
+                  "description": "カスタム絵文字（blue.moji.collection.item）そのものを通報する。"
+                },
                 "space": {
                   "ref": "#spaceSubject",
                   "type": "ref"
@@ -44,7 +49,7 @@
                   "description": "付けると、この投稿にこの人が付けたリアクションを通報する。"
                 }
               },
-              "description": "uri（投稿・リアクション）か space（Nagi Space）のどちらか一方を指定する。"
+              "description": "uri（投稿・リアクション）、emoji（カスタム絵文字）、space（Nagi Space）のいずれか1つを指定する。"
             }
           }
         },

@@ -1,0 +1,71 @@
+{
+  "id": "social.dracome.blogger.profile",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "createdAt"
+        ],
+        "properties": {
+          "bio": {
+            "type": "string",
+            "maxLength": 8192,
+            "description": "Optional short plain-text biography.",
+            "maxGraphemes": 2048
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "Display name: a real name, pen name or pseudonym. A personal name is written in natural reading order ('Jane Doe', not catalog order 'Doe, Jane').",
+            "maxGraphemes": 256
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "ref": "social.dracome.actor.defs#link",
+              "type": "ref"
+            },
+            "maxLength": 10,
+            "description": "Optional ordered list of up to 10 links, in display order."
+          },
+          "avatar": {
+            "ref": "social.dracome.embed.defs#image",
+            "type": "ref",
+            "description": "Optional profile avatar image. Aspect-ratio enforcement (square) happens client-side, pre-upload; no aspectRatio field is carried on the lexicon."
+          },
+          "banner": {
+            "ref": "social.dracome.embed.defs#image",
+            "type": "ref",
+            "description": "Optional profile banner image. Aspect-ratio enforcement (wide) happens client-side, pre-upload; no aspectRatio field is carried on the lexicon."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was first created."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Optional canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was last updated."
+          },
+          "focusGenres": {
+            "type": "array",
+            "items": {
+              "ref": "social.dracome.work.defs#genre",
+              "type": "ref"
+            },
+            "maxLength": 10,
+            "description": "Optional genre focus: up to 10 genre slugs for what this person writes about or covers. A display list on the profile. The vocabulary may grow; consumers MUST tolerate unknown values."
+          }
+        }
+      },
+      "description": "The blogger facet profile of a dracome user, stored as a singleton record. It is independent of social.dracome.actor.profile and never mirrored into it."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

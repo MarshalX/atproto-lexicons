@@ -1,6 +1,6 @@
 # Supported services
 
-2527 of 2590 lexicons are packaged. Another 16 ship with the SDK itself.
+2580 of 2645 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -10,9 +10,9 @@
 
 | Service | Status | Lexicons | Records | Queries | Procedures | Skipped | Untyped refs in |
 |---|---|---|---|---|---|---|---|
-| `4000.radio` | Full | 0 of 0 | 0 | 0 | 0 |  |  |
+| `4000.radio` | Full | 13 of 13 | 5 | 6 | 0 |  |  |
 | `adsb.at` | Full | 12 of 12 | 8 | 0 | 0 |  |  |
-| `aesthetic.computer` | Full | 7 of 7 | 7 | 0 | 0 |  |  |
+| `aesthetic.computer` | Partial | 8 of 9 | 8 | 0 | 0 | 1 |  |
 | `agroconnect.nl` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `anisota.net` | Full | 12 of 12 | 11 | 0 | 0 |  |  |
 | `astro-colibri.science` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
@@ -22,7 +22,7 @@
 | `atmowx.net` | Full | 5 of 5 | 2 | 2 | 0 |  |  |
 | `atni.me` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
 | `atpcraft.at` | Partial | 5 of 5 | 4 | 0 | 0 |  | 1 |
-| `atpota.to` | Partial | 8 of 8 | 7 | 0 | 0 |  | 1 |
+| `atpota.to` | Full | 8 of 8 | 7 | 0 | 0 |  |  |
 | `atstore.fyi` | Full | 11 of 11 | 5 | 4 | 0 |  |  |
 | `blacksky.community` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
 | `blampow.app` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
@@ -38,16 +38,16 @@
 | `craftsky.social` | Full | 18 of 18 | 6 | 0 | 0 |  |  |
 | `currents.is` | Full | 23 of 23 | 5 | 14 | 0 |  |  |
 | `dailygame.space` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
-| `delve.town` | Partial | 182 of 184 | 19 | 91 | 41 | 2 |  |
+| `delve.town` | Partial | 197 of 199 | 19 | 95 | 52 | 2 |  |
 | `destinationcharged.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
-| `dracome.social` | Full | 18 of 18 | 12 | 0 | 0 |  |  |
+| `dracome.social` | Full | 25 of 25 | 18 | 0 | 0 |  |  |
 | `fedproxy.com` | Partial | 5 of 5 | 3 | 0 | 1 |  | 2 |
 | `fisl.dev` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `flashes.blue` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
 | `gainforest.app` | Full | 35 of 35 | 31 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 102 of 102 | 23 | 43 | 24 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 123 of 124 | 11 | 66 | 31 | 1 |  |
+| `grain.social` | Partial | 127 of 128 | 11 | 69 | 32 | 1 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 7 of 7 | 5 | 1 | 0 |  |  |
@@ -77,7 +77,7 @@
 | `publicdomainrelay.com` | Partial | 38 of 38 | 25 | 1 | 11 |  | 11 |
 | `pythonplayer123.dev` | Full | 5 of 5 | 5 | 0 | 0 |  |  |
 | `rcape.org` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
-| `release.software` | Full | 5 of 5 | 4 | 0 | 0 |  |  |
+| `release.software` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
 | `rocksky.app` | Partial | 83 of 83 | 15 | 40 | 15 | 2 | 6 |
 | `rpg.actor` | Full | 5 of 5 | 4 | 0 | 0 |  |  |
 | `sensorthings.dev` | Full | 11 of 11 | 10 | 0 | 0 |  |  |
@@ -91,7 +91,7 @@
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 56 of 56 | 17 | 13 | 17 |  | 2 |
 | `substratum.cloud` | Full | 17 of 17 | 1 | 0 | 0 |  |  |
-| `suibari.com` | Partial | 123 of 124 | 27 | 52 | 41 | 1 |  |
+| `suibari.com` | Partial | 129 of 131 | 32 | 53 | 41 | 2 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |
@@ -107,7 +107,7 @@
 | `wisp.place` | Partial | 5 of 7 | 3 | 0 | 0 | 2 |  |
 | `witchsky.app` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
 | `xptracker.app` | Full | 2 of 2 | 1 | 0 | 0 |  |  |
-| `zeens.app` | Full | 61 of 61 | 18 | 42 | 0 |  |  |
+| `zeens.app` | Full | 67 of 67 | 24 | 42 | 0 |  |  |
 | `zelk.space` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
 | `zzstoatzz.io` | Full | 9 of 9 | 8 | 1 | 0 |  |  |
 

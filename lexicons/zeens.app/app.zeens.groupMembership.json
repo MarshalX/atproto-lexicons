@@ -1,0 +1,34 @@
+{
+  "id": "app.zeens.groupMembership",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "group",
+          "createdAt",
+          "app.zeens.v"
+        ],
+        "properties": {
+          "group": {
+            "type": "string",
+            "format": "did",
+            "description": "The group's DID. Also the record key."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "app.zeens.v": {
+            "type": "integer"
+          }
+        }
+      },
+      "description": "A member's half of a group membership, in the MEMBER's repo, keyed by the group's DID. It counts only beside the group's org.atgrp.membership for the same member, as Atmosphere Groups' org.atgrp.confirmation does inside a members space; that record's literal:self key cannot name a group in a public repo, hence this one."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

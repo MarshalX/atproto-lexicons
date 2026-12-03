@@ -1,0 +1,24 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "detail": "Create, update, and delete all software.release records.",
+      "permissions": [
+        {
+          "collection": [
+            "software.release.project",
+            "software.release.manifest",
+            "software.release.version",
+            "software.release.channel"
+          ],
+          "resource": "repo",
+          "type": "permission"
+        }
+      ],
+      "title": "Full release management",
+      "type": "permission-set"
+    }
+  },
+  "id": "software.release.authFull",
+  "lexicon": 1
+}

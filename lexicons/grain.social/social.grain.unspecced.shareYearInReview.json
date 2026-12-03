@@ -1,0 +1,49 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Share the viewer's year on Grain (getYearInReview), so anyone may see it, or stop sharing it. A year short of its minimum photos cannot be shared. Kept by Grain's AppView with the viewer's preferences. Requires auth.",
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "shared": {
+              "description": "Whether anyone may see it, or the viewer alone.",
+              "type": "boolean"
+            },
+            "year": {
+              "minimum": 2024,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "year",
+            "shared"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "shared": {
+              "type": "boolean"
+            },
+            "year": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "year",
+            "shared"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "social.grain.unspecced.shareYearInReview",
+  "lexicon": 1
+}

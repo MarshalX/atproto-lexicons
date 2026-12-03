@@ -1,0 +1,65 @@
+{
+  "id": "com.suibari.meyasuat.config",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "createdAt"
+        ],
+        "properties": {
+          "inbox": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Where named questions to this box go. \"space\": the owner has a com.suibari.meyasuat.box space (self) and signed-in senders whose PDS supports spaces write there, private until answered. Absent: named questions are recorded in the sender's public repo.",
+            "knownValues": [
+              "space"
+            ]
+          },
+          "boxName": {
+            "type": "string",
+            "maxLength": 3000,
+            "description": "Display name of the box.",
+            "maxGraphemes": 100
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "colorTheme": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "OGP appearance preset id (see src/lib/theme.ts OG_THEMES). Falls back to the default theme when absent or unrecognized."
+          },
+          "notifyEnabled": {
+            "type": "boolean",
+            "description": "Whether DM notifications are enabled. Defaults to false when absent."
+          },
+          "backgroundImage": {
+            "type": "blob",
+            "accept": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "maxSize": 1000000,
+            "description": "Custom OGP background photo, pre-cropped client-side to 1200x630 (1.905:1) before upload."
+          },
+          "shareHandleEnabled": {
+            "type": "boolean",
+            "description": "Whether the owner's handle is shared when they ask questions. Defaults to false when absent."
+          },
+          "requireNamedEnabled": {
+            "type": "boolean",
+            "description": "Whether questions to this box require a signed-in (named) sender. Defaults to false when absent."
+          }
+        }
+      },
+      "description": "A meyasuat box owner's settings. Its existence also marks that the owner has a box. One per repo."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

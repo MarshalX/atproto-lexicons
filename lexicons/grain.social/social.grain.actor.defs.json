@@ -33,7 +33,7 @@
     "dismissedNotice": {
       "properties": {
         "notice": {
-          "description": "The announcement dismissed: groups, the Home feed's card introducing groups.",
+          "description": "The announcement dismissed: groups, the Home feed's card introducing groups; yearInReview-<year>, its card offering the account's year on Grain.",
           "knownValues": [
             "groups"
           ],
@@ -369,6 +369,11 @@
         "viewer": {
           "ref": "#viewerState",
           "type": "ref"
+        },
+        "yearInReview": {
+          "description": "To the account itself: its year on Grain on offer now, where there is one.",
+          "ref": "#yearInReview",
+          "type": "ref"
         }
       },
       "required": [
@@ -471,6 +476,32 @@
           "type": "boolean"
         }
       },
+      "type": "object"
+    },
+    "yearInReview": {
+      "description": "An account's year on Grain (social.grain.unspecced.getYearInReview) on offer to the account itself: from December 1 of the year through January of the next, once it has its photos.",
+      "properties": {
+        "dismissed": {
+          "description": "Whether it dismissed Home's card offering it, the notice yearInReview-<year> of its dismissedNoticesPref.",
+          "type": "boolean"
+        },
+        "final": {
+          "description": "Whether the year is over, so what it counts no longer changes.",
+          "type": "boolean"
+        },
+        "shared": {
+          "description": "Whether the account shared it, so anyone may see it.",
+          "type": "boolean"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "year",
+        "final",
+        "shared"
+      ],
       "type": "object"
     }
   },

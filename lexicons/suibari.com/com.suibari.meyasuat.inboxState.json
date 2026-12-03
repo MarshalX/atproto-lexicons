@@ -1,0 +1,37 @@
+{
+  "id": "com.suibari.meyasuat.inboxState",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "updatedAt"
+        ],
+        "properties": {
+          "read": {
+            "type": "boolean",
+            "description": "Whether the owner has read the question. Defaults to false when absent."
+          },
+          "answer": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The owner's public com.suibari.meyasuat.answer record, once answered."
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Whether the owner removed the question from their inbox. Another account's record cannot be deleted by the owner, so it is hidden instead. Defaults to false when absent."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "The box owner's private state for one question in their com.suibari.meyasuat.box space. Written only to the owner's own repo in that space. The record key is the meyasuat message id (the UUID at the end of the question's url)."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

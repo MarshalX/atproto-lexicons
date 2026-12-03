@@ -1,0 +1,155 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "An account's year on Grain, its Wrapped: slides, each a picture the server draws. The account itself sees its year, and anyone once it shares it (shareYearInReview); anyone else is answered a slide saying it is not shared.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "actor": {
+              "ref": "social.grain.actor.defs#profileView",
+              "type": "ref"
+            },
+            "card": {
+              "description": "The picture a link to the year unfurls into, 1200 by 630: its Top Nine once shared.",
+              "format": "uri",
+              "type": "string"
+            },
+            "final": {
+              "description": "Whether the year is over, so what the slides count no longer changes.",
+              "type": "boolean"
+            },
+            "galleryCount": {
+              "description": "The galleries with photos the account posted that year. To the account itself, and to anyone once it is shared.",
+              "type": "integer"
+            },
+            "minimum": {
+              "description": "The photos a year needs to be unwrapped, and shared.",
+              "type": "integer"
+            },
+            "photoCount": {
+              "description": "The photos in the galleries the account posted that year. To the account itself, and to anyone once it is shared.",
+              "type": "integer"
+            },
+            "shared": {
+              "description": "Whether the account shared its year, so anyone may see it.",
+              "type": "boolean"
+            },
+            "slides": {
+              "items": {
+                "ref": "#slide",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "topNine": {
+              "description": "The nine galleries of the year the most accounts favorited, the latest first among equals. To the account itself, and to anyone once it is shared, once the year has its minimum.",
+              "items": {
+                "ref": "social.grain.gallery.defs#galleryView",
+                "type": "ref"
+              },
+              "maxLength": 9,
+              "type": "array"
+            },
+            "viewer": {
+              "ref": "#viewerState",
+              "type": "ref"
+            },
+            "year": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "actor",
+            "year",
+            "final",
+            "shared",
+            "minimum",
+            "slides",
+            "card",
+            "viewer"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "actor": {
+            "format": "at-identifier",
+            "type": "string"
+          },
+          "year": {
+            "description": "The year, four digits, as the records' createdAt name it and a page's path gives it: from 2024. By default the year now in December, and the year before it in the rest of the year.",
+            "maxLength": 4,
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "slide": {
+      "description": "A slide: a picture the server draws, and what it says.",
+      "properties": {
+        "alt": {
+          "description": "What the picture says, for those who cannot see it.",
+          "type": "string"
+        },
+        "aspectRatio": {
+          "ref": "social.grain.defs#aspectRatio",
+          "type": "ref"
+        },
+        "id": {
+          "description": "Which slide: cover, the year over its most favorited gallery's photo; numbers, what the year counts and its photos in each month; top-nine, the Top Nine; gear, the cameras its photos name, the first with the focal length most used and its lens, where they name one; places, the regions its galleries were in, where they name one; type, its photographer's type and the part it plays on Grain, where its year stands out from everyone else's; summary, the year on one card to share, its Top Nine over what it was; soon, how many photos the year still needs; unshared, that it is not shared.",
+          "knownValues": [
+            "cover",
+            "numbers",
+            "top-nine",
+            "gear",
+            "places",
+            "type",
+            "summary",
+            "soon",
+            "unshared"
+          ],
+          "type": "string"
+        },
+        "image": {
+          "format": "uri",
+          "type": "string"
+        },
+        "link": {
+          "description": "The year's page on grain.social, to share, once it is shared.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "image",
+        "alt",
+        "aspectRatio"
+      ],
+      "type": "object"
+    },
+    "viewerState": {
+      "description": "How the viewer stands to the year.",
+      "properties": {
+        "own": {
+          "description": "Whether it is the viewer's own year, which they alone may share.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "own"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "social.grain.unspecced.getYearInReview",
+  "lexicon": 1
+}

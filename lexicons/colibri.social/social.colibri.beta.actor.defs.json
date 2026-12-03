@@ -640,6 +640,10 @@
           "minimum": 0,
           "description": "The volume of in-app sound effects such as message pings and call sounds, in percent. Absent means 100. A client that reads soundVolumes uses this only for the presence, mic and video groups that soundVolumes leaves out."
         },
+        "autoplayGifs": {
+          "type": "boolean",
+          "description": "Whether GIFs in chat play on their own. Absent means they do."
+        },
         "gifLoopLimit": {
           "type": "integer",
           "maximum": 5,

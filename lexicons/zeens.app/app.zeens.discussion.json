@@ -1,0 +1,70 @@
+{
+  "id": "app.zeens.discussion",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "group",
+          "title",
+          "text",
+          "createdAt",
+          "app.zeens.v"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 30000,
+            "maxGraphemes": 3000
+          },
+          "embed": {
+            "refs": [
+              "app.bsky.embed.external",
+              "app.bsky.embed.images",
+              "app.bsky.embed.record"
+            ],
+            "type": "union",
+            "description": "A link card, photos, or a quoted record, in Bluesky's own embed shapes."
+          },
+          "group": {
+            "type": "string",
+            "format": "did"
+          },
+          "langs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "language"
+            },
+            "maxLength": 3
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 1500,
+            "maxGraphemes": 150
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "ref": "app.bsky.richtext.facet",
+              "type": "ref"
+            },
+            "description": "Rich-text facets (mentions, links, tags) over text, reusing the Bluesky richtext lexicon."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "app.zeens.v": {
+            "type": "integer"
+          }
+        }
+      },
+      "description": "A discussion started in a group, in the author's own repo. Counts only while the author is a member of the group."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

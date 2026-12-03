@@ -1,0 +1,103 @@
+{
+  "id": "com.suibari.meyasuat.answer",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "question",
+          "answer",
+          "url",
+          "createdAt"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the meyasuat message page."
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 30000,
+            "description": "The answer text.",
+            "maxGraphemes": 10000
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "image"
+              ],
+              "properties": {
+                "alt": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "image": {
+                  "type": "blob",
+                  "accept": [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                  ],
+                  "maxSize": 1000000
+                }
+              }
+            },
+            "maxLength": 4,
+            "description": "Image snapshots of the question, copied into the box owner's public repo when the answer is posted (anonymous questions and questions from a private inbox)."
+          },
+          "subject": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the asker, if the question was sent with the sender's handle shared."
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 30000,
+            "description": "Text snapshot of the question being answered. Authoritative for anonymous questions and for questions from a private inbox.",
+            "maxGraphemes": 10000
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "questionRef": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "Optional strong reference to the asker's own com.suibari.meyasuat.question record, when one exists."
+          },
+          "spaceQuestionRef": {
+            "ref": "#spaceRecordRef",
+            "type": "ref",
+            "description": "Reference to the question record in the box owner's com.suibari.meyasuat.box space, which public readers cannot fetch. The question and images fields hold the public snapshot."
+          }
+        }
+      },
+      "description": "An answer posted through meyasuat, recorded in the box owner's own repo."
+    },
+    "spaceRecordRef": {
+      "type": "object",
+      "required": [
+        "uri",
+        "cid"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "uri": {
+          "type": "string",
+          "description": "at:space/{authority}/{spaceType}/{skey}/{author}/{collection}/{rkey}"
+        }
+      },
+      "description": "A strong reference to a record in a permissioned space (at:space/... URI)."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -24,6 +24,12 @@
             "social.dracome.library.collection.item",
             "social.dracome.actor.profile",
             "social.dracome.actor.featuredEditions",
+            "social.dracome.blogger.profile",
+            "social.dracome.blogger.recommendations",
+            "social.dracome.blogger.about",
+            "social.dracome.author.profile",
+            "social.dracome.author.about",
+            "social.dracome.author.editionList",
             "social.dracome.contributor.profile",
             "social.dracome.catalog.submission.work",
             "social.dracome.catalog.submission.edition"

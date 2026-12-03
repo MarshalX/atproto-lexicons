@@ -20,46 +20,11 @@
           "genres": {
             "type": "array",
             "items": {
-              "type": "string",
-              "maxLength": 64,
-              "knownValues": [
-                "romance",
-                "romantic_comedy",
-                "contemporary_romance",
-                "workplace_romance",
-                "wholesome_clean_romance",
-                "college_university_romance",
-                "historical_romance",
-                "western_rural_romance",
-                "love_triangle_romance",
-                "unlikely_lovers_romance",
-                "romantic_suspense",
-                "sports_romance",
-                "uniform_romance",
-                "medical_romance",
-                "rich_famous_romance",
-                "polyamory_romance",
-                "fantasy_paranormal_romance",
-                "time_travel_romance",
-                "dark_romance",
-                "bad_boy_bad_girl_romance",
-                "erotic_romance",
-                "fantasy",
-                "science_fiction",
-                "crime_mystery",
-                "thriller_suspense",
-                "horror",
-                "biography",
-                "history",
-                "self_help",
-                "young_adult",
-                "childrens",
-                "reference",
-                "religion_spirituality"
-              ]
+              "ref": "social.dracome.work.defs#genre",
+              "type": "ref"
             },
             "maxLength": 8,
-            "description": "Optional controlled list of genres, including subgenres. Known values form a controlled vocabulary that may grow; consumers MUST tolerate unknown values. Free-text subject tags are in the subjects field instead."
+            "description": "Optional controlled vocabulary of current genre slugs, including subgenres. The vocabulary may grow; consumers MUST tolerate unknown values. Free-text subject tags are in the subjects field instead."
           },
           "coverUri": {
             "type": "string",
@@ -83,17 +48,17 @@
           "createdAt": {
             "type": "string",
             "format": "datetime",
-            "description": "ISO 8601 UTC timestamp with trailing Z when this record was created."
+            "description": "Canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was first created."
           },
           "sourceUri": {
             "type": "string",
             "format": "uri",
-            "description": "Optional URL to this work's page on the submitter's own site."
+            "description": "Optional URL to this work's page on the submitter's own site. Runtime validation MUST restrict this to https:// URLs."
           },
           "updatedAt": {
             "type": "string",
             "format": "datetime",
-            "description": "Optional ISO 8601 UTC timestamp with trailing Z when this record was last updated by republishing."
+            "description": "Optional canonical UTC instant serialized as ISO 8601 with a trailing Z suffix, when this record was last updated."
           },
           "derivedFrom": {
             "ref": "#derivedFromRef",
@@ -131,7 +96,7 @@
           }
         }
       },
-      "description": "A submission record carrying candidate catalog data for a work, published by a trusted submitter to their own PDS. Repeatable; a submitter may create, update, or delete work-submission records over time."
+      "description": "A submission record carrying candidate catalog data for a work, published by a trusted submitter. Repeatable; a submitter may create, update, or delete work-submission records over time."
     },
     "derivedFromRef": {
       "type": "object",

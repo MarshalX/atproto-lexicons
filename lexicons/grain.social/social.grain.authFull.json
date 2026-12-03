@@ -62,6 +62,7 @@
             "social.grain.gallery.getFavorites",
             "social.grain.gallery.getGallery",
             "social.grain.gallery.getLocations",
+            "social.grain.gallery.getMovePlan",
             "social.grain.gallery.searchGalleries",
             "social.grain.graph.getBlocks",
             "social.grain.graph.getFollowers",
@@ -72,6 +73,7 @@
             "social.grain.graph.unmuteActor",
             "social.grain.group.dismissInvite",
             "social.grain.group.getMembers",
+            "social.grain.group.getPoolDeletionPlan",
             "social.grain.group.getRules",
             "social.grain.group.listGroups",
             "social.grain.group.muteGroup",
@@ -118,10 +120,12 @@
             "social.grain.unspecced.getStoryArchive",
             "social.grain.unspecced.getStoryAuthors",
             "social.grain.unspecced.getSuggestedFollows",
+            "social.grain.unspecced.getYearInReview",
             "social.grain.unspecced.markStoriesViewed",
             "social.grain.unspecced.searchActorsTypeahead",
             "social.grain.unspecced.searchGalleries",
-            "social.grain.unspecced.searchProfiles"
+            "social.grain.unspecced.searchProfiles",
+            "social.grain.unspecced.shareYearInReview"
           ],
           "resource": "rpc",
           "type": "permission"

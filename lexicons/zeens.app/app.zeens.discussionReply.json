@@ -1,0 +1,71 @@
+{
+  "id": "app.zeens.discussionReply",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "root",
+          "parent",
+          "text",
+          "createdAt",
+          "app.zeens.v"
+        ],
+        "properties": {
+          "root": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The app.zeens.discussion."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 30000,
+            "maxGraphemes": 3000
+          },
+          "embed": {
+            "refs": [
+              "app.bsky.embed.external",
+              "app.bsky.embed.images",
+              "app.bsky.embed.record"
+            ],
+            "type": "union",
+            "description": "A link card, photos, or a quoted record, in Bluesky's own embed shapes."
+          },
+          "langs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "language"
+            },
+            "maxLength": 3
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "ref": "app.bsky.richtext.facet",
+              "type": "ref"
+            },
+            "description": "Rich-text facets (mentions, links, tags) over text, reusing the Bluesky richtext lexicon."
+          },
+          "parent": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The discussion itself, or the reply being answered."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "app.zeens.v": {
+            "type": "integer"
+          }
+        }
+      },
+      "description": "A reply in a group discussion, in the author's own repo. Threads like a Bluesky reply: root is the discussion, parent what is being answered."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
