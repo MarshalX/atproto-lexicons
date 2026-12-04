@@ -1,0 +1,95 @@
+{
+  "id": "id.sifa.project.self",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "createdAt"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Primary URL of the project (website, repository, etc.)."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 2560,
+            "minLength": 1,
+            "description": "Project name.",
+            "maxGraphemes": 256
+          },
+          "avatar": {
+            "type": "blob",
+            "accept": [
+              "image/png",
+              "image/jpeg"
+            ],
+            "maxSize": 1000000,
+            "description": "Project avatar image. Max 1 MB, PNG or JPEG."
+          },
+          "labels": {
+            "refs": [
+              "com.atproto.label.defs#selfLabels"
+            ],
+            "type": "union",
+            "description": "Self-label values for this project record."
+          },
+          "status": {
+            "ref": "id.sifa.defs#projectStatus",
+            "type": "ref",
+            "description": "Current project status."
+          },
+          "endedAt": {
+            "type": "string",
+            "description": "Project end date in YYYY, YYYY-MM or YYYY-MM-DD format. Omit if ongoing."
+          },
+          "agentRef": {
+            "ref": "id.sifa.defs#agentRef",
+            "type": "ref",
+            "description": "The organization this project belongs to, as a single nested reference mirroring the flat organization / organizationDid / entityRef fields. Additive dual-write: the flat fields remain the source of truth for existing consumers."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this record was originally created."
+          },
+          "entityRef": {
+            "type": "string",
+            "format": "uri",
+            "description": "Portable, app-neutral identifier for the organization the user selected from a resolver dropdown: a Wikidata Q-ID URI (http://www.wikidata.org/entity/Q...), a ROR URI, or an LEI URI. Enables deterministic resolution to a canonical entity even before the organization claims an ATproto account. Absent for free-text entries."
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "Project start date in YYYY, YYYY-MM or YYYY-MM-DD format. Freeform (NOT strict datetime) to allow partial dates."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 50000,
+            "description": "Description of the project, its goals, and scope.",
+            "maxGraphemes": 5000
+          },
+          "organization": {
+            "type": "string",
+            "maxLength": 2560,
+            "description": "Name of the organization this project belongs to, if any.",
+            "maxGraphemes": 256
+          },
+          "organizationDid": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the organization this project belongs to, if any. Bridges to future organization entities."
+          }
+        }
+      },
+      "description": "Record representing a collaborative project. The rkey is a TID, not a literal 'self' — each user can create many projects."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "A collaborative project record. Lives in the project creator's PDS. TID-keyed so one user can create multiple projects. Supports multiple owners — the creator is the first owner, and any owner can promote core members."
+}

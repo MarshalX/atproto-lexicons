@@ -1,6 +1,25 @@
 {
   "$type": "com.atproto.lexicon.schema",
   "defs": {
+    "avatarNotice": {
+      "description": "Home's card asking an admin to give a group with no picture one, at its host.",
+      "properties": {
+        "dismissed": {
+          "description": "Whether the viewer dismissed the card, the notice of their dismissedNoticesPref.",
+          "type": "boolean"
+        },
+        "notice": {
+          "description": "The notice a dismissedNoticesPref holds to dismiss the card: groupAvatar-<the group's DID>.",
+          "maxLength": 64,
+          "type": "string"
+        }
+      },
+      "required": [
+        "notice",
+        "dismissed"
+      ],
+      "type": "object"
+    },
     "galleryGroupView": {
       "description": "The group a gallery is in, as its card and page show it: the group in passing, the author's submission that put it there (public galleries), the group's rules (to cite one in a report), and where the viewer stands with it.",
       "properties": {
@@ -666,6 +685,11 @@
         "acting": {
           "description": "The viewer is signed in as this group, of the opensocial prototype. Not set for an org.atgrp group, which members run by their roles.",
           "type": "boolean"
+        },
+        "avatarNotice": {
+          "description": "Home's card asking the viewer to give the group a picture: for a viewer holding group.configure, while the group has none.",
+          "ref": "#avatarNotice",
+          "type": "ref"
         },
         "canPost": {
           "description": "The viewer may post here: a member, and for members-only galleries, of a group with its pool, on a PDS that serves spaces.",

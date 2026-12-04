@@ -1,0 +1,71 @@
+{
+  "id": "com.suibari.nagi.tieOmikuji",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "slot"
+          ],
+          "properties": {
+            "slot": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "AuthRequired"
+        },
+        {
+          "name": "Closed"
+        },
+        {
+          "name": "SlotTaken"
+        },
+        {
+          "name": "NotDrawn"
+        },
+        {
+          "name": "AlreadyTied"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "paper",
+            "recordSaved"
+          ],
+          "properties": {
+            "slot": {
+              "type": "integer",
+              "description": "結んだ場所。まだ結んでいなければ付かない。"
+            },
+            "paper": {
+              "type": "unknown",
+              "description": "おみくじの紙（年・タイトル・項目・botたんの解説）。"
+            },
+            "removed": {
+              "type": "boolean",
+              "description": "結んだあとに本人が控えを消した。"
+            },
+            "recordSaved": {
+              "type": "boolean",
+              "description": "本人の repo に控えが保存されて紐に並んでいるか。"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "引いたおみくじを結ぶ場所を取る。先着で、取られていれば SlotTaken。結んだあとは変えられない。クライアントはこのあと本人の repo に com.suibari.nagi.omikuji を書く。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

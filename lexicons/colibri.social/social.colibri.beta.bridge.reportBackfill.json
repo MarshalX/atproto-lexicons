@@ -26,6 +26,7 @@
               "type": "string",
               "description": "How far the import is.",
               "knownValues": [
+                "queued",
                 "running",
                 "done",
                 "failed"

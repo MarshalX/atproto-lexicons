@@ -1,0 +1,64 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Read Cloud entitlement capabilities for the authenticated AT Protocol account (used as the service auth `lxm` for home-to-Cloud capability reads).",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "external_customer_id": {
+              "type": "string"
+            },
+            "external_subscription_id": {
+              "type": "string"
+            },
+            "grace_ends_at": {
+              "description": "End of the billing grace window, if any.",
+              "format": "datetime",
+              "type": "string"
+            },
+            "lapsed_at": {
+              "description": "Timestamp when the subscription lapsed, if any.",
+              "format": "datetime",
+              "type": "string"
+            },
+            "payment_provider": {
+              "description": "Billing provider identifier, if linked.",
+              "type": "string"
+            },
+            "plan_code": {
+              "description": "Active plan code for the account.",
+              "type": "string"
+            },
+            "quota_bytes": {
+              "description": "Account quota ceiling in bytes, if bounded.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "substratum_once_active": {
+              "description": "True when a perpetual Once license is active.",
+              "type": "boolean"
+            },
+            "support_email": {
+              "type": "string"
+            },
+            "used_bytes": {
+              "description": "Bytes currently counted toward the account quota.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "plan_code",
+            "used_bytes"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "query"
+    }
+  },
+  "id": "cloud.substratum.account.getCapabilities",
+  "lexicon": 1
+}

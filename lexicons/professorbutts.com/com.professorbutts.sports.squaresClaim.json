@@ -1,0 +1,40 @@
+{
+  "id": "com.professorbutts.sports.squaresClaim",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "board",
+          "cells",
+          "createdAt"
+        ],
+        "properties": {
+          "board": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "maximum": 99,
+              "minimum": 0
+            },
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "A player's request for squares on a squaresBoard, kept in the player's own repo. It counts only as the board's claimPolicy allows; the board is the final word."
+}

@@ -666,13 +666,13 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 128,
-      "generated": 122,
+      "lexicons": 131,
+      "generated": 125,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 11,
-        "query": 69,
-        "procedure": 32,
+        "query": 71,
+        "procedure": 33,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -1112,11 +1112,11 @@
     {
       "domain": "professorbutts.com",
       "status": "full",
-      "lexicons": 26,
-      "generated": 26,
+      "lexicons": 29,
+      "generated": 29,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 23,
+        "record": 26,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -1261,17 +1261,19 @@
     },
     {
       "domain": "sequential.work",
-      "status": "full",
-      "lexicons": 17,
-      "generated": 17,
+      "status": "partial",
+      "lexicons": 21,
+      "generated": 20,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 12,
+        "record": 14,
         "query": 0,
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [],
+      "skipped_lexicons": [
+        "work.sequential.actor.personal"
+      ],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1310,11 +1312,11 @@
     {
       "domain": "sifa.id",
       "status": "full",
-      "lexicons": 31,
-      "generated": 31,
+      "lexicons": 37,
+      "generated": 37,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 23,
+        "record": 29,
         "query": 1,
         "procedure": 0,
         "subscription": 0
@@ -1411,12 +1413,12 @@
     {
       "domain": "substratum.cloud",
       "status": "full",
-      "lexicons": 17,
-      "generated": 17,
+      "lexicons": 18,
+      "generated": 18,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 1,
-        "query": 0,
+        "query": 1,
         "procedure": 0,
         "subscription": 0
       },
@@ -1427,13 +1429,13 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 131,
-      "generated": 129,
+      "lexicons": 139,
+      "generated": 137,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 32,
-        "query": 53,
-        "procedure": 41,
+        "record": 33,
+        "query": 57,
+        "procedure": 44,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -1820,6 +1822,7 @@
     "Skipped tech.tokimeki.space.personal.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped town.delve.space.agent.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped town.delve.space.feed.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
+    "Skipped work.sequential.actor.personal.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped xyz.opnshelf.library.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped xyz.opnshelf.lists.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped xyz.opnshelf.notes.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",

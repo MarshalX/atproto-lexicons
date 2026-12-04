@@ -1,0 +1,51 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Vouch for the viewer to start groups on Grain's group host: once Grain checks again that the viewer meets getFounderEligibility's conditions, an admission Grain signs for them (a JWT for the host's org.atgrp.internal.redeemAdmission, lasting thirty minutes), in the address the viewer is sent to. Requires auth.",
+      "errors": [
+        {
+          "description": "No account asks.",
+          "name": "AuthenticationRequired"
+        },
+        {
+          "description": "The viewer does not meet getFounderEligibility's conditions.",
+          "name": "NotEligible"
+        },
+        {
+          "description": "The PLC directory did not say just now when the viewer's account was made: ask again.",
+          "name": "AccountAgeUnknown"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "url": {
+              "description": "Where to send the viewer: the group host's page for starting a group, the admission as its admit parameter.",
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "turnstile": {
+            "description": "Ignored. The Cloudflare Turnstile token Grain's page for starting a group once sent, before Grain stopped asking for one.",
+            "maxLength": 2048,
+            "type": "string"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.group.getFounderAdmission",
+  "lexicon": 1
+}

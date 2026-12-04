@@ -1,11 +1,11 @@
 # Supported services
 
-2580 of 2645 lexicons are packaged. Another 16 ship with the SDK itself.
+2604 of 2670 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
-| Full | 72 | Every lexicon is generated as published. |
-| Partial | 27 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
+| Full | 71 | Every lexicon is generated as published. |
+| Partial | 28 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
 | Not supported | 1 | Nothing could be generated. |
 
 | Service | Status | Lexicons | Records | Queries | Procedures | Skipped | Untyped refs in |
@@ -47,7 +47,7 @@
 | `gainforest.app` | Full | 35 of 35 | 31 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 102 of 102 | 23 | 43 | 24 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 127 of 128 | 11 | 69 | 32 | 1 |  |
+| `grain.social` | Partial | 130 of 131 | 11 | 71 | 33 | 1 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 7 of 7 | 5 | 1 | 0 |  |  |
@@ -73,7 +73,7 @@
 | `plyr.fm` | Partial | 8 of 12 | 4 | 0 | 0 | 4 |  |
 | `podping.at` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `postgame.at` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
-| `professorbutts.com` | Full | 26 of 26 | 23 | 0 | 0 |  |  |
+| `professorbutts.com` | Full | 29 of 29 | 26 | 0 | 0 |  |  |
 | `publicdomainrelay.com` | Partial | 38 of 38 | 25 | 1 | 11 |  | 11 |
 | `pythonplayer123.dev` | Full | 5 of 5 | 5 | 0 | 0 |  |  |
 | `rcape.org` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
@@ -81,17 +81,17 @@
 | `rocksky.app` | Partial | 83 of 83 | 15 | 40 | 15 | 2 | 6 |
 | `rpg.actor` | Full | 5 of 5 | 4 | 0 | 0 |  |  |
 | `sensorthings.dev` | Full | 11 of 11 | 10 | 0 | 0 |  |  |
-| `sequential.work` | Full | 17 of 17 | 12 | 0 | 0 |  |  |
+| `sequential.work` | Partial | 20 of 21 | 14 | 0 | 0 | 1 |  |
 | `shelf.cafe` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
 | `shelfcheck.org` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
-| `sifa.id` | Full | 31 of 31 | 23 | 1 | 0 |  |  |
+| `sifa.id` | Full | 37 of 37 | 29 | 1 | 0 |  |  |
 | `skyblur.uk` | Full | 8 of 8 | 2 | 0 | 5 |  |  |
 | `sprk.so` | Full | 89 of 89 | 12 | 42 | 11 |  |  |
 | `standard-reader.app` | Partial | 71 of 71 | 13 | 35 | 19 | 1 |  |
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 56 of 56 | 17 | 13 | 17 |  | 2 |
-| `substratum.cloud` | Full | 17 of 17 | 1 | 0 | 0 |  |  |
-| `suibari.com` | Partial | 129 of 131 | 32 | 53 | 41 | 2 |  |
+| `substratum.cloud` | Full | 18 of 18 | 1 | 1 | 0 |  |  |
+| `suibari.com` | Partial | 137 of 139 | 33 | 57 | 44 | 2 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |

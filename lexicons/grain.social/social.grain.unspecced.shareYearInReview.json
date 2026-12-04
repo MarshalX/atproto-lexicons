@@ -2,13 +2,13 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "Share the viewer's year on Grain (getYearInReview), so anyone may see it, or stop sharing it. A year short of its minimum photos cannot be shared. Kept by Grain's AppView with the viewer's preferences. Requires auth.",
+      "description": "Once shared the viewer's year on Grain (getYearInReview), so anyone may see it, or stopped sharing it. Every year is now anyone's to see: it still answers, for the app builds that call it, and keeps what it is sent with the viewer's preferences, but nothing reads that. A year short of its minimum photos cannot be shared. Requires auth.",
       "input": {
         "encoding": "application/json",
         "schema": {
           "properties": {
             "shared": {
-              "description": "Whether anyone may see it, or the viewer alone.",
+              "description": "Whether the viewer marks the year shared. Every year is anyone's to see either way.",
               "type": "boolean"
             },
             "year": {

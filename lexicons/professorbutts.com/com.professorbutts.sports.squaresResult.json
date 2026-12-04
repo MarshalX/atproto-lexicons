@@ -1,0 +1,94 @@
+{
+  "id": "com.professorbutts.sports.squaresResult",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "board",
+          "game",
+          "period",
+          "score",
+          "cell",
+          "createdAt"
+        ],
+        "properties": {
+          "cell": {
+            "type": "integer",
+            "maximum": 99,
+            "minimum": 0
+          },
+          "game": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The exact game record version the score was read from."
+          },
+          "board": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref"
+          },
+          "score": {
+            "ref": "#score",
+            "type": "ref"
+          },
+          "period": {
+            "type": "string",
+            "maxLength": 16,
+            "knownValues": [
+              "q1",
+              "half",
+              "q3",
+              "final"
+            ]
+          },
+          "winner": {
+            "ref": "#winner",
+            "type": "ref",
+            "description": "Left out when the square is empty."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "Record key: '<board did suffix>-<board rkey>-<period>', e.g. 'x6njyeyi47bqs2kueuv3mrg5-3mabc-q1'."
+    },
+    "score": {
+      "type": "object",
+      "required": [
+        "top",
+        "side"
+      ],
+      "properties": {
+        "top": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "side": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "winner": {
+      "type": "object",
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 320,
+          "maxGraphemes": 32
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "The winning square of one period on a squaresBoard, written by a scorekeeper (the scores bot) once the period ends. Anyone can recompute it from the board and the game record it points at."
+}

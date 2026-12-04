@@ -1,0 +1,37 @@
+{
+  "id": "work.sequential.authPersonal",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "permission-set",
+      "title": "Private lists and reading history",
+      "detail": "Keep private reading lists, reading progress and history, and series you're not interested in.",
+      "description": "Permissions for reader apps: create the reader's own work.sequential.actor.personal space, and read and write the records in it.",
+      "permissions": [
+        {
+          "skey": "self",
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "work.sequential.actor.personal",
+          "collection": [
+            "work.sequential.graph.list",
+            "work.sequential.actor.readingProgress",
+            "work.sequential.graph.notInterested"
+          ]
+        }
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

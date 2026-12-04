@@ -40,6 +40,15 @@
               "type": "ref",
               "description": "今年のアドベントカレンダーの既読と、開封演出を見終えた自分のカードの日。"
             },
+            "replyLength": {
+              "type": "string",
+              "description": "Nagiの通常の投稿・返信へのbotたんの返事の長さ。未設定はnormal。",
+              "knownValues": [
+                "short",
+                "normal",
+                "long"
+              ]
+            },
             "tagFavorites": {
               "type": "array",
               "items": {

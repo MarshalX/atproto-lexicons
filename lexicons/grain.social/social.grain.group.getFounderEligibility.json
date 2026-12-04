@@ -1,0 +1,69 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Whether Grain vouches for the viewer to start groups on its group host (social.grain.group.getFounderAdmission), and which of its conditions the viewer meets: an account at least minimumAgeDays old on the network, by the first operation of its PLC history, and no spam label from Grain's labeler. Requires auth.",
+      "errors": [
+        {
+          "description": "No account asks.",
+          "name": "AuthenticationRequired"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "accountAge": {
+              "description": "Whether Grain knows when the account was made: known (accountCreatedAt says when), noHistory (its DID has no PLC history, as a did:web has none, so Grain does not vouch for it), or unknown (the PLC directory did not say just now: ask again).",
+              "knownValues": [
+                "known",
+                "noHistory",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "accountCreatedAt": {
+              "description": "When the account was made: the first operation of its PLC history. Absent where accountAge is not known.",
+              "format": "datetime",
+              "type": "string"
+            },
+            "eligible": {
+              "description": "Whether the viewer meets every condition, so that getFounderAdmission vouches for them.",
+              "type": "boolean"
+            },
+            "host": {
+              "description": "The group host Grain vouches for people to, where they start groups. Absent where this server vouches for no one.",
+              "format": "uri",
+              "type": "string"
+            },
+            "labeledSpam": {
+              "description": "Whether Grain's labeler labels the account, or one of its records, spam.",
+              "type": "boolean"
+            },
+            "minimumAgeDays": {
+              "description": "How old, in days, an account must be before Grain vouches for it: seven unless this server says otherwise.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "oldEnough": {
+              "description": "Whether the viewer's account was made at least minimumAgeDays ago.",
+              "type": "boolean"
+            },
+            "oldEnoughAt": {
+              "description": "When the account is minimumAgeDays old, to the second: accountCreatedAt and that many days. Absent where accountAge is not known.",
+              "format": "datetime",
+              "type": "string"
+            }
+          },
+          "required": [
+            "eligible"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.group.getFounderEligibility",
+  "lexicon": 1
+}

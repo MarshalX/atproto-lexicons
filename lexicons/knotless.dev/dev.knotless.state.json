@@ -33,6 +33,12 @@
             "minLength": 40,
             "type": "string"
           },
+          "head": {
+            "description": "For `merged`, the hex object ID the pull's head was at as it merged: the commits its author pushed, which a squash leaves out of from..commit. Readers may show them as its author's too, as the merge took them.",
+            "maxLength": 64,
+            "minLength": 40,
+            "type": "string"
+          },
           "pull": {
             "description": "For `closed` on an issue, the dev.knotless.pull whose merge closed it, as its title or body named the issue after a closing keyword such as `Fixes`. Beside `since`, the pull a pull was moved off as it landed.",
             "format": "at-uri",
