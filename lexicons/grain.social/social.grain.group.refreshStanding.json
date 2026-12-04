@@ -1,0 +1,53 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Read the group's members and requests to join again from its host, where Grain is connected to it, before answering; then answer the viewer's standing in it, as the group's viewerState (social.grain.group.defs#viewerState) then says it. Requires auth.",
+      "errors": [
+        {
+          "description": "The group's host failed the read.",
+          "name": "UpstreamFailure"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "group": {
+              "format": "did",
+              "type": "string"
+            }
+          },
+          "required": [
+            "group"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "member": {
+              "description": "Whether the viewer is a member of the group, as viewerState.member says it.",
+              "type": "boolean"
+            },
+            "pending": {
+              "description": "Whether the viewer's request to join the group waits for its admins, as viewerState.pending says it.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "member",
+            "pending"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "description": "Read a group again from its host, then say where the viewer stands in it. For a client that has just joined or left a group, asked to join it, or cancelled a request, at the group's host (org.atgrp.requestJoin, org.atgrp.leaveGroup, org.atgrp.cancelJoinRequest): Grain otherwise learns of it only as the host tells it, which may come after the client reads the group again. A group Grain is not connected to is not read, and the answer is where the viewer stood as Grain last read it. Requires auth. Grain's alone.",
+  "id": "social.grain.group.refreshStanding",
+  "lexicon": 1
+}

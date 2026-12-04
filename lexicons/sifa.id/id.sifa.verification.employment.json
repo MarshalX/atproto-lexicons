@@ -1,0 +1,104 @@
+{
+  "id": "id.sifa.verification.employment",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "position",
+          "status",
+          "methods",
+          "title",
+          "startedAt",
+          "verifiedAt",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 2560,
+            "minLength": 1,
+            "description": "Job title snapshot from the position at issue time. Consumers compare it with the live position to notice edits.",
+            "maxGraphemes": 256
+          },
+          "status": {
+            "ref": "id.sifa.defs#employmentStatus",
+            "type": "ref",
+            "description": "Whether the verified employment is current or past."
+          },
+          "endedAt": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "End date in YYYY, YYYY-MM or YYYY-MM-DD format when status is past."
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "ref": "id.sifa.defs#verificationMethod",
+              "type": "ref"
+            },
+            "maxLength": 4,
+            "minLength": 1,
+            "description": "Every method that currently backs this verification."
+          },
+          "subject": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the person whose employment was verified."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "ref": "id.sifa.defs#externalRecordRef",
+              "type": "ref"
+            },
+            "maxLength": 20,
+            "description": "Public records that back the verification, such as the organization's id.sifa.org.employmentAttestation. Never private evidence."
+          },
+          "position": {
+            "ref": "id.sifa.defs#externalRecordRef",
+            "type": "ref",
+            "description": "The subject's id.sifa.profile.position record. Resolve the AT-URI live; the CID is an integrity hint."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this record was created."
+          },
+          "entityRef": {
+            "type": "string",
+            "format": "uri",
+            "description": "Portable identifier (Wikidata Q-ID URI, ROR URI, or LEI URI) of the employing legal entity, when known."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When this verification lapses unless renewed. Present only while a current position rests on email verification alone. Consumers treat a record past this time as lapsed."
+          },
+          "startedAt": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "Start date snapshot in YYYY, YYYY-MM or YYYY-MM-DD format."
+          },
+          "verifiedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the most recent backing verification was made."
+          },
+          "organization": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the organization's account, when the organization is on the network."
+          }
+        }
+      },
+      "description": "Record issued by Sifa stating that it verified the subject's employment in a position. Only records authored by the issuer DID count. Deleting the record is a revocation; status and method changes update the same record. expiresAt is set only while a current position rests on email verification alone. The record carries method tokens only, never an email address or domain. Absence of a record is not a negative signal."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "Sifa's own statement that it verified a person's employment. Written only by Sifa's published issuer account, about someone else, the way a trusted verifier writes app.bsky.graph.verification. Consumers trust the issuer DID, not the repository the record appears in: a copy of this record in any other repository carries no meaning."
+}

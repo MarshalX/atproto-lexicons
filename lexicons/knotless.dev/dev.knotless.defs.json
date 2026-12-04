@@ -96,7 +96,7 @@
       "description": "What a pull brings in: for a merged one, what its merge brought into the base; otherwise what its branch has since it left the base.",
       "properties": {
         "commits": {
-          "description": "Oldest first.",
+          "description": "Oldest first. For a squashed pull whose `merged` state names its head, the commits its author pushed, on the pages of the repository they were pushed to, rather than the squash.",
           "items": {
             "ref": "#commitView",
             "type": "ref"

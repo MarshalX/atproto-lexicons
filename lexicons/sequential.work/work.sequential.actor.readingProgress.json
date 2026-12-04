@@ -1,0 +1,73 @@
+{
+  "id": "work.sequential.actor.readingProgress",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "progress",
+          "updatedAt"
+        ],
+        "properties": {
+          "readAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The date and time the reader first finished the work. Set once, and kept when they read it again. The app decides how far counts as finished."
+          },
+          "subject": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the work.sequential.chapter or work.sequential.strip record being read. Use the DID form (at://did:...), not a handle."
+          },
+          "position": {
+            "ref": "#position",
+            "type": "ref",
+            "description": "Where the reader left off, for resuming. May be behind progress if they went back. Omitted when they aren't partway through."
+          },
+          "progress": {
+            "type": "integer",
+            "maximum": 10000,
+            "minimum": 0,
+            "description": "The furthest the reader has got, in ten-thousandths of the work (0-10000)."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The date and time the reader first opened the work."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The date and time this record was last written."
+          }
+        }
+      },
+      "description": "How far a reader has read a chapter or strip. One record per work: the record key is the subject's AT-URI without 'at://' and with each '/' replaced by ':' (ex: did:plc:abc123:work.sequential.chapter:xyz789). Only stored in the reader's work.sequential.actor.personal space, never in their public repo."
+    },
+    "position": {
+      "type": "object",
+      "required": [
+        "index"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index into the chapter's pages or slices. 0 for a strip."
+        },
+        "offset": {
+          "type": "integer",
+          "maximum": 10000,
+          "minimum": 0,
+          "description": "How far into that page or slice, in ten-thousandths of its height (0-10000)."
+        }
+      },
+      "description": "A place in a chapter or strip."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

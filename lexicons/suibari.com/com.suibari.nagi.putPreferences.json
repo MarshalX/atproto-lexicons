@@ -60,6 +60,15 @@
               },
               "description": "送った項目だけを進める。既読の日は戻らず、開封済みの日は消えない。"
             },
+            "replyLength": {
+              "type": "string",
+              "description": "Nagiの通常の投稿・返信へのbotたんの返事の長さ。送らなければ変更しない。",
+              "knownValues": [
+                "short",
+                "normal",
+                "long"
+              ]
+            },
             "tagFavorites": {
               "type": "array",
               "items": {
@@ -190,6 +199,15 @@
             "adventRead": {
               "ref": "com.suibari.nagi.getPreferences#adventRead",
               "type": "ref"
+            },
+            "replyLength": {
+              "type": "string",
+              "description": "Nagiの通常の投稿・返信へのbotたんの返事の長さ。未設定はnormal。",
+              "knownValues": [
+                "short",
+                "normal",
+                "long"
+              ]
             },
             "tagFavorites": {
               "type": "array",

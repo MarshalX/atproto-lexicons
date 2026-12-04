@@ -33,7 +33,7 @@
     "dismissedNotice": {
       "properties": {
         "notice": {
-          "description": "The announcement dismissed: groups, the Home feed's card introducing groups; yearInReview-<year>, its card offering the account's year on Grain.",
+          "description": "The announcement dismissed: groups, the Home feed's card introducing groups; yearInReview-<year>, its card offering the account's year on Grain; groupAvatar-<a group's DID>, its card asking an admin of the group to give it a picture.",
           "knownValues": [
             "groups"
           ],
@@ -489,8 +489,13 @@
           "description": "Whether the year is over, so what it counts no longer changes.",
           "type": "boolean"
         },
+        "notice": {
+          "description": "The notice a dismissedNoticesPref holds to dismiss Home's card offering it: yearInReview-<year>.",
+          "maxLength": 64,
+          "type": "string"
+        },
         "shared": {
-          "description": "Whether the account shared it, so anyone may see it.",
+          "description": "Always true: every year is anyone's to see. It once said whether the account had shared it (social.grain.unspecced.shareYearInReview).",
           "type": "boolean"
         },
         "year": {

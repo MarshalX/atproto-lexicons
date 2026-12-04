@@ -1,0 +1,18 @@
+{
+  "id": "work.sequential.actor.personal",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "Private lists and reading history",
+      "collections": [
+        "work.sequential.graph.list",
+        "work.sequential.actor.readingProgress",
+        "work.sequential.graph.notInterested"
+      ],
+      "description": "A reader's private space: one per account, readable only by the reader and the apps they authorize. Created with the com.atproto.personalspace.policy policy. A work.sequential.graph.list stored here is a private list."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

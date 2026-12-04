@@ -41,6 +41,10 @@
             "format": "datetime",
             "description": "Timestamp when the calendar was created."
           },
+          "ownerOnly": {
+            "type": "boolean",
+            "description": "Whether only the owner may claim days. Entries by anyone else do not hold a day. Absent means anyone may join."
+          },
           "startDate": {
             "type": "string",
             "maxLength": 10,
@@ -89,6 +93,6 @@
   },
   "$type": "com.atproto.lexicon.schema",
   "lexicon": 1,
-  "revision": 2,
+  "revision": 3,
   "description": "An advent calendar: a run of consecutive days on which participants each publish one post."
 }

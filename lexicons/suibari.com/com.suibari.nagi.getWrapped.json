@@ -1,0 +1,118 @@
+{
+  "id": "com.suibari.nagi.getWrapped",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "NotFound"
+        },
+        {
+          "name": "InvalidRequest"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "year",
+            "actor",
+            "status",
+            "shared"
+          ],
+          "properties": {
+            "to": {
+              "type": "string"
+            },
+            "from": {
+              "type": "string"
+            },
+            "year": {
+              "type": "integer"
+            },
+            "actor": {
+              "type": "unknown"
+            },
+            "hours": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              },
+              "description": "0〜23時の投稿数。本人にだけ返す。"
+            },
+            "weeks": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              },
+              "description": "週ごとの気分。本人にだけ返す。"
+            },
+            "words": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              }
+            },
+            "emojis": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              }
+            },
+            "people": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              },
+              "description": "よく関わった人（アカウント・大きさの段階・回数）。本人にだけ返す。"
+            },
+            "review": {
+              "type": "string"
+            },
+            "shared": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string",
+              "knownValues": [
+                "preparing",
+                "ready",
+                "empty"
+              ]
+            },
+            "weekdays": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              },
+              "description": "月〜日の投稿数。本人にだけ返す。"
+            },
+            "reviewLang": {
+              "type": "string"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "actor"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer",
+            "description": "省略すると直近のふりかえりの年。"
+          },
+          "actor": {
+            "type": "string",
+            "format": "at-identifier"
+          }
+        }
+      },
+      "description": "ふりかえり（年末の1年のまとめ）。本人には週ごとの気分・時間帯ごとの投稿数・言葉と絵文字の回数・よく関わった人を含めて返す。本人以外には、本人がシェアしている間だけ、気分と時間帯とよく関わった人を除き、言葉と絵文字は大きさの段階（weight）だけで返す。シェアしていなければ NotFound。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

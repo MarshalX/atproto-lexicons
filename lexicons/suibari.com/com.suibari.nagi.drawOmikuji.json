@@ -1,0 +1,55 @@
+{
+  "id": "com.suibari.nagi.drawOmikuji",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [],
+          "properties": {}
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "AuthRequired"
+        },
+        {
+          "name": "Closed"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "paper",
+            "recordSaved"
+          ],
+          "properties": {
+            "slot": {
+              "type": "integer",
+              "description": "結んだ場所。まだ結んでいなければ付かない。"
+            },
+            "paper": {
+              "type": "unknown",
+              "description": "おみくじの紙（年・タイトル・項目・botたんの解説）。"
+            },
+            "removed": {
+              "type": "boolean",
+              "description": "結んだあとに本人が控えを消した。"
+            },
+            "recordSaved": {
+              "type": "boolean",
+              "description": "本人の repo に控えが保存されて紐に並んでいるか。"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "おみくじを引く。期間中1人1回で、すでに引いていれば同じ結果を返す。解説はあとから書かれる（commentStatus）。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
