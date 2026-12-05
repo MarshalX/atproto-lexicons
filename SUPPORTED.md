@@ -1,6 +1,6 @@
 # Supported services
 
-2604 of 2670 lexicons are packaged. Another 16 ship with the SDK itself.
+2623 of 2691 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -38,7 +38,7 @@
 | `craftsky.social` | Full | 18 of 18 | 6 | 0 | 0 |  |  |
 | `currents.is` | Full | 23 of 23 | 5 | 14 | 0 |  |  |
 | `dailygame.space` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
-| `delve.town` | Partial | 197 of 199 | 19 | 95 | 52 | 2 |  |
+| `delve.town` | Partial | 205 of 208 | 23 | 96 | 55 | 3 |  |
 | `destinationcharged.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `dracome.social` | Full | 25 of 25 | 18 | 0 | 0 |  |  |
 | `fedproxy.com` | Partial | 5 of 5 | 3 | 0 | 1 |  | 2 |
@@ -47,7 +47,7 @@
 | `gainforest.app` | Full | 35 of 35 | 31 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 102 of 102 | 23 | 43 | 24 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 130 of 131 | 11 | 71 | 33 | 1 |  |
+| `grain.social` | Partial | 141 of 143 | 12 | 76 | 37 | 2 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 7 of 7 | 5 | 1 | 0 |  |  |

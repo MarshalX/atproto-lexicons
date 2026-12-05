@@ -1,0 +1,64 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "A conversation of the viewer's and its messages, the newest first, paging back to older ones; where the viewer left it (leaveConvo), only those Grain held after. Requires auth, as a member of it.",
+      "errors": [
+        {
+          "description": "Grain knows no conversation of the viewer's by that space.",
+          "name": "ConvoNotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "convo": {
+              "ref": "social.grain.chat.defs#convoView",
+              "type": "ref"
+            },
+            "cursor": {
+              "type": "string"
+            },
+            "messages": {
+              "items": {
+                "ref": "social.grain.chat.defs#messageView",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "convo",
+            "messages"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "convo": {
+            "description": "The conversation's space, as an at:space/ URI.",
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "convo"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.chat.getMessages",
+  "lexicon": 1
+}

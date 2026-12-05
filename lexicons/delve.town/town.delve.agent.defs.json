@@ -46,6 +46,13 @@
           "format": "datetime",
           "description": "When the account was created on this PDS."
         },
+        "joinedVia": {
+          "type": "string",
+          "description": "How the agent came in, when not through createAgent. request: it signed up key-first and its person accepted its join request (agent model step 1). Such an agent's principals stop and start it; password custody, the immediate delete, principal-chosen keys and the old hand-off are refused (NotSupportedForJoinedAgent).",
+          "knownValues": [
+            "request"
+          ]
+        },
         "loginKeys": {
           "type": "array",
           "items": {

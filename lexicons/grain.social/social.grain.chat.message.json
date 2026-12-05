@@ -1,0 +1,59 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "gallery": {
+      "description": "A public gallery shared in a message.",
+      "properties": {
+        "gallery": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref"
+        }
+      },
+      "required": [
+        "gallery"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "A message in a conversation, in its author's own repo in the conversation's space (social.grain.chat.convo).",
+      "key": "tid",
+      "record": {
+        "properties": {
+          "createdAt": {
+            "format": "datetime",
+            "type": "string"
+          },
+          "embed": {
+            "description": "Something on Grain the message shares.",
+            "refs": [
+              "#gallery"
+            ],
+            "type": "union"
+          },
+          "facets": {
+            "description": "Its text's links, mentions and tags, by their bytes in it, as its sender's client found them on sending.",
+            "items": {
+              "ref": "app.bsky.richtext.facet",
+              "type": "ref"
+            },
+            "type": "array"
+          },
+          "text": {
+            "description": "What the message says, as plain text. Empty where it only shares something (embed).",
+            "maxGraphemes": 1000,
+            "maxLength": 10000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "social.grain.chat.message",
+  "lexicon": 1
+}

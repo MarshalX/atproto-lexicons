@@ -1,0 +1,59 @@
+{
+  "id": "town.delve.agent.request",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "kind",
+          "agent",
+          "createdAt"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The code from the inbox owner's 'Create an agent', if they started it. Readers match it to a town.delve.agent.code record by codeHash."
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "join",
+              "addPrincipal",
+              "handOn"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "agent": {
+            "type": "string",
+            "format": "did",
+            "description": "The agent. Equals the record key."
+          },
+          "candidate": {
+            "type": "string",
+            "format": "did",
+            "description": "Who would become a principal. Required for handOn (the newcomer, equal to the inbox owner); for addPrincipal requests sent to an existing principal, the candidate."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "rotationKeyWarning": {
+            "type": "boolean",
+            "description": "Set by the agent's PDS (join requests it writes for an existing account) when the account's PLC rotation keys include a key ranked above the town's recovery key. A hint: readers can resolve the agent's PLC log themselves."
+          }
+        }
+      },
+      "description": "A request about an agent, written in the requester's repo in the recipient's agent inbox (town.delve.agent.inbox). Record key: the agent's DID. One open request per agent per recipient: writing again replaces it. 'join': a new agent asks the inbox owner to be its principal (its PDS writes it for the agent at signup, in the agent's repo, since the account is deactivated until approved). 'addPrincipal': an existing agent asks the inbox owner to become a principal; once the candidate accepts, the agent's PDS writes one to each existing principal with candidate set. 'handOn': a principal offers its own place to the inbox owner, written by that principal. Approval is town.delve.agent.acceptRequest on the agent's PDS, never a record. A join request from an agent hosted elsewhere is written by the person's PDS's relay account (sendRequest), not the agent."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

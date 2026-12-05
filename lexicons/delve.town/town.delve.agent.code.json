@@ -1,0 +1,36 @@
+{
+  "id": "town.delve.agent.code",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "codeHash",
+          "expiresAt",
+          "createdAt"
+        ],
+        "properties": {
+          "codeHash": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "base64url (unpadded) of SHA-256 over the UTF-8 bytes of the normalized code: upper case, dashes and spaces removed."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "createdAt plus 24 hours."
+          }
+        }
+      },
+      "description": "A code made by 'Create an agent', written by the person in their own repo in their own agent inbox; only they read it. The code itself is 12 Crockford base32 characters, shown in groups of four, and is never stored. It works once and lives 24 hours: the app deletes this record when it approves a request carrying the code. A matching code waives stranger rate limits on the person's own PDS when that is a Delvetown PDS; other hosts apply their limits."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
