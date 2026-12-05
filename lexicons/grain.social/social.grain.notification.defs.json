@@ -1,6 +1,55 @@
 {
   "$type": "com.atproto.lexicon.schema",
   "defs": {
+    "logNotification": {
+      "description": "A notification for the viewer was made: an entry of social.grain.getLog, a hint to read the notifications and their count again, never their content.",
+      "properties": {
+        "reason": {
+          "description": "Why, as listNotifications says it.",
+          "knownValues": [
+            "gallery-favorite",
+            "gallery-comment",
+            "gallery-comment-mention",
+            "gallery-mention",
+            "comment-favorite",
+            "story-favorite",
+            "story-comment",
+            "reply",
+            "follow",
+            "group-admitted",
+            "group-removed"
+          ],
+          "type": "string"
+        },
+        "rev": {
+          "description": "This entry's place in the log.",
+          "type": "string"
+        },
+        "uri": {
+          "description": "What notified the viewer, as listNotifications names it: a record's AT URI, or a group's notice.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "reason",
+        "rev"
+      ],
+      "type": "object"
+    },
+    "logNotificationsSeen": {
+      "description": "The viewer marked their notifications seen (updateSeen), on any of their clients: an entry of social.grain.getLog, for the others to count them again.",
+      "properties": {
+        "rev": {
+          "description": "This entry's place in the log.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rev"
+      ],
+      "type": "object"
+    },
     "notificationItem": {
       "properties": {
         "author": {

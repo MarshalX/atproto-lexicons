@@ -38,6 +38,11 @@
           "format": "handle",
           "type": "string"
         },
+        "host": {
+          "description": "The service the group's members reach its group-host at: as groupView's host.",
+          "maxLength": 2100,
+          "type": "string"
+        },
         "rules": {
           "items": {
             "ref": "#rule",
@@ -174,6 +179,11 @@
         "handle": {
           "type": "string"
         },
+        "host": {
+          "description": "The service the group's members reach its group-host at, through their own PDS (atproto-proxy): the host's DID and #atgrp, as did:web:groups.grain.social#atgrp. The group's own host, wherever it runs; absent where the host names no such service.",
+          "maxLength": 2100,
+          "type": "string"
+        },
         "joinPolicy": {
           "description": "How to get in, from the group's public profile: anyone, by a request an admin approves, or by invite alone.",
           "knownValues": [
@@ -256,6 +266,11 @@
         },
         "handle": {
           "format": "handle",
+          "type": "string"
+        },
+        "host": {
+          "description": "The service the group's members reach its group-host at: as groupView's host.",
+          "maxLength": 2100,
           "type": "string"
         }
       },

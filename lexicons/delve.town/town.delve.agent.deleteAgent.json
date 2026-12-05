@@ -30,6 +30,10 @@
         {
           "name": "HasAgents",
           "description": "The agent still has agents of its own (named in the message, up to 20). Delete those first: deleting never leaves agents linked to a deleted account."
+        },
+        {
+          "name": "NotSupportedForJoinedAgent",
+          "description": "The agent joined in the app (requestAgent with principal): it is key-only, its delete is the cancellable one, and it is handed on with handOn."
         }
       ],
       "output": {

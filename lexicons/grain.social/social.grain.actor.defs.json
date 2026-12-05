@@ -1,6 +1,22 @@
 {
   "$type": "com.atproto.lexicon.schema",
   "defs": {
+    "chatPref": {
+      "description": "Who may start a conversation with the viewer on Grain. A conversation already under way stays, whatever this becomes, once the viewer has written in it. With none set, follows.",
+      "properties": {
+        "allowIncoming": {
+          "default": "follows",
+          "description": "all, anyone; follows, the accounts the viewer follows; none, no one.",
+          "knownValues": [
+            "all",
+            "follows",
+            "none"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "dismissedInvite": {
       "properties": {
         "group": {
@@ -200,7 +216,8 @@
           "#themePref",
           "#notificationsPref",
           "#dismissedInvitesPref",
-          "#dismissedNoticesPref"
+          "#dismissedNoticesPref",
+          "#chatPref"
         ],
         "type": "union"
       },

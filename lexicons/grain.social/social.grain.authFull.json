@@ -2,8 +2,8 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "Everything a Grain app does as an account: write and delete Grain's records in its repository and in its own repo of each group's pool it is in, and call Grain's methods at the service the include names (`include:social.grain.authFull?aud=did:web:grain.social%23grain_appview`). Grows as Grain does: a collection or method added here reaches signed-in accounts as their tokens are refreshed.",
-      "detail": "Post, edit and delete your galleries, photos, stories, comments, favorites, follows, blocks and profile on Grain and in your groups, and use Grain as you",
+      "description": "Everything a Grain app does as an account: write and delete Grain's records in its repository, in its own repo of each group's pool it is in and of each conversation it is in, start conversations as their spaces' authority and name who is in them (the other account, Grain's appview reading, and Grain's moderation account writing its labels), and call Grain's methods at the service the include names (`include:social.grain.authFull?aud=did:web:grain.social%23grain_appview`). Grows as Grain does: a collection or method added here reaches signed-in accounts as their tokens are refreshed.",
+      "detail": "Post, edit and delete your galleries, photos, stories, comments, favorites, follows, blocks and profile on Grain and in your groups, message people on Grain (with Grain's moderation in each conversation, to act on what breaks its rules), and use Grain as you",
       "permissions": [
         {
           "collection": [
@@ -42,6 +42,38 @@
           "type": "permission"
         },
         {
+          "action": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "authority": "*",
+          "collection": [
+            "social.grain.chat.message"
+          ],
+          "resource": "space",
+          "spaceType": "social.grain.chat.convo",
+          "type": "permission"
+        },
+        {
+          "action": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "collection": [
+            "social.grain.chat.message"
+          ],
+          "manage": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "resource": "space",
+          "spaceType": "social.grain.chat.convo",
+          "type": "permission"
+        },
+        {
           "inheritAud": true,
           "lxm": [
             "social.grain.actor.getFavorites",
@@ -52,6 +84,14 @@
             "social.grain.actor.searchActors",
             "social.grain.actor.searchActorsTypeahead",
             "social.grain.actor.setPreference",
+            "social.grain.chat.getConvoAvailability",
+            "social.grain.chat.getMessages",
+            "social.grain.chat.getUnreadCount",
+            "social.grain.chat.leaveConvo",
+            "social.grain.chat.listConvos",
+            "social.grain.chat.muteConvo",
+            "social.grain.chat.unmuteConvo",
+            "social.grain.chat.updateRead",
             "social.grain.comment.getThread",
             "social.grain.feed.describeFeeds",
             "social.grain.feed.getFeed",
@@ -64,6 +104,7 @@
             "social.grain.gallery.getLocations",
             "social.grain.gallery.getMovePlan",
             "social.grain.gallery.searchGalleries",
+            "social.grain.getLog",
             "social.grain.graph.getBlocks",
             "social.grain.graph.getFollowers",
             "social.grain.graph.getFollowing",

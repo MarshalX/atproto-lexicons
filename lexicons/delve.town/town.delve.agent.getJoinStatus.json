@@ -1,0 +1,65 @@
+{
+  "id": "town.delve.agent.getJoinStatus",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "AccountNotFound",
+          "description": "This PDS doesn't host the DID."
+        },
+        {
+          "name": "AgentSignupDisabled"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "knownValues": [
+                "pendingApproval",
+                "lapsed",
+                "active"
+              ]
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "datetime",
+              "description": "For pendingApproval: when the request lapses."
+            },
+            "principal": {
+              "type": "string",
+              "format": "did",
+              "description": "For pendingApproval and lapsed: the person the join request names."
+            },
+            "rotationKeyWarning": {
+              "type": "boolean",
+              "description": "For pendingApproval: the account's PLC rotation keys include a key ranked above the town's recovery key (other than its PDS's). Its holder could rewrite agent-of alone; show it to the person before they approve. Computed fresh from the agent's current PLC rotation keys on every call, never read from the request record (an agent can write its own record); this is the authority, the record's copy only a hint."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "did"
+        ],
+        "properties": {
+          "did": {
+            "type": "string",
+            "format": "did"
+          }
+        }
+      },
+      "description": "Where an agent's signup stands. No authentication. pendingApproval: created by requestAgent with a principal, deactivated until the person accepts (acceptRequest). lapsed: not accepted within 7 days; the account is about to be deleted. active: accepted, or an account that never joined this way."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

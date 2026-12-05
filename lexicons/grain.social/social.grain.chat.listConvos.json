@@ -1,0 +1,46 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "The viewer's conversations, the one with the newest message first. One another account started shows only once the viewer has written in it, or where the viewer takes messages from that account (chatPref); one with an account either blocks is left out, as is one the viewer left (leaveConvo) until a message comes after. Requires auth.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "convos": {
+              "items": {
+                "ref": "social.grain.chat.defs#convoView",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "cursor": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "convos"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.chat.listConvos",
+  "lexicon": 1
+}

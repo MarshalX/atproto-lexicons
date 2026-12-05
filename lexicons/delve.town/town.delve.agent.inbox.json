@@ -1,0 +1,19 @@
+{
+  "id": "town.delve.agent.inbox",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "Agent inbox",
+      "collections": [
+        "town.delve.agent.request",
+        "town.delve.agent.notice",
+        "town.delve.agent.decline",
+        "town.delve.agent.code"
+      ],
+      "description": "An account's agent inbox: join and principal requests from agents, the account's own codes and declines, and notices about its agents. The authority is the account itself (key 'self'); the policy is memberspace with publicWrite and no members, so anyone may write, each writer reads only its own records, and the owner reads everything. The owner's PDS creates it on first use; the owner's app may too. Every account has one, agents included. Readers check a record's writer (its repo): a request of kind join or addPrincipal, and every notice, counts only when the writer is the agent it names; a handOn request only when the writer is a live principal of that agent."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

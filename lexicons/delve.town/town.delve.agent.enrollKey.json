@@ -80,6 +80,10 @@
         {
           "name": "NotAnAgent",
           "description": "retirePassword on an account without a principal."
+        },
+        {
+          "name": "NotSupportedForJoinedAgent",
+          "description": "The agent joined in the app (requestAgent with principal): a principal revokes its key (a stop suspends it) and approves the key it asks for, rather than choosing one."
         }
       ],
       "output": {

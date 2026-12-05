@@ -126,6 +126,14 @@
           "description": "The label the report asks for.",
           "type": "string"
         },
+        "messages": {
+          "description": "For a report of a message: that message and those around it in its conversation, the oldest first, as Grain held them when it was reported, kept though they are deleted since.",
+          "items": {
+            "ref": "#reportedMessage",
+            "type": "ref"
+          },
+          "type": "array"
+        },
         "reason": {
           "type": "string"
         },
@@ -158,7 +166,7 @@
           "type": "string"
         },
         "subject": {
-          "description": "An account's bare DID, or a record's at:// URI.",
+          "description": "An account's bare DID, a record's at:// URI, or a message's at:space/ URI (a report of a social.grain.chat.defs#messageRef).",
           "format": "uri",
           "type": "string"
         },
@@ -175,6 +183,58 @@
         "reportedBy",
         "status",
         "createdAt"
+      ],
+      "type": "object"
+    },
+    "reportedMessage": {
+      "description": "A message in a conversation, as Grain held it when a message there was reported.",
+      "properties": {
+        "author": {
+          "format": "did",
+          "type": "string"
+        },
+        "cid": {
+          "format": "cid",
+          "type": "string"
+        },
+        "embed": {
+          "description": "What it shared, as its record had it.",
+          "refs": [
+            "social.grain.chat.message#gallery"
+          ],
+          "type": "union"
+        },
+        "facets": {
+          "description": "Its text's links, mentions and tags, as its record had them.",
+          "items": {
+            "ref": "app.bsky.richtext.facet",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "reported": {
+          "description": "Whether it is the message reported.",
+          "type": "boolean"
+        },
+        "sentAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "uri": {
+          "description": "Its record, as an at:space/ URI.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "cid",
+        "author",
+        "text",
+        "sentAt",
+        "reported"
       ],
       "type": "object"
     },

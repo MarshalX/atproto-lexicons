@@ -113,6 +113,11 @@
           "format": "uri",
           "type": "string"
         },
+        "panorama": {
+          "description": "Fully-qualified URL of the image fit within 6000 by 1000 pixels, for a panorama alone (a photo wider than 2:1): as tall as a carousel pans it, where fullsize's 2000 would shrink it to a sliver.",
+          "format": "uri",
+          "type": "string"
+        },
         "small": {
           "description": "Fully-qualified URL of the image drawn 640 pixels wide, for grids and small screens. With thumb (1000 wide), large and fullsize (at most 2000 on either side), a srcset's widths.",
           "format": "uri",
