@@ -694,7 +694,7 @@
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.directory.getListing": {
-        "cid": "bafyreiehu24hcz62w2yyy63e4trx5at7hef4rs2owincq7ud4vcmyz2c6y",
+        "cid": "bafyreidupbm2bhdfwkpk6f7tarsiwwuol4kr2ttsgd3k3qnxj4p4dguzrm",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.directory.searchListings": {
@@ -702,7 +702,7 @@
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.listing.detail": {
-        "cid": "bafyreidsqv3io7rorec5gpsgkm2wjdvgjvkeei453ykps4gukf423c5apa",
+        "cid": "bafyreihrcnkj6ktzc3isesc7prsscspohgye2r4nmb5ptcagp2fqnht42i",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.listing.favorite": {
@@ -1260,7 +1260,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.clientPreferences": {
-        "cid": "bafyreih5rbe4mzvb5diol2sytotqhel2rocsyqum2bictdbcbbzjbsdipe",
+        "cid": "bafyreic5qog6d23b6feflif52opdwdoplbeao2was2bmagu7jzuqag73ka",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.composerState": {
@@ -1268,7 +1268,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.defs": {
-        "cid": "bafyreigmdeupal5tfv5zuu6fcc5agnydsor7yc73q5rho5yo4skav3ojv4",
+        "cid": "bafyreidq7tgf5dkmqq5sl4ru3r2hsmwejqpvin5vdr6fxovtsuq3cac2ta",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.deleteAccount": {
@@ -1396,7 +1396,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.bridge.importMessages": {
-        "cid": "bafyreifpyrvfy3wxmlosezjcbsyvjijzen5dkljcsr5r6mnavy7i7g3zp4",
+        "cid": "bafyreifrmhoghomsy54vff3mob6u4ziyusttxhqppl6asympt3rtqf6mzi",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.bridge.install": {
@@ -1420,7 +1420,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.bridge.postMessage": {
-        "cid": "bafyreicssn6mnw6ct6vg237fk2bt5cfjp5ehtqilypl35nrfe5mtsy2ymq",
+        "cid": "bafyreicgzdfvolzgkwxiaskxoobdzz4bx5ytnkb53jpjvztl2ikvfywgdu",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.bridge.putRemoteRooms": {
@@ -1580,11 +1580,15 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.defs": {
-        "cid": "bafyreidk6esxwqtqergax6ukn4hvv645rsp6fkpzvivddj5frfiz55w6oe",
+        "cid": "bafyreief4ulilprce4tpecoo6oubb5j7a44pl46e4alaxrn3ipak5iq634",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.delete": {
         "cid": "bafyreiec66hilckl3eht5zlddkshiqhkyk35tmhumz3pluum3a5pffouuq",
+        "did": "did:plc:mprdjqjluoswa7awzggaggj3"
+      },
+      "social.colibri.beta.community.deleteHostRateLimitKey": {
+        "cid": "bafyreib6remincg534ovsmidanbv6drvuh4hwmdarzzpki423kfoyui5km",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.deleteImage": {
@@ -1608,7 +1612,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.getHosting": {
-        "cid": "bafyreid6nm54fuilatsy6mqc7nm5i4xv3naaisbvlo5sd5lqx3bdr3eyvm",
+        "cid": "bafyreiemmos3lpvhpix5iq6b4eamqqdb5tvgpmu3zsh7rk7p7am5ueifym",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.getInvitation": {
@@ -1703,12 +1707,16 @@
         "cid": "bafyreif5bkfv42gm6htltb3vdq6mgi5l5l6hlmv3o2lezprctzco4pqm2m",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
+      "social.colibri.beta.community.setHostRateLimitKey": {
+        "cid": "bafyreibetawqls7ml7o7tynixzhhd3vr74m5jvfhk7fxryy225ql5pti5y",
+        "did": "did:plc:mprdjqjluoswa7awzggaggj3"
+      },
       "social.colibri.beta.community.setMemberRoles": {
         "cid": "bafyreickayez3ixnf6r3pczqrojvzuuixhjogy3zj26zevveemqywwjc6e",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.settings": {
-        "cid": "bafyreiby7dxi4izfnml7pf4eseslbjkgezfodjqxmp5zq4rob2cuz2jns4",
+        "cid": "bafyreifrsleknemlhfoqjo6g5u25bobr2bsarivr5nvh2iakuq3o67opja",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.transferOwnership": {
@@ -1724,7 +1732,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.update": {
-        "cid": "bafyreihupbbpywq4dhd2aa4v24lmqmda322lucd5ksp4iqqmv7tqxrg7ey",
+        "cid": "bafyreigamjrymmm726kiqdsuv5xrwmayyijunaco27xxwi3sqkxbbbdmyq",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.defs": {
@@ -1884,7 +1892,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.permissionCommunity": {
-        "cid": "bafyreif7fm2wgnbgkavyd56ae7fmjkijqf6y7gtiqwakqmmag6fax5riy4",
+        "cid": "bafyreiabpnjkj5jpekbeylxszh2372oyjregd4emeckt5as7nm2ciibjny",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.permissionHost": {
@@ -1980,7 +1988,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.sync.defs": {
-        "cid": "bafyreifla232d4gdwubyzkvx3h6niem2zz762mz6yy5nkxlmfqdf6wirgq",
+        "cid": "bafyreifm7n2uqgmn4qkw7xnwjmxnk7eq46uc6gxc6kiuxopfvfszch6jvy",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.sync.subscribeEvents": {
@@ -9333,7 +9341,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getRadioTrack": {
-        "cid": "bafyreiermzsdvnfn3ahp3hy42q2d3mhdifra3zdbu7dsoj2y5zsiiepsba",
+        "cid": "bafyreickcz3oz6v4rphawduuqnmsp3p25pkyiz6amp7m7ez7i3at3pghvq",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getReactionSenders": {
@@ -10657,7 +10665,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.discussion": {
-        "cid": "bafyreidtbkf7bumeg7bnhmceq3l523g5mk5jn5zjwqydwqj4zva4o3ncse",
+        "cid": "bafyreielt7hnpijhvlqptd4fvajtluflmnevhopr4byzw5irp45if6vfay",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.discussionLike": {
@@ -10665,11 +10673,11 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.discussionReply": {
-        "cid": "bafyreibk2ojwb2hl5lsbs64bgi4fmfngu43svobyqvhibq6etn7xo67e24",
+        "cid": "bafyreib5ynmrhsgij5bpp2mesfgcji7536vzir4xdutj2gyoz3jdmxp6fu",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.event": {
-        "cid": "bafyreib7avfkz7tzud2bhhqcbl5e2n4xoix6icaa2ndhlbc2ccq6iucxau",
+        "cid": "bafyreid6outkyjm76qwlrbckzum5b5wuiniq3tybie3b4appv4th7sjgba",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.eventComment": {
@@ -10833,7 +10841,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.group": {
-        "cid": "bafyreigggymdneilempwxt5xhfaqdqtwl3clqrqh6of524iuzypcoq7k4u",
+        "cid": "bafyreifj5wirhg5kyeeispxwm65tj2yc5spem7himusrs6pwf5sxbqmwyu",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.groupMembership": {
@@ -11000,7 +11008,7 @@
     "atni.me": "2026-11-15",
     "atpcraft.at": "2026-11-13",
     "atpota.to": "2026-12-03",
-    "atstore.fyi": "2026-11-13",
+    "atstore.fyi": "2026-12-06",
     "blacksky.community": "2026-11-13",
     "blampow.app": "2026-11-13",
     "bluefeed.app": "2026-11-13",
@@ -11009,7 +11017,7 @@
     "certified.app": "2026-11-13",
     "chavatar.app": "2026-11-13",
     "cocore.dev": "2026-11-13",
-    "colibri.social": "2026-12-04",
+    "colibri.social": "2026-12-06",
     "cosmik.network": "2026-11-13",
     "coves.social": "2026-12-04",
     "craftsky.social": "2026-11-13",
@@ -11068,7 +11076,7 @@
     "standard.site": "2026-11-13",
     "stream.place": "2026-11-13",
     "substratum.cloud": "2026-12-04",
-    "suibari.com": "2026-12-04",
+    "suibari.com": "2026-12-06",
     "sylvanus.garden": "2026-11-13",
     "syui.ai": "2026-11-13",
     "tangled.org": "2026-11-13",
@@ -11084,7 +11092,7 @@
     "wisp.place": "2026-11-13",
     "witchsky.app": "2026-11-13",
     "xptracker.app": "2026-11-13",
-    "zeens.app": "2026-12-03",
+    "zeens.app": "2026-12-06",
     "zelk.space": "2026-11-13",
     "zzstoatzz.io": "2026-11-13"
   }

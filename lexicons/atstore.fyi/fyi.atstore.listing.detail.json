@@ -86,6 +86,15 @@
             "minLength": 1,
             "description": "Stable URL slug; unique within the publishing account."
           },
+          "team": {
+            "type": "array",
+            "items": {
+              "ref": "#teamMember",
+              "type": "ref"
+            },
+            "maxLength": 24,
+            "description": "People behind the listing (developers, designers, and anyone else the owner wants to credit), in display order."
+          },
           "links": {
             "type": "array",
             "items": {
@@ -176,6 +185,25 @@
         }
       },
       "description": "Public protocol or app listing in the AT Store directory. Images are stored as repo blobs (Kitchen-style); the web app caches HTTPS URLs in Postgres separately."
+    },
+    "teamMember": {
+      "type": "object",
+      "required": [
+        "did"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did",
+          "description": "The team member's account."
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 640,
+          "description": "Free-form role on the team, e.g. 'Developer' or 'Design'.",
+          "maxGraphemes": 64
+        }
+      }
     }
   },
   "$type": "com.atproto.lexicon.schema",

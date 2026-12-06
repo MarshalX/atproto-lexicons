@@ -20,6 +20,16 @@
             },
             "description": "DIDs whose labels this community honours, in addition to the community's own. Empty means the community labels its content itself."
           },
+          "handleChip": {
+            "type": "string",
+            "default": "owner",
+            "description": "Which handle the community header shows below its banner. owner shows the community owner's handle, host the handle of the account hosting the community, none shows no handle. Defaults to owner.",
+            "knownValues": [
+              "owner",
+              "host",
+              "none"
+            ]
+          },
           "linkEmbeds": {
             "type": "boolean",
             "default": true,

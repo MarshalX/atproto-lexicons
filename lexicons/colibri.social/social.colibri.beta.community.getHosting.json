@@ -88,6 +88,11 @@
           "type": "boolean",
           "description": "Whether the AppView lost access and needs the owner to sign in again. New writes fail until then."
         },
+        "rateLimitKey": {
+          "ref": "#rateLimitKeyView",
+          "type": "ref",
+          "description": "The rate limit bypass key the owner gave for the community's server, for kind own. Absent when there is none."
+        },
         "needsSignInSince": {
           "type": "string",
           "format": "datetime",
@@ -100,6 +105,40 @@
         }
       },
       "description": "Where a community's account lives and whether the AppView can act for it."
+    },
+    "rateLimitKeyView": {
+      "type": "object",
+      "required": [
+        "status",
+        "setBy",
+        "setAt"
+      ],
+      "properties": {
+        "setAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the key was given."
+        },
+        "setBy": {
+          "type": "string",
+          "format": "did",
+          "description": "The user who gave the key."
+        },
+        "status": {
+          "type": "string",
+          "description": "active while the server accepts the key. rejected once the server refused it, for example after its key changed. The AppView stops sending a rejected key.",
+          "knownValues": [
+            "active",
+            "rejected"
+          ]
+        },
+        "rejectedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the server refused the key, for status rejected."
+        }
+      },
+      "description": "A rate limit bypass key the AppView sends to the community's server on calls for this community. The key itself is never returned."
     }
   },
   "$type": "com.atproto.lexicon.schema",

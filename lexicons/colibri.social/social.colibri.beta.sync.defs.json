@@ -731,6 +731,7 @@
           "type": "string",
           "description": "What happened.",
           "knownValues": [
+            "create",
             "update",
             "delete"
           ]
@@ -741,7 +742,7 @@
           "description": "The community."
         }
       },
-      "description": "A community's profile or settings changed."
+      "description": "A community was created, or its profile or settings changed. Creation goes to the creator only."
     },
     "voiceSelfState": {
       "type": "object",

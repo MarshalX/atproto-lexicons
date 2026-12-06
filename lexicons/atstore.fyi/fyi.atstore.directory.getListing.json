@@ -166,6 +166,22 @@
         }
       }
     },
+    "listingTeamMemberRow": {
+      "type": "object",
+      "required": [
+        "did"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 640
+        }
+      }
+    },
     "listingDetailResponse": {
       "type": "object",
       "nullable": [
@@ -191,6 +207,14 @@
         "updatedAt"
       ],
       "properties": {
+        "team": {
+          "type": "array",
+          "items": {
+            "ref": "#listingTeamMemberRow",
+            "type": "ref"
+          },
+          "description": "People behind the listing, in display order."
+        },
         "links": {
           "type": "array",
           "items": {

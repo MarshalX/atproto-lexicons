@@ -35,6 +35,19 @@
             "maxLength": 6,
             "description": "The group's links, in the order shown, in the same shape as a member's profile links. org.atgrp.about.website carries the first plain website among them, for readers of that spec."
           },
+          "rules": {
+            "type": "array",
+            "items": {
+              "ref": "#rule",
+              "type": "ref"
+            },
+            "maxLength": 50,
+            "description": "A public copy of the group's own rules, in the shape of org.atgrp.rule, kept in step whenever they change. Set for groups whose org.atgrp.rule records are in a members-only space; absent otherwise."
+          },
+          "closed": {
+            "type": "boolean",
+            "description": "A closed group: an admin answers each request to join. Otherwise anyone may join at once. Everything in the group stays public either way."
+          },
           "location": {
             "refs": [
               "community.lexicon.location.geo",
@@ -68,10 +81,38 @@
           },
           "app.zeens.v": {
             "type": "integer"
+          },
+          "memberEvents": {
+            "type": "boolean",
+            "description": "Any member may create the group's events. Otherwise only its admins and moderators do."
           }
         }
       },
-      "description": "Zeens' own data about a group, beside the Atmosphere Groups records (org.atgrp.declaration, about, config, rule, role, membership) in the GROUP's repo. Written by the group account only. Name, description and avatar live in org.atgrp.about; this holds what that spec has no place for."
+      "description": "Zeens' own data about a group, in the GROUP's public repo, written by the group account only. Name, description and avatar live in org.atgrp.about; this holds what that spec has no place for. For a group on an Atmosphere group host, its about record and rules sit in members-only spaces, so this record also carries the public copy of the rules that Zeens shows to visitors."
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "title",
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 20000,
+          "maxGraphemes": 2000
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 640,
+          "maxGraphemes": 64
+        }
+      },
+      "description": "One rule, as org.atgrp.rule holds it."
     }
   },
   "$type": "com.atproto.lexicon.schema",

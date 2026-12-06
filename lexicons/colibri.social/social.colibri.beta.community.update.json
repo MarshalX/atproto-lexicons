@@ -30,6 +30,15 @@
               "format": "did",
               "description": "The community to update."
             },
+            "handleChip": {
+              "type": "string",
+              "description": "Which handle the community header shows below its banner. owner shows the community owner's handle, host the handle of the account hosting the community, none shows no handle.",
+              "knownValues": [
+                "owner",
+                "host",
+                "none"
+              ]
+            },
             "linkEmbeds": {
               "type": "boolean",
               "description": "Whether link previews are shown by default."

@@ -94,6 +94,10 @@
             "maxLength": 100,
             "description": "IANA timezone name (e.g. 'America/New_York'). Stored separately from startsAt so calendar export (.ics DTSTART;TZID) and the displayed local time are correct."
           },
+          "unlisted": {
+            "type": "boolean",
+            "description": "Left off public event listings: set on the events of a closed group, which only its members see. Absent means listed."
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"
