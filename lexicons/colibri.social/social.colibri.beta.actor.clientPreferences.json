@@ -47,6 +47,10 @@
             "type": "boolean",
             "description": "Whether GIFs in chat play on their own. Absent means they do."
           },
+          "errorReports": {
+            "type": "boolean",
+            "description": "Whether the client sends crash and error reports. Absent means it does."
+          },
           "gifLoopLimit": {
             "type": "integer",
             "maximum": 5,
@@ -89,6 +93,10 @@
           "messagePreviews": {
             "type": "boolean",
             "description": "Whether the channel list shows the latest message under each channel name."
+          },
+          "quietLargeSpaces": {
+            "type": "boolean",
+            "description": "Whether joining a Space with more than 75 members sets its notifications to mentions and replies. Absent means it does."
           },
           "inboxPresentation": {
             "type": "string",

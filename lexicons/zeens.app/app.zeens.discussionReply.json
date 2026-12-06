@@ -28,10 +28,11 @@
             "refs": [
               "app.bsky.embed.external",
               "app.bsky.embed.images",
-              "app.bsky.embed.record"
+              "app.bsky.embed.record",
+              "app.bsky.embed.recordWithMedia"
             ],
             "type": "union",
-            "description": "A link card, photos, or a quoted record, in Bluesky's own embed shapes."
+            "description": "A link card, photos, linked Zeens content (a post, collection or zeen, as the record), or that content with photos, in Bluesky's own embed shapes."
           },
           "langs": {
             "type": "array",

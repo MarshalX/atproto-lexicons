@@ -385,13 +385,13 @@
     {
       "domain": "colibri.social",
       "status": "partial",
-      "lexicons": 235,
-      "generated": 227,
+      "lexicons": 237,
+      "generated": 229,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 40,
         "query": 61,
-        "procedure": 96,
+        "procedure": 98,
         "subscription": 2
       },
       "skipped_lexicons": [

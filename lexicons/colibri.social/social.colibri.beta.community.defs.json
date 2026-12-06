@@ -369,6 +369,15 @@
           "type": "ref",
           "description": "When and by whom this community moved from its repo-backed predecessor. Set on migrated communities."
         },
+        "handleChip": {
+          "type": "string",
+          "description": "Which handle the community header shows below its banner. owner shows the community owner's handle, host the handle of the account hosting the community, none shows no handle. Absent means owner.",
+          "knownValues": [
+            "owner",
+            "host",
+            "none"
+          ]
+        },
         "linkEmbeds": {
           "type": "boolean",
           "description": "Whether link previews are shown by default."

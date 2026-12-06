@@ -164,6 +164,11 @@
           "maxLength": 64,
           "description": "The emoji a double tap reacts with.",
           "maxGraphemes": 1
+        },
+        "doubleTapReactionCustomEmoji": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "The custom emoji a double tap reacts with. A client falls back to doubleTapReactionEmoji where the custom emoji can't be used."
         }
       },
       "description": "Touch gestures in a channel."
@@ -644,6 +649,10 @@
           "type": "boolean",
           "description": "Whether GIFs in chat play on their own. Absent means they do."
         },
+        "errorReports": {
+          "type": "boolean",
+          "description": "Whether the client sends crash and error reports. Absent means it does."
+        },
         "gifLoopLimit": {
           "type": "integer",
           "maximum": 5,
@@ -686,6 +695,10 @@
         "messagePreviews": {
           "type": "boolean",
           "description": "Whether the channel list shows the latest message under each channel name."
+        },
+        "quietLargeSpaces": {
+          "type": "boolean",
+          "description": "Whether joining a Space with more than 75 members sets its notifications to mentions and replies. Absent means it does."
         },
         "inboxPresentation": {
           "type": "string",

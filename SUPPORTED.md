@@ -1,6 +1,6 @@
 # Supported services
 
-2623 of 2691 lexicons are packaged. Another 16 ship with the SDK itself.
+2625 of 2693 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -32,7 +32,7 @@
 | `certified.app` | Full | 15 of 15 | 12 | 0 | 0 |  |  |
 | `chavatar.app` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `cocore.dev` | Partial | 40 of 40 | 14 | 17 | 7 |  | 9 |
-| `colibri.social` | Partial | 227 of 235 | 40 | 61 | 96 | 10 | 17 |
+| `colibri.social` | Partial | 229 of 237 | 40 | 61 | 98 | 10 | 17 |
 | `cosmik.network` | Partial | 8 of 10 | 6 | 0 | 0 | 2 |  |
 | `coves.social` | Full | 79 of 79 | 15 | 28 | 23 |  |  |
 | `craftsky.social` | Full | 18 of 18 | 6 | 0 | 0 |  |  |
