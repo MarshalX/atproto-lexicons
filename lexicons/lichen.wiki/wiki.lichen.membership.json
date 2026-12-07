@@ -16,9 +16,8 @@
           "role": {
             "type": "string",
             "maxLength": 32,
-            "description": "admin manages members and settings and can edit. contributor can edit notes. viewer can read a private wiki.",
+            "description": "contributor can edit notes. viewer can read a private wiki. The wiki's owner manages members and settings without a grant. Lichen reads admin as contributor, and any other value as viewer.",
             "knownValues": [
-              "admin",
               "contributor",
               "viewer"
             ]

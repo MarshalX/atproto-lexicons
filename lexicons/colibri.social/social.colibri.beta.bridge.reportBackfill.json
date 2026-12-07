@@ -42,6 +42,14 @@
               "format": "space-ref",
               "description": "The linked channel being filled."
             },
+            "failure": {
+              "type": "string",
+              "description": "Why a failed import stopped, when the bridge knows. noAccess: the bridge can't see the room. noHistory: it can't read the room's earlier messages.",
+              "knownValues": [
+                "noAccess",
+                "noHistory"
+              ]
+            },
             "reached": {
               "type": "string",
               "format": "datetime",

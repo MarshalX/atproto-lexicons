@@ -45,7 +45,7 @@
           },
           "autoplayGifs": {
             "type": "boolean",
-            "description": "Whether GIFs in chat play on their own. Absent means they do."
+            "description": "Whether animated images play on their own: GIFs, custom emoji, avatars, banners and role badges. Absent means they do."
           },
           "errorReports": {
             "type": "boolean",
@@ -55,7 +55,16 @@
             "type": "integer",
             "maximum": 5,
             "minimum": 1,
-            "description": "How many times a GIF in chat plays before it pauses. Absent means no limit."
+            "description": "How many times an animated image plays before it pauses. Absent means no limit."
+          },
+          "reduceMotion": {
+            "type": "string",
+            "description": "Whether the app reduces motion. system follows the operating system. Absent means system.",
+            "knownValues": [
+              "system",
+              "on",
+              "off"
+            ]
           },
           "soundVolumes": {
             "ref": "social.colibri.beta.actor.defs#soundVolumes",

@@ -1,11 +1,11 @@
 # Supported services
 
-2625 of 2693 lexicons are packaged. Another 16 ship with the SDK itself.
+2678 of 2750 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
-| Full | 71 | Every lexicon is generated as published. |
-| Partial | 28 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
+| Full | 69 | Every lexicon is generated as published. |
+| Partial | 30 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
 | Not supported | 1 | Nothing could be generated. |
 
 | Service | Status | Lexicons | Records | Queries | Procedures | Skipped | Untyped refs in |
@@ -13,7 +13,7 @@
 | `4000.radio` | Full | 13 of 13 | 5 | 6 | 0 |  |  |
 | `adsb.at` | Full | 12 of 12 | 8 | 0 | 0 |  |  |
 | `aesthetic.computer` | Partial | 8 of 9 | 8 | 0 | 0 | 1 |  |
-| `agroconnect.nl` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
+| `agroconnect.nl` | Partial | 19 of 21 | 14 | 0 | 0 | 2 |  |
 | `anisota.net` | Full | 12 of 12 | 11 | 0 | 0 |  |  |
 | `astro-colibri.science` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `atcr.io` | Partial | 26 of 28 | 12 | 3 | 9 | 2 | 1 |
@@ -34,7 +34,7 @@
 | `cocore.dev` | Partial | 40 of 40 | 14 | 17 | 7 |  | 9 |
 | `colibri.social` | Partial | 229 of 237 | 40 | 61 | 98 | 10 | 17 |
 | `cosmik.network` | Partial | 8 of 10 | 6 | 0 | 0 | 2 |  |
-| `coves.social` | Full | 79 of 79 | 15 | 28 | 23 |  |  |
+| `coves.social` | Full | 123 of 123 | 17 | 43 | 49 |  |  |
 | `craftsky.social` | Full | 18 of 18 | 6 | 0 | 0 |  |  |
 | `currents.is` | Full | 23 of 23 | 5 | 14 | 0 |  |  |
 | `dailygame.space` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
@@ -45,9 +45,9 @@
 | `fisl.dev` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `flashes.blue` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
 | `gainforest.app` | Full | 35 of 35 | 31 | 1 | 0 |  |  |
-| `gamesgamesgamesgames.games` | Partial | 102 of 102 | 23 | 43 | 24 |  | 1 |
+| `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 141 of 143 | 12 | 76 | 37 | 2 |  |
+| `grain.social` | Partial | 144 of 146 | 12 | 79 | 37 | 2 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 7 of 7 | 5 | 1 | 0 |  |  |
@@ -55,7 +55,7 @@
 | `knotless.dev` | Partial | 190 of 192 | 32 | 67 | 88 | 2 |  |
 | `leaflet.pub` | Full | 53 of 53 | 15 | 0 | 0 |  |  |
 | `lexicon.community` | Partial | 26 of 27 | 11 | 4 | 2 | 1 |  |
-| `lichen.wiki` | Full | 10 of 10 | 5 | 4 | 0 |  |  |
+| `lichen.wiki` | Partial | 11 of 12 | 5 | 5 | 0 | 1 |  |
 | `linkedclaims.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `logue.is` | Full | 19 of 19 | 2 | 0 | 0 |  |  |
 | `margin.at` | Full | 10 of 10 | 9 | 0 | 0 |  |  |
@@ -91,7 +91,7 @@
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 56 of 56 | 17 | 13 | 17 |  | 2 |
 | `substratum.cloud` | Full | 18 of 18 | 1 | 1 | 0 |  |  |
-| `suibari.com` | Partial | 137 of 139 | 33 | 57 | 44 | 2 |  |
+| `suibari.com` | Partial | 138 of 141 | 34 | 57 | 44 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |

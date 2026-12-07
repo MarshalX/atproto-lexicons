@@ -62,6 +62,11 @@
             ],
             "type": "union"
           },
+          "plot": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.plot record this feature belongs to. Replaces the OpenAPI properties.plotId (the plot's server assigned id). The reference runs from feature to plot only: the features of a plot are found by a backlink query on this property (OpenAPI: GET /collections/plots/items with the plotSchemeId and plotId query parameters).",
+            "format": "at-uri",
+            "type": "string"
+          },
           "properties": {
             "ref": "nl.agroconnect.ecrop.geo.defs#plotFeatureProperties",
             "type": "ref"

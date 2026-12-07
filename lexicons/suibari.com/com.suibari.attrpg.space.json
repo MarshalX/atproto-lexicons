@@ -1,0 +1,16 @@
+{
+  "id": "com.suibari.attrpg.space",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "あっとTRPG の非公開キャラ",
+      "collections": [
+        "com.suibari.attrpg.character"
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "あっとTRPG の非公開キャラを入れる、自分専用の空間（atproto Spaces）。中のキャラは自分の冒険にだけ連れて行ける。"
+}

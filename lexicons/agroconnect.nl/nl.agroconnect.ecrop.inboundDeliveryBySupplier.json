@@ -11,6 +11,11 @@
             "ref": "nl.agroconnect.ecrop.defs#dateType",
             "type": "ref"
           },
+          "grower": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.grower record that is the parent of this record in the API path hierarchy. Derived from the API paths: /suppliers/{supplier}/growers/{grower}/inbound-deliveries.",
+            "format": "at-uri",
+            "type": "string"
+          },
           "location": {
             "description": "Identification of the production location of the grower at which the product is delivered",
             "ref": "nl.agroconnect.ecrop.defs#productionLocationDetails",
@@ -25,6 +30,11 @@
             "ref": "nl.agroconnect.ecrop.defs#measureType",
             "type": "ref"
           },
+          "supplier": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.supplier record that is the parent of this record in the API path hierarchy. Derived from the API paths: /suppliers/{supplier}/growers/{grower}/inbound-deliveries.",
+            "format": "at-uri",
+            "type": "string"
+          },
           "thirdPartyIds": {
             "description": "List of alternative identifiers (\\\"AKA, also-know-as\\\") with which the inbound delivery is identified by third parties.",
             "ref": "nl.agroconnect.ecrop.defs#thirdPartyIdsType",
@@ -36,7 +46,9 @@
           "dateOfDelivery",
           "quantity",
           "product",
-          "location"
+          "location",
+          "supplier",
+          "grower"
         ],
         "type": "object"
       },

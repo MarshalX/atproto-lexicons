@@ -10,7 +10,13 @@
         "mention",
         "upvote",
         "communityInvitation",
-        "communityReport"
+        "communityReport",
+        "contentLabeled",
+        "appealResolved",
+        "communityBanned",
+        "communityUnbanned",
+        "contentRemoved",
+        "contentRestored"
       ]
     },
     "preferences": {
@@ -146,12 +152,12 @@
             },
             "preview": {
               "type": "string",
-              "description": "The post's title, or the first 1,000 graphemes of the post body or comment text when there is no title; absent when the reference has a status."
+              "description": "The post's title, or the first 1,000 graphemes of the post body or comment text when there is no title; absent when the reference has a status, except on a contentRemoved or contentRestored row, where the author still sees it while the subject is removed by its community. Absent on every row while the subject is deleted, has an active instance removal, or has an active removal for doxing or illegal content."
             },
             "thumbnail": {
               "type": "string",
               "format": "uri",
-              "description": "Preview image URL for a post (link-card thumbnail or first image), served through the AppView's image proxy; never set for comments or references with a status."
+              "description": "Preview image URL for a post (link-card thumbnail or first image), served through the AppView's image proxy; never set for comments or references with a status, except to the author on a contentRemoved or contentRestored row, under the same rules as preview."
             },
             "thumbnailAlt": {
               "type": "string",
@@ -227,10 +233,26 @@
             }
           }
         },
+        "banReason": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "The reason the community gave for the ban; present only for communityBanned, and only when the ban has a reason.",
+          "maxGraphemes": 2000
+        },
         "community": {
           "ref": "social.coves.community.post.defs#communityRef",
           "type": "ref",
-          "description": "The community a communityInvitation invites the account to a role in, whose author is the inviter, or the community whose report queue a communityReport announces; present only for those reasons."
+          "description": "The community a communityInvitation invites the account to a role in, whose author is the inviter, the community whose report queue a communityReport announces, the community that banned (communityBanned) or unbanned (communityUnbanned) the account, or the subject's community at the time of a contentRemoved or contentRestored, for both removal scopes; present only for those reasons."
+        },
+        "moderator": {
+          "ref": "social.coves.actor.defs#profileView",
+          "type": "ref",
+          "description": "The community moderator who banned or unbanned the account, or removed or restored its content; present only for communityBanned, communityUnbanned, and community-scope contentRemoved and contentRestored, and absent when the change came from the community's repository with no moderator on this AppView or the moderator has no indexed profile. An instance-scope row never names the admin."
+        },
+        "removalCode": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Machine-readable reason for the removal: a community removal record's code (such as spam or doxing) or an instance reason (such as social.coves.moderation.defs#reasonSpam); present only for contentRemoved and contentRestored when the removal had one. Codes from other hosts are free-form; show a generic label for an unknown code."
         },
         "reportCount": {
           "type": "integer",
@@ -242,6 +264,33 @@
           "minimum": 0,
           "description": "Qualifying upvotes from accounts on this network plus the item's bridged upvote total from federated platforms"
         },
+        "banExpiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the ban expires; present only for communityBanned, and absent for a ban without expiry."
+        },
+        "removalScope": {
+          "type": "string",
+          "description": "Who removed or restored the content: its community's moderators (community) or the server admins (instance); present only for contentRemoved and contentRestored. Community and instance removals are independent, so a restore lifts only its own scope's removal; subject.status shows whether the content is visible now.",
+          "knownValues": [
+            "community",
+            "instance"
+          ]
+        },
+        "appealOutcome": {
+          "type": "string",
+          "description": "The outcome of the account's label appeal: granted (the label was retracted) or denied (the label stays); present only for appealResolved.",
+          "knownValues": [
+            "granted",
+            "denied"
+          ]
+        },
+        "removalReason": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "The human-readable reason given for the removal; present only for contentRemoved and contentRestored when the removal had one, and absent while the subject has an active removal for doxing or illegal content.",
+          "maxGraphemes": 1000
+        },
         "recentUpvoters": {
           "type": "array",
           "items": {
@@ -252,7 +301,7 @@
           "description": "Up to 3 most recent qualifying voters on this network, newest first; absent when there are none, for example when every upvote is bridged. Newest is by when this AppView indexed the vote, not the vote record's createdAt."
         }
       },
-      "description": "One notification in the authenticated account's list. Every reason but communityInvitation and communityReport has rootPost."
+      "description": "One notification in the authenticated account's list. Every reason but communityInvitation, communityReport, contentLabeled, appealResolved, communityBanned, communityUnbanned, contentRemoved and contentRestored has rootPost; contentLabeled, appealResolved, contentRemoved and contentRestored have it only when the subject is a comment."
     }
   },
   "$type": "com.atproto.lexicon.schema",

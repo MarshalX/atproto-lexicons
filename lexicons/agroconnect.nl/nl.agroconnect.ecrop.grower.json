@@ -6,6 +6,14 @@
       "key": "tid",
       "record": {
         "properties": {
+          "contractors": {
+            "description": "AT-URIs of the nl.agroconnect.ecrop.contractor records this record is associated with in the API path hierarchy. Derived from the API paths: /contractors/{contractor}/growers.",
+            "items": {
+              "format": "at-uri",
+              "type": "string"
+            },
+            "type": "array"
+          },
           "emailAddress": {
             "description": "E-mail address of the party",
             "type": "string"
@@ -29,6 +37,14 @@
           "postalAddress": {
             "ref": "nl.agroconnect.ecrop.defs#postalAddressType",
             "type": "ref"
+          },
+          "suppliers": {
+            "description": "AT-URIs of the nl.agroconnect.ecrop.supplier records this record is associated with in the API path hierarchy. Derived from the API paths: /suppliers/{supplier}/growers.",
+            "items": {
+              "format": "at-uri",
+              "type": "string"
+            },
+            "type": "array"
           },
           "telefaxNumber": {
             "description": "Telefax number of the party",

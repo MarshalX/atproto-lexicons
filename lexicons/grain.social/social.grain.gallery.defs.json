@@ -209,6 +209,10 @@
         "name": {
           "type": "string"
         },
+        "shortName": {
+          "description": "The name's first part, the locality where it has one, for a label too narrow for the whole name.",
+          "type": "string"
+        },
         "thumbs": {
           "description": "Up to four representative photo thumbnails, most recent first. Lets the index render without a feed request per location.",
           "items": {

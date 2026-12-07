@@ -140,6 +140,11 @@
         "mentions": {
           "ref": "#notificationPref",
           "type": "ref"
+        },
+        "moderation": {
+          "description": "What grain's moderators decided of the viewer's reports, their account and their records: grain's own word, so from all alone.",
+          "ref": "#notificationPref",
+          "type": "ref"
         }
       },
       "type": "object"

@@ -1,0 +1,135 @@
+{
+  "id": "social.coves.community.listBans",
+  "defs": {
+    "ban": {
+      "type": "object",
+      "required": [
+        "subject",
+        "uri",
+        "cid",
+        "indexedAt",
+        "active"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the ban record"
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the ban record"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "True while the ban is in force: it has no expiry or its expiry is in the future"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "The ban's reason; absent when it has none",
+          "maxGraphemes": 2000
+        },
+        "subject": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the banned account"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "The ban record's createdAt, when known"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the ban ends; absent for a permanent ban"
+        },
+        "indexedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When this instance indexed the ban record"
+        }
+      },
+      "description": "One standing ban record in the community's repo"
+    },
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "AuthRequired",
+          "description": "Authentication is required; sign in before retrying."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The caller is neither a moderator of the community nor an instance admin, or the community is not hosted here or is removed."
+        },
+        {
+          "name": "InvalidRequest",
+          "description": "community is not a DID, limit is out of range or cursor is malformed."
+        },
+        {
+          "name": "ModerationUnavailable",
+          "description": "The moderation service is temporarily unavailable; retry later."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "#output",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "community"
+        ],
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "description": "Maximum number of bans to return"
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Pagination cursor from the previous page"
+          },
+          "community": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the community"
+          }
+        }
+      },
+      "description": "List a community's standing bans, in force and lapsed, newest indexed first. Only the community's owner and moderators and instance admins may list them."
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "bans"
+      ],
+      "properties": {
+        "bans": {
+          "type": "array",
+          "items": {
+            "ref": "#ban",
+            "type": "ref"
+          }
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Cursor of the next page; absent on the last page"
+        }
+      },
+      "description": "A page of the community's bans"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -79,6 +79,14 @@
           "maxLength": 128,
           "description": "The room's name."
         },
+        "access": {
+          "type": "string",
+          "description": "Set when the bridge lacks permissions in the room. noAccess: it can't see the room. noHistory: it can see the room but can't read its earlier messages.",
+          "knownValues": [
+            "noAccess",
+            "noHistory"
+          ]
+        },
         "parent": {
           "type": "string",
           "maxLength": 128,
@@ -275,6 +283,14 @@
           "type": "string",
           "format": "space-ref",
           "description": "The linked channel being filled."
+        },
+        "failure": {
+          "type": "string",
+          "description": "Why a failed import stopped, when the bridge knows. noAccess: the bridge can't see the room. noHistory: it can't read the room's earlier messages.",
+          "knownValues": [
+            "noAccess",
+            "noHistory"
+          ]
         },
         "reached": {
           "type": "string",

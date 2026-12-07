@@ -1,0 +1,63 @@
+{
+  "id": "social.coves.community.listViewerInvitations",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "AuthRequired",
+          "description": "Authentication is required; sign in before retrying."
+        },
+        {
+          "name": "ModerationUnavailable",
+          "description": "The moderation service is temporarily unavailable; retry later."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "#output",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "description": "Lists the caller's own pending invitations (open and not lapsed) across communities, newest first. The caller is the authenticated account; no parameter names another account. Each item carries the community's current roster version, which acceptInvitation and declineInvitation take as expectedVersion."
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "invitations"
+      ],
+      "properties": {
+        "invitations": {
+          "type": "array",
+          "items": {
+            "ref": "#viewerInvitation",
+            "type": "ref"
+          }
+        }
+      },
+      "description": "The caller's pending invitations"
+    },
+    "viewerInvitation": {
+      "type": "object",
+      "required": [
+        "invitation",
+        "rosterVersion"
+      ],
+      "properties": {
+        "invitation": {
+          "ref": "social.coves.community.defs#invitationView",
+          "type": "ref"
+        },
+        "rosterVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The community's current roster version"
+        }
+      },
+      "description": "One of the caller's pending invitations."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

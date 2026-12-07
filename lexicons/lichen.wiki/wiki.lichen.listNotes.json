@@ -24,7 +24,7 @@
             },
             "cursor": {
               "type": "string",
-              "description": "Absent on the last page."
+              "description": "Present on a full page: pass it back as cursor to read the next one, which may be empty."
             }
           }
         },

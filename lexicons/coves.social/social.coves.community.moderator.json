@@ -1,0 +1,47 @@
+{
+  "id": "social.coves.community.moderator",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "role",
+          "createdAt"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "description": "The role granted. When a community holds more than one owner record, the one with the latest createdAt is the owner (ties go to the lexically greatest record key) and the others read as moderator. An unknown value grants nothing.",
+            "knownValues": [
+              "owner",
+              "moderator"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account holding the role"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the role was granted"
+          },
+          "moderator": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose decision made the role: the creator on community creation and on the owner back-fill (the community's createdBy), the inviter on an accepted moderator invitation, the offerer on both records of an ownership transfer"
+          }
+        }
+      },
+      "description": "A role a community grants an account. Written to the community's own repository, so only the community can grant or revoke it, and it applies only in the repository of an indexed community. The record key is deterministic: the unpadded lowercase base32 encoding of SHA-256 of the subject DID, the same key as a social.coves.moderation.ban record on that subject, so a community holds at most one role record per account. A record at any other key is ignored."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

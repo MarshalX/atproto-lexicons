@@ -1,0 +1,132 @@
+{
+  "id": "social.coves.moderation.listActions",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "InvalidRequest",
+          "description": "A filter or range is invalid; correct the request before retrying."
+        },
+        {
+          "name": "InvalidCursor",
+          "description": "The cursor is invalid or expired; restart pagination without a cursor."
+        },
+        {
+          "name": "ModerationUnavailable",
+          "description": "The moderation service is temporarily unavailable; retry later."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "#output",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "actor": {
+            "type": "string",
+            "format": "at-identifier",
+            "description": "Return actions attributed publicly to this actor DID or handle"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "description": "Maximum number of public actions to return"
+          },
+          "since": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Inclusive lower bound on createdAt"
+          },
+          "until": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Exclusive upper bound on createdAt"
+          },
+          "action": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Return actions with this moderation transition",
+            "knownValues": [
+              "remove",
+              "restore",
+              "apply-removal",
+              "retract-removal",
+              "grant-role",
+              "remove-role",
+              "transfer-ownership"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Opaque pagination cursor from a previous response"
+          },
+          "origin": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Return actions with this local or inherited origin",
+            "knownValues": [
+              "local",
+              "inherited"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Return actions for this visible subject AT-URI"
+          },
+          "authority": {
+            "type": "string",
+            "format": "at-identifier",
+            "description": "Return actions issued by this authority DID or handle"
+          },
+          "community": {
+            "type": "string",
+            "maxLength": 320,
+            "minLength": 1,
+            "description": "Community DID, handle, bare name, or name@origin resolved by the community resolver"
+          },
+          "collection": {
+            "type": "string",
+            "format": "nsid",
+            "description": "Return actions whose subject URI uses this collection NSID"
+          }
+        },
+        "description": "Optional public moderation action filters and pagination controls"
+      },
+      "description": "List public moderation actions. Authentication is optional and changes nothing: an authenticated caller receives the same public shape with no personalization or extra fields. Hidden subjects are not identifiable through filters, counts, cursors, or errors."
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "actions"
+      ],
+      "properties": {
+        "cursor": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Opaque cursor for the next page; absent at the end of pagination"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "ref": "social.coves.moderation.defs#actionView",
+            "type": "ref"
+          },
+          "maxLength": 100,
+          "description": "Public moderation actions in server-defined order"
+        }
+      },
+      "description": "Page of public moderation actions"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

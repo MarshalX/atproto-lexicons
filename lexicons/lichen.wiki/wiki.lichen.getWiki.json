@@ -65,6 +65,11 @@
             },
             "description": {
               "type": "string"
+            },
+            "ownerHandle": {
+              "type": "string",
+              "format": "handle",
+              "description": "The owner's handle as this appview last resolved it, for display. Absent when unknown: address the owner by did."
             }
           }
         },
@@ -114,7 +119,6 @@
           "description": "Present when the DID owns the wiki or holds a membership.",
           "knownValues": [
             "owner",
-            "admin",
             "contributor",
             "viewer"
           ]

@@ -1,0 +1,112 @@
+{
+  "id": "games.gamesgamesgamesgames.putSteamReviews",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "games"
+          ],
+          "properties": {
+            "games": {
+              "type": "array",
+              "items": {
+                "ref": "#gameReviews",
+                "type": "ref"
+              },
+              "maxLength": 1000
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "upserted"
+          ],
+          "properties": {
+            "upserted": {
+              "type": "integer",
+              "description": "Number of entries written."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Upsert Steam review summaries and Metacritic scores, keyed by Steam app ID. The AppView keeps them outside game records and getGame returns them as externalReviews. Requires admin auth."
+    },
+    "metacritic": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512
+        },
+        "score": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 1
+        }
+      },
+      "description": "An empty object clears the stored score: Steam no longer lists one."
+    },
+    "gameReviews": {
+      "type": "object",
+      "required": [
+        "steamId"
+      ],
+      "properties": {
+        "reviews": {
+          "ref": "#steamReviews",
+          "type": "ref"
+        },
+        "steamId": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Steam app ID."
+        },
+        "metacritic": {
+          "ref": "#metacritic",
+          "type": "ref"
+        }
+      },
+      "description": "Review data for one Steam app. Send reviews, metacritic, or both; a part left out keeps its stored value."
+    },
+    "steamReviews": {
+      "type": "object",
+      "required": [
+        "scoreLabel",
+        "score",
+        "count",
+        "percentPositive"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "score": {
+          "type": "integer",
+          "maximum": 9,
+          "minimum": 1
+        },
+        "scoreLabel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "percentPositive": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

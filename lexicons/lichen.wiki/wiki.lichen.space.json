@@ -1,0 +1,23 @@
+{
+  "id": "wiki.lichen.space",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "space",
+      "title": "Lichen private wiki",
+      "title:lang": {
+        "fr": "Wiki privé Lichen",
+        "ja": "Lichen の非公開 Wiki"
+      },
+      "collections": [
+        "wiki.lichen.wiki",
+        "wiki.lichen.note",
+        "wiki.lichen.noteRevision",
+        "wiki.lichen.noteSnapshot"
+      ],
+      "description": "A private wiki, readable by its members only. The space key is the wiki's permanent slug. The space holds one wiki: its wiki.lichen.wiki record, keyed self in the space authority's repo, and the notes, revisions and snapshots each member writes in their own repo."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

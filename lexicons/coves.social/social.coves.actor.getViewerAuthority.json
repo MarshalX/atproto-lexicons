@@ -1,0 +1,50 @@
+{
+  "id": "social.coves.actor.getViewerAuthority",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "AuthRequired",
+          "description": "Authentication is required; sign in before retrying."
+        },
+        {
+          "name": "ModerationUnavailable",
+          "description": "Session lookup is temporarily unavailable; retry later."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "#output",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "description": "Get the authenticated viewer's moderation authority on this instance. Actor identity comes from the authenticated session or service context, never request fields."
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "instanceAdmin"
+      ],
+      "properties": {
+        "banNotice": {
+          "ref": "social.coves.actor.defs#accountBanNotice",
+          "type": "ref",
+          "description": "Present while the viewer's account is banned on this instance."
+        },
+        "instanceAdmin": {
+          "type": "boolean",
+          "description": "Whether the viewer is an instance admin. Computed by the AppView from its configured instance admins."
+        },
+        "hasCommunityRole": {
+          "type": "boolean",
+          "description": "Whether the viewer holds a usable owner or moderator role in any community this instance hosts and has not removed."
+        }
+      },
+      "description": "The viewer's moderation authority on this instance"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

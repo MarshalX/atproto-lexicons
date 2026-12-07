@@ -10,6 +10,11 @@
             "description": "E-mail address of the party",
             "type": "string"
           },
+          "grower": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.grower record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/production-locations.",
+            "format": "at-uri",
+            "type": "string"
+          },
           "iban": {
             "description": "International Bank Account Number (IBAN) of the party",
             "type": "string"
@@ -50,7 +55,8 @@
         },
         "required": [
           "thirdPartyIds",
-          "name"
+          "name",
+          "grower"
         ],
         "type": "object"
       },

@@ -25,6 +25,8 @@
           "refs": [
             "social.coves.embed.images",
             "social.coves.embed.images#view",
+            "social.coves.embed.imagesWithAttachment",
+            "social.coves.embed.imagesWithAttachment#view",
             "social.coves.embed.video",
             "social.coves.embed.video#view",
             "social.coves.embed.external",
@@ -45,7 +47,7 @@
         },
         "record": {
           "type": "unknown",
-          "description": "The actual post record (text, image, video, etc.)"
+          "description": "The post record as stored, except that #image placements breaking the placement rules are removed. Covered text and the stored embed are unchanged."
         },
         "status": {
           "type": "string",
@@ -84,10 +86,20 @@
           "format": "datetime",
           "description": "When this post was indexed by the AppView"
         },
+        "moderation": {
+          "ref": "social.coves.moderation.defs#moderationView",
+          "type": "ref",
+          "description": "Active instance moderation state. NSFW contentLabels drive sensitivity presentation alongside record self-labels; a post that is only NSFW keeps its verbatim record."
+        },
         "acceptanceUri": {
           "type": "string",
           "format": "at-uri",
           "description": "AT-URI of the community acceptance record that admitted this post. Present only while an acceptance stands. Optional."
+        },
+        "communityRemoval": {
+          "ref": "#communityRemoval",
+          "type": "ref",
+          "description": "The community's removal of this post. Present only on the post author's own view while a community removal stands. Optional."
         }
       }
     },
@@ -145,6 +157,11 @@
           "type": "string",
           "format": "handle"
         },
+        "origin": {
+          "type": "string",
+          "maxLength": 253,
+          "description": "Bridge-written home instance hostname (e.g. lemmy.world); display only. maxLength counts UTF-8 bytes."
+        },
         "reputation": {
           "type": "integer",
           "description": "Author's reputation in the community"
@@ -153,6 +170,16 @@
           "type": "string",
           "maxLength": 1280,
           "maxGraphemes": 128
+        },
+        "originSoftware": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Bridge-written home instance software; display only. maxLength counts UTF-8 bytes."
+        },
+        "originUsername": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Bridge-written username on the home instance; display only. maxLength counts UTF-8 bytes."
         }
       }
     },
@@ -178,7 +205,7 @@
         "blockedBy": {
           "type": "string",
           "maxLength": 64,
-          "description": "What caused the block. The AppView emits only 'author' (the viewer blocked the post's author). 'community' is reserved and not emitted — a community block mutes aggregate feeds, not permalinks. 'moderator' is not emitted either; removals are served as removedPost.",
+          "description": "What caused the block. The AppView emits only 'author' (the viewer blocked the post's author). 'community' is reserved and not emitted: a community block mutes aggregate feeds, not permalinks. 'moderator' is not emitted either; the community's own removal decision is served as removedPost, while instance moderation is served as moderatedPost.",
           "knownValues": [
             "author",
             "community",
@@ -190,7 +217,7 @@
           "type": "ref"
         }
       },
-      "description": "Post is hidden from this viewer because the viewer blocked its author. Community blocks mute aggregate feeds only and never produce this member (permalinks stay reachable); moderator removals are served as removedPost."
+      "description": "Post is hidden from this viewer because the viewer blocked its author. Community blocks mute aggregate feeds only and never produce this member (permalinks stay reachable); the community's own removal decision is served as removedPost, while instance moderation is served as moderatedPost."
     },
     "removedPost": {
       "type": "object",
@@ -208,12 +235,17 @@
           "maxLength": 64,
           "description": "The community's removal decision code (e.g. rule-violation, spam, off-topic)."
         },
+        "viewer": {
+          "ref": "#removedPostViewerState",
+          "type": "ref",
+          "description": "The viewer's state on the removed post. Present only when the viewer may take a community moderation action on it."
+        },
         "removed": {
           "type": "boolean",
           "const": true
         }
       },
-      "description": "Post was removed by its own community's moderators. Served as a tombstone carrying the removal code — distinct from notFoundPost (which is indistinguishable from 'never existed') so a client can explain the takedown to the author."
+      "description": "The community's own removal decision. Served as a tombstone carrying the removal code, distinct from notFoundPost (which is indistinguishable from 'never existed'); instance moderation is served as moderatedPost."
     },
     "viewerState": {
       "type": "object",
@@ -246,6 +278,33 @@
         "savedUri": {
           "type": "string",
           "format": "at-uri"
+        },
+        "moderation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "remove",
+              "restore",
+              "label",
+              "retract-label"
+            ]
+          },
+          "description": "Moderation actions the viewer may take on this post, using the modlog action tokens. Omitted when there are none."
+        },
+        "communityModeration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "remove",
+              "restore",
+              "ban-author"
+            ]
+          },
+          "description": "Community moderation actions the viewer may take on this post in its community, as the viewer's community authority (moderator, owner, or an instance admin acting for the community) allows. remove and restore are the modlog action tokens; ban-author bans the post's author from the community and is omitted when the author holds a role there. Omitted when there are none."
         }
       }
     },
@@ -277,6 +336,11 @@
           "type": "string",
           "maxLength": 253,
           "description": "Instance this community actually lives on (hostname only, e.g. lemmy.world). Validated by the AppView at index time."
+        },
+        "originSoftware": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Bridge-written home instance software; display only. maxLength counts UTF-8 bytes."
         }
       }
     },
@@ -311,6 +375,41 @@
       },
       "description": "Minimal author info for blocked posts"
     },
+    "moderatedPost": {
+      "type": "object",
+      "required": [
+        "uri",
+        "moderation"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the removed post"
+        },
+        "viewer": {
+          "ref": "#moderatedPostViewerState",
+          "type": "ref",
+          "description": "Viewer-specific state; carries the moderation actions the viewer may take on the removed post"
+        },
+        "authorDid": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the post author when it can be projected without content"
+        },
+        "community": {
+          "ref": "#communityRef",
+          "type": "ref",
+          "description": "Community context for the removed post when available"
+        },
+        "moderation": {
+          "ref": "social.coves.moderation.defs#moderationView",
+          "type": "ref",
+          "description": "Public moderation state establishing the instance-scoped or inherited removal"
+        }
+      },
+      "description": "Instance-scoped or inherited removal tombstone, distinct from removedPost (the community's own decision); carries no content."
+    },
     "blockedCommunity": {
       "type": "object",
       "required": [
@@ -327,6 +426,84 @@
         }
       },
       "description": "Minimal community info for blocked posts"
+    },
+    "communityRemoval": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The community's removal decision code. knownValues is an open set.",
+          "knownValues": [
+            "rule-violation",
+            "spam",
+            "off-topic",
+            "illegal-content",
+            "author-banned",
+            "moderator-discretion"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "The community's human-readable explanation of the removal. Optional.",
+          "maxGraphemes": 1000
+        }
+      },
+      "description": "A community's removal of a post, as its author sees it."
+    },
+    "removedPostViewerState": {
+      "type": "object",
+      "properties": {
+        "communityModeration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "restore"
+            ]
+          },
+          "description": "Community moderation actions the viewer may take on the community-removed post, using the modlog action tokens. Omitted when there are none."
+        }
+      },
+      "description": "Viewer state on a removedPost tombstone. Carries only community moderation actions; the tombstone has no content or author to act on beyond restoring it."
+    },
+    "moderatedPostViewerState": {
+      "type": "object",
+      "properties": {
+        "moderation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "remove",
+              "restore",
+              "label",
+              "retract-label"
+            ]
+          },
+          "description": "Moderation actions the viewer may take on the removed post, using the modlog action tokens. Omitted when there are none."
+        },
+        "communityModeration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "remove",
+              "restore",
+              "ban-author"
+            ]
+          },
+          "description": "Community moderation actions the viewer may take on the post in its community, decided by the post's community admission status and the viewer's community authority. remove and restore are the modlog action tokens; ban-author bans the post's author from the community and is omitted when the author holds a role there. Omitted when there are none."
+        }
+      },
+      "description": "Viewer state on a moderatedPost tombstone. Carries only moderation actions; the tombstone has no content to vote on, save or tag."
     }
   },
   "$type": "com.atproto.lexicon.schema",

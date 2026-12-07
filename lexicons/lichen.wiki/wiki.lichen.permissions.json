@@ -4,7 +4,7 @@
     "main": {
       "type": "permission-set",
       "title": "Lichen Wiki",
-      "detail": "Create and edit wikis, notes, and manage memberships and bookmarks.",
+      "detail": "Create and edit wikis, public and private, and their notes, and manage memberships and bookmarks.",
       "permissions": [
         {
           "type": "permission",
@@ -15,6 +15,29 @@
             "wiki.lichen.noteRevision",
             "wiki.lichen.noteSnapshot",
             "wiki.lichen.membership"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "resource": "space",
+          "authority": "*",
+          "spaceType": "wiki.lichen.space",
+          "collection": [
+            "wiki.lichen.wiki",
+            "wiki.lichen.note",
+            "wiki.lichen.noteRevision",
+            "wiki.lichen.noteSnapshot"
           ]
         }
       ]

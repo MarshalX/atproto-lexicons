@@ -1,0 +1,29 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "detail": "Read the footprint declarations farms have shared with you.",
+      "detail:lang": {
+        "nl": "Lees de footprintverklaringen die bedrijven met je hebben gedeeld."
+      },
+      "permissions": [
+        {
+          "action": [
+            "read"
+          ],
+          "authority": "*",
+          "resource": "space",
+          "spaceType": "nl.agroconnect.ecrop.footprint",
+          "type": "permission"
+        }
+      ],
+      "title": "eCrop footprint declarations (read only)",
+      "title:lang": {
+        "nl": "eCrop footprintverklaringen (alleen lezen)"
+      },
+      "type": "permission-set"
+    }
+  },
+  "id": "nl.agroconnect.ecrop.authFootprintReader",
+  "lexicon": 1
+}

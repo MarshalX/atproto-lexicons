@@ -3,6 +3,10 @@
   "defs": {
     "feedView": {
       "properties": {
+        "description": {
+          "description": "What puts a gallery in the feed, a sentence for a reader.",
+          "type": "string"
+        },
         "label": {
           "description": "What a reader sees it called.",
           "type": "string"
