@@ -1,6 +1,102 @@
 {
   "$type": "com.atproto.lexicon.schema",
   "defs": {
+    "actionView": {
+      "description": "What grain's moderators did to the viewer's account or one of their records.",
+      "properties": {
+        "action": {
+          "description": "takedown, taken down, out of everyone's view; restored, put back; labeled, a label given; unlabeled, a label taken back.",
+          "knownValues": [
+            "takedown",
+            "restored",
+            "labeled",
+            "unlabeled"
+          ],
+          "type": "string"
+        },
+        "appeal": {
+          "description": "The viewer's appeal of it, if they made one.",
+          "ref": "#appealView",
+          "type": "ref"
+        },
+        "appealable": {
+          "description": "Whether the viewer may appeal it now, with com.atproto.moderation.createReport, reasonType com.atproto.moderation.defs#reasonAppeal and subject: a takedown or label given that stands as the newest done to it, within 30 days, not appealed yet.",
+          "type": "boolean"
+        },
+        "cid": {
+          "description": "The CID grain holds the record at, taken down or not, for an appeal's com.atproto.repo.strongRef; none for the account, or a record grain no longer holds.",
+          "format": "cid",
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "galleryTitle": {
+          "description": "The title of the gallery it was done to, taken down or not.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The label given or taken back; of a takedown, the label the first report it answered asked for, if any.",
+          "type": "string"
+        },
+        "subject": {
+          "description": "What it was done to: the viewer's DID, or the AT URI of one of their records.",
+          "type": "string"
+        },
+        "subjectKind": {
+          "description": "What subject is: the viewer's account, or the kind of their record.",
+          "knownValues": [
+            "account",
+            "gallery",
+            "photo",
+            "comment",
+            "story",
+            "record"
+          ],
+          "type": "string"
+        },
+        "uri": {
+          "description": "The notification it was, as social.grain.notification.listNotifications names it.",
+          "format": "at-uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "action",
+        "subject",
+        "createdAt"
+      ],
+      "type": "object"
+    },
+    "appealView": {
+      "description": "An appeal the viewer made of what grain's moderators did to their account or record.",
+      "properties": {
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "decidedAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "state": {
+          "description": "pending, not yet decided; granted, what it appealed undone; denied, it stands.",
+          "knownValues": [
+            "pending",
+            "granted",
+            "denied"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "createdAt"
+      ],
+      "type": "object"
+    },
     "reasonCopyright": {
       "description": "A com.atproto.moderation.createReport reasonType: content that infringes on copyright or intellectual property. grain files it under its copyright label.",
       "type": "token"
@@ -8,6 +104,69 @@
     "reasonNudity": {
       "description": "A com.atproto.moderation.createReport reasonType: nudity that is not labeled as such. grain files it under its nudity label.",
       "type": "token"
+    },
+    "reportView": {
+      "description": "A report the viewer made, as they may read it: whether anything was done of what it was about, never what, nor who else reported it.",
+      "properties": {
+        "account": {
+          "description": "The account the report is about, or whose record or message it is, while it is shown to anyone.",
+          "ref": "social.grain.actor.defs#profileView",
+          "type": "ref"
+        },
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "id": {
+          "description": "The report's id, as createReport answered it.",
+          "type": "integer"
+        },
+        "label": {
+          "description": "The label the report asked for, as grain files the reason it was made with.",
+          "type": "string"
+        },
+        "outcome": {
+          "description": "Of a resolved report: whether grain's moderators acted on what it was about.",
+          "knownValues": [
+            "actionTaken",
+            "noAction"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "description": "What the viewer wrote with it.",
+          "type": "string"
+        },
+        "reasonType": {
+          "description": "The reason it was made with; none for one made before grain took them.",
+          "ref": "com.atproto.moderation.defs#reasonType",
+          "type": "ref"
+        },
+        "resolvedAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "status": {
+          "description": "pending, not yet reviewed; resolved, reviewed, with its outcome.",
+          "knownValues": [
+            "pending",
+            "resolved"
+          ],
+          "type": "string"
+        },
+        "subject": {
+          "description": "What was reported: an account's DID, a record's AT URI, or a message's at:space/ URI.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "label",
+        "status",
+        "createdAt"
+      ],
+      "type": "object"
     }
   },
   "id": "social.grain.moderation.defs",

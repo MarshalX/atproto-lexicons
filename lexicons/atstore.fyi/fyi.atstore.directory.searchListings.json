@@ -43,13 +43,14 @@
               "type": "string",
               "maxLength": 32,
               "knownValues": [
+                "spaces",
                 "open-source",
                 "donations",
                 "official"
               ]
             },
             "maxLength": 3,
-            "description": "Required extras (all): open-source (has a source link), donations (has a donate link), official (has a product account)."
+            "description": "Required extras (all): spaces (OAuth client requests ATProto Spaces permissioned data), open-source (has a source link), donations (has a donate link), official (has a product account)."
           },
           "tag": {
             "type": "array",

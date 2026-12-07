@@ -49,6 +49,7 @@
             "net.anisota.spell.custom",
             "net.anisota.spell.book",
             "net.anisota.settings",
+            "net.anisota.sync.state",
             "net.anisota.graph.mute",
             "net.anisota.graph.listMute",
             "net.anisota.graph.scopedMute",

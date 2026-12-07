@@ -1,0 +1,40 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "detail": "Manage the farm's eCrop data and footprint declarations, create their spaces and set which roles can access them.",
+      "detail:lang": {
+        "nl": "Beheer de eCrop-gegevens en footprintverklaringen van het bedrijf, maak de ruimtes ervoor aan en bepaal welke rollen er toegang toe hebben."
+      },
+      "permissions": [
+        {
+          "authority": "self",
+          "manage": [
+            "create",
+            "update"
+          ],
+          "resource": "space",
+          "spaceType": "nl.agroconnect.ecrop.farm",
+          "type": "permission"
+        },
+        {
+          "authority": "self",
+          "manage": [
+            "create",
+            "update"
+          ],
+          "resource": "space",
+          "spaceType": "nl.agroconnect.ecrop.footprint",
+          "type": "permission"
+        }
+      ],
+      "title": "eCrop farm",
+      "title:lang": {
+        "nl": "eCrop bedrijf"
+      },
+      "type": "permission-set"
+    }
+  },
+  "id": "nl.agroconnect.ecrop.authGrower",
+  "lexicon": 1
+}

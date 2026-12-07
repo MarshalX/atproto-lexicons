@@ -6,10 +6,25 @@
       "key": "tid",
       "record": {
         "properties": {
+          "contractor": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.contractor record that is the parent of this record in the API path hierarchy. Derived from the API paths: /contractors/{contractor}/growers/{grower}/tasks; /contractors/{contractor}/growers/{grower}/plots/{plot}/tasks.",
+            "format": "at-uri",
+            "type": "string"
+          },
+          "crop": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.crop record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/crops/{crop}/tasks.",
+            "format": "at-uri",
+            "type": "string"
+          },
           "endDateTime": {
             "description": "The date/timestamp of the ending of execution the task.",
             "ref": "nl.agroconnect.ecrop.defs#dateTimeType",
             "type": "ref"
+          },
+          "grower": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.grower record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/production-locations/{productionLocation}/tasks; /contractors/{contractor}/growers/{grower}/tasks; /growers/{grower}/plots/{plot}/tasks; /contractors/{contractor}/growers/{grower}/plots/{plot}/tasks; /growers/{grower}/crops/{crop}/tasks.",
+            "format": "at-uri",
+            "type": "string"
           },
           "name": {
             "description": "Short name of the task.",
@@ -25,6 +40,24 @@
               "type": "ref"
             },
             "type": "array"
+          },
+          "plot": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.plot record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/plots/{plot}/tasks; /contractors/{contractor}/growers/{grower}/plots/{plot}/tasks.",
+            "format": "at-uri",
+            "type": "string"
+          },
+          "plots": {
+            "description": "The plots the task concerns. To be used when a task is registered on farm (grower) level and concerns multiple plots, for instance by a contractor (POST/PUT /contractors/.../growers/.../tasks). The plots are identified by their thirdPartyIds. Not used when the task is registered on a plot: the plot is then part of the URI.",
+            "items": {
+              "ref": "nl.agroconnect.ecrop.defs#plotDetails",
+              "type": "ref"
+            },
+            "type": "array"
+          },
+          "productionLocation": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.productionLocation record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/production-locations/{productionLocation}/tasks.",
+            "format": "at-uri",
+            "type": "string"
           },
           "startDateTime": {
             "description": "The date/timestamp of beginning the execution of the task.",
@@ -46,7 +79,8 @@
           "name",
           "startDateTime",
           "status",
-          "operations"
+          "operations",
+          "grower"
         ],
         "type": "object"
       },

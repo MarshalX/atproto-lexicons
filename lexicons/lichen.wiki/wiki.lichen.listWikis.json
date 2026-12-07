@@ -66,7 +66,6 @@
           "description": "What the DID you asked about holds on this wiki.",
           "knownValues": [
             "owner",
-            "admin",
             "contributor",
             "viewer"
           ]
@@ -88,6 +87,11 @@
         },
         "description": {
           "type": "string"
+        },
+        "ownerHandle": {
+          "type": "string",
+          "format": "handle",
+          "description": "The owner's handle as this appview last resolved it, for display. Absent when unknown: address the owner by did."
         }
       }
     }

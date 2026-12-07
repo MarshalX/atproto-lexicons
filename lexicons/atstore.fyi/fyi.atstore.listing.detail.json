@@ -17,8 +17,10 @@
         "type": {
           "type": "string",
           "maxLength": 32,
-          "description": "The kind of link.",
+          "description": "The kind of link. 'appStore' and 'playStore' point at the Apple App Store and Google Play pages, and are shown as download buttons.",
           "knownValues": [
+            "appStore",
+            "playStore",
             "privacy",
             "terms",
             "support",
@@ -102,7 +104,7 @@
               "type": "ref"
             },
             "maxLength": 12,
-            "description": "Relevant links for the app, including trust/compliance, support, and project resources."
+            "description": "Relevant links for the app, including app store pages, trust/compliance, support, and project resources."
           },
           "appTags": {
             "type": "array",

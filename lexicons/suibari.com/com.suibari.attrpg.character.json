@@ -1,0 +1,201 @@
+{
+  "id": "com.suibari.attrpg.character",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "job",
+          "stats",
+          "lines",
+          "createdAt"
+        ],
+        "properties": {
+          "job": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "職業プリセットの ID（特殊能力＝職業）",
+            "knownValues": [
+              "detective",
+              "police",
+              "doctor",
+              "engineer",
+              "medium",
+              "monk",
+              "streamer",
+              "athlete",
+              "keeper",
+              "kid"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "maxGraphemes": 20
+          },
+          "lines": {
+            "ref": "#lines",
+            "type": "ref"
+          },
+          "stats": {
+            "ref": "#stats",
+            "type": "ref"
+          },
+          "avatar": {
+            "type": "blob",
+            "accept": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ],
+            "maxSize": 1000000,
+            "description": "アイコン。なければ持ち主の Bluesky アバターを使う"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "lines": {
+      "type": "object",
+      "properties": {
+        "fear": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 600,
+            "maxGraphemes": 60
+          },
+          "maxLength": 5,
+          "description": "恐怖"
+        },
+        "clear": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 600,
+            "maxGraphemes": 60
+          },
+          "maxLength": 5,
+          "description": "生還"
+        },
+        "intro": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 600,
+            "maxGraphemes": 60
+          },
+          "maxLength": 5,
+          "description": "登場"
+        },
+        "react": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 600,
+            "maxGraphemes": 60
+          },
+          "maxLength": 5,
+          "description": "仲間への相づち（{相手} は仲間の名前）"
+        },
+        "climax": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 600,
+            "maxGraphemes": 60
+          },
+          "maxLength": 5,
+          "description": "クライマックス"
+        },
+        "failure": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 600,
+            "maxGraphemes": 60
+          },
+          "maxLength": 5,
+          "description": "判定失敗"
+        },
+        "success": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 600,
+            "maxGraphemes": 60
+          },
+          "maxLength": 5,
+          "description": "判定成功"
+        },
+        "gameover": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 600,
+            "maxGraphemes": 60
+          },
+          "maxLength": 5,
+          "description": "最期（全滅）"
+        }
+      },
+      "description": "場面別のセリフ。各欄 5 個まで、空ならアプリの汎用セリフを使う"
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "chikara",
+        "kiyousa",
+        "subayasa",
+        "kashikosa",
+        "unnoyosa"
+      ],
+      "properties": {
+        "chikara": {
+          "type": "integer",
+          "maximum": 5,
+          "minimum": 0,
+          "description": "ちから"
+        },
+        "kiyousa": {
+          "type": "integer",
+          "maximum": 5,
+          "minimum": 0,
+          "description": "きようさ"
+        },
+        "subayasa": {
+          "type": "integer",
+          "maximum": 5,
+          "minimum": 0,
+          "description": "すばやさ"
+        },
+        "unnoyosa": {
+          "type": "integer",
+          "maximum": 5,
+          "minimum": 0,
+          "description": "うんのよさ"
+        },
+        "kashikosa": {
+          "type": "integer",
+          "maximum": 5,
+          "minimum": 0,
+          "description": "かしこさ"
+        }
+      },
+      "description": "能力値。各 0〜5、合計 10 まで"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "あっとTRPG のキャラクター。1 人が複数持てる（rkey は TID）。他のプレイヤーの冒険にも仲間として登場する。"
+}

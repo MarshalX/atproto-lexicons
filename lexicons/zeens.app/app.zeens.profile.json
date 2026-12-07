@@ -91,6 +91,12 @@
           "maxSize": 65536,
           "description": "A plain link's favicon, fetched when the link was added and re-encoded as a 64px PNG. Absent = draw a generic link mark."
         },
+        "label": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "A label the owner wrote, shown in place of the service's name or the host. Absent = the default label. Zeens writes it only on group links.",
+          "maxGraphemes": 40
+        },
         "title": {
           "type": "string",
           "maxLength": 800,

@@ -1,0 +1,107 @@
+{
+  "id": "social.coves.moderation.removeContent",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "ref": "#input",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "AuthRequired",
+          "description": "Authentication is required; authenticate with an authorized service account before retrying."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The authenticated actor lacks permission; do not retry unless its moderation authority changes."
+        },
+        {
+          "name": "InvalidRequest",
+          "description": "The request fields are inconsistent or incomplete; correct the request before retrying."
+        },
+        {
+          "name": "InvalidSubject",
+          "description": "The subject reference is malformed or unsupported; correct the subject before retrying."
+        },
+        {
+          "name": "SubjectNotFound",
+          "description": "The subject cannot be found for inspection; verify the reference before retrying."
+        },
+        {
+          "name": "ContentChanged",
+          "description": "The subject CID changed; refetch getSubjectState and re-inspect the current content before retrying."
+        },
+        {
+          "name": "StateConflict",
+          "description": "expectedVersion is stale; refetch getSubjectState before retrying with the new version."
+        },
+        {
+          "name": "IdempotencyConflict",
+          "description": "The same key was reused with a different request; do not retry with that key."
+        },
+        {
+          "name": "UnsupportedReason",
+          "description": "The reason is not supported for this action; choose a supported reason before retrying."
+        },
+        {
+          "name": "ModerationUnavailable",
+          "description": "The moderation service is temporarily unavailable; retry later."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "social.coves.moderation.defs#mutationResult",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "description": "Remove a repository record from the local AppView. Instance authority and actor identity come from the authenticated service context, never request fields. The inspected CID establishes content concurrency while removal applies to the subject URI."
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "subject",
+        "expectedVersion",
+        "idempotencyKey",
+        "reason"
+      ],
+      "properties": {
+        "reason": {
+          "ref": "social.coves.moderation.defs#reasonType",
+          "type": "ref",
+          "description": "Public reason classification for the removal"
+        },
+        "subject": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref",
+          "description": "Strong reference whose CID is the inspected version; removal applies to its URI"
+        },
+        "privateNote": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "Private administrative note retained only on the admin action",
+          "maxGraphemes": 1000
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Opaque key that makes equivalent removal requests idempotent"
+        },
+        "expectedVersion": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Opaque subject-state version expected by the caller"
+        }
+      },
+      "description": "Request to remove the inspected version of a repository record"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

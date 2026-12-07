@@ -1,0 +1,609 @@
+{
+  "id": "social.coves.moderation.defs",
+  "defs": {
+    "banView": {
+      "type": "object",
+      "required": [
+        "uri",
+        "cid",
+        "record",
+        "indexedAt"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the ban record"
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the ban record"
+        },
+        "record": {
+          "type": "unknown",
+          "description": "The social.coves.moderation.ban record, verbatim"
+        },
+        "indexedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When this ban was indexed by the AppView"
+        }
+      },
+      "description": "Hydrated view of a ban record as indexed by the AppView"
+    },
+    "actorRef": {
+      "type": "object",
+      "required": [
+        "did"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the actor responsible for the moderation action"
+        }
+      },
+      "description": "Public reference to the actor responsible for a moderation action"
+    },
+    "actionRef": {
+      "type": "object",
+      "required": [
+        "serviceDid",
+        "actionId"
+      ],
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Opaque service-local action identifier, not an AT-URI or CID"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When a temporary account ban ends; present only on a localRemoval that is a temporary account ban"
+        },
+        "serviceDid": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the service whose moderation log contains the action"
+        }
+      },
+      "description": "Stable reference to an action in a moderation service's log"
+    },
+    "scopeView": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Kind of moderation scope",
+          "knownValues": [
+            "instance",
+            "community"
+          ]
+        },
+        "communityDid": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the scoped community; omitted on restricted-subject public projections"
+        }
+      },
+      "description": "Public scope in which a moderation decision applies"
+    },
+    "actionView": {
+      "type": "object",
+      "required": [
+        "ref",
+        "action",
+        "authorityDid",
+        "scope",
+        "createdAt",
+        "origin"
+      ],
+      "properties": {
+        "ref": {
+          "ref": "#actionRef",
+          "type": "ref",
+          "description": "Stable reference to this moderation action"
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Community role granted, removed or transferred; present only on grant-role, remove-role and transfer-ownership actions",
+          "knownValues": [
+            "owner",
+            "moderator"
+          ]
+        },
+        "actor": {
+          "ref": "#actorRef",
+          "type": "ref",
+          "description": "Public actor responsible for the action"
+        },
+        "scope": {
+          "ref": "#scopeView",
+          "type": "ref",
+          "description": "Scope in which the action applies"
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Moderation transition represented by this action",
+          "knownValues": [
+            "remove",
+            "restore",
+            "apply-removal",
+            "retract-removal",
+            "label",
+            "retract-label",
+            "grant-role",
+            "remove-role",
+            "transfer-ownership"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Whether the action originated locally or was inherited from another authority",
+          "knownValues": [
+            "local",
+            "inherited"
+          ]
+        },
+        "reason": {
+          "ref": "#actionReasonType",
+          "type": "ref",
+          "description": "Public reason classification for the action"
+        },
+        "subject": {
+          "ref": "#subjectRef",
+          "type": "ref",
+          "description": "Public subject targeted by the action"
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "Source label creation time, not a moderation-log sort key"
+        },
+        "reverses": {
+          "ref": "#actionRef",
+          "type": "ref",
+          "description": "Earlier moderation action reversed by this action"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "Time this moderation log recorded the action on its server"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When a temporary account ban ends; present only on the remove action of a temporary account ban. The ban stops applying at this time with no further action"
+        },
+        "labelValue": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Content label applied or retracted by a label action",
+          "knownValues": [
+            "nsfw"
+          ]
+        },
+        "adminActing": {
+          "type": "boolean",
+          "description": "True when an instance admin took this community-scope action for the community without a usable community role that permits the action; omitted otherwise"
+        },
+        "authorityDid": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the authority that issued the action"
+        },
+        "contentSnapshot": {
+          "ref": "#contentSnapshot",
+          "type": "ref",
+          "description": "Text of a removed subject, captured at removal; a restore carries the snapshot of the removal it reverses. Omitted when the subject is withheld or deleted by its author. In listAdminActions, a label or retract-label carries the post's current text, as on adminActionView. Returned by listActions and listAdminActions only, never in a mutation result"
+        }
+      },
+      "description": "Public projection of an entry in a moderation action log"
+    },
+    "reasonSpam": {
+      "type": "token",
+      "description": "Unsolicited, repetitive, or deceptive content classified as spam"
+    },
+    "reasonType": {
+      "type": "string",
+      "maxLength": 640,
+      "description": "Extensible fully-qualified token reference for a public moderation reason",
+      "knownValues": [
+        "social.coves.moderation.defs#reasonSpam",
+        "social.coves.moderation.defs#reasonHarassment",
+        "social.coves.moderation.defs#reasonDoxing",
+        "social.coves.moderation.defs#reasonIllegalContent",
+        "social.coves.moderation.defs#reasonRuleViolation",
+        "social.coves.moderation.defs#reasonModeratorDiscretion"
+      ]
+    },
+    "sourceView": {
+      "type": "object",
+      "required": [
+        "authorityDid",
+        "scope"
+      ],
+      "properties": {
+        "label": {
+          "ref": "com.atproto.label.defs#label",
+          "type": "ref",
+          "description": "atProto label supplied by this source"
+        },
+        "scope": {
+          "ref": "#scopeView",
+          "type": "ref",
+          "description": "Scope in which this source applies"
+        },
+        "action": {
+          "ref": "#actionRef",
+          "type": "ref",
+          "description": "Moderation action that produced this source"
+        },
+        "reason": {
+          "ref": "#actionReasonType",
+          "type": "ref",
+          "description": "Public reason classification supplied by this source"
+        },
+        "authorityDid": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the authority that supplied this moderation source"
+        }
+      },
+      "description": "Public authority source contributing to effective moderation state"
+    },
+    "subjectRef": {
+      "type": "object",
+      "required": [
+        "uri"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the observed record version, never the moderation action's version"
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the moderated record, or at://<did> for a moderated account or community"
+        },
+        "rootUri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the post at the root of a comment's thread, recorded when the action was taken; absent on actions recorded before 2026-10-13. The public log omits it when the root post has a doxing or illegal-content action or is no longer indexed"
+        },
+        "communityDid": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the community the record was posted in, recorded when the action was taken"
+        }
+      },
+      "description": "Reference to the subject targeted by moderation: a repository record, or an account or community (at://<did>)"
+    },
+    "reasonDoxing": {
+      "type": "token",
+      "description": "Publication or threatened publication of private identifying information"
+    },
+    "subjectState": {
+      "type": "object",
+      "required": [
+        "subject",
+        "version",
+        "moderation",
+        "recordState"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI identifying the moderated subject"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Opaque monotonic state token, not a CID"
+        },
+        "moderation": {
+          "ref": "#moderationView",
+          "type": "ref",
+          "description": "Effective public moderation state for the subject"
+        },
+        "localLabels": {
+          "type": "array",
+          "items": {
+            "ref": "#localLabelView",
+            "type": "ref"
+          },
+          "maxLength": 100,
+          "description": "Content labels currently established by local actions"
+        },
+        "recordState": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Repository availability state of the subject record",
+          "knownValues": [
+            "present",
+            "deleted",
+            "unavailable"
+          ]
+        },
+        "localRemoval": {
+          "ref": "#actionRef",
+          "type": "ref",
+          "description": "Local action currently establishing removal"
+        },
+        "currentSubject": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref",
+          "description": "Current strong reference when the subject record is present"
+        }
+      },
+      "description": "Versioned moderation and repository state for a subject"
+    },
+    "localLabelView": {
+      "type": "object",
+      "required": [
+        "value",
+        "action"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Locally applied content label value",
+          "knownValues": [
+            "nsfw"
+          ]
+        },
+        "action": {
+          "ref": "#actionRef",
+          "type": "ref",
+          "description": "Local moderation action that established the label"
+        }
+      },
+      "description": "Locally applied content label and the action that established it"
+    },
+    "moderationView": {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Effective removal state; clear does not imply the subject is readable or unlabelled",
+          "knownValues": [
+            "clear",
+            "removed"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "ref": "#sourceView",
+            "type": "ref"
+          },
+          "maxLength": 100,
+          "description": "Public sources contributing to the effective removal state"
+        },
+        "contentLabels": {
+          "type": "array",
+          "items": {
+            "ref": "#contentLabelView",
+            "type": "ref"
+          },
+          "maxLength": 100,
+          "description": "Effective public content labels on the subject"
+        },
+        "sourcesTruncated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether additional removal sources were omitted from this projection"
+        }
+      },
+      "description": "Effective public removal and content-label state for a subject"
+    },
+    "mutationResult": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "ref": "#subjectState",
+          "type": "ref",
+          "description": "Authoritative subject state after the mutation"
+        },
+        "action": {
+          "ref": "#adminActionView",
+          "type": "ref",
+          "description": "Administrative action created or reused by the mutation"
+        },
+        "outcome": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Whether the requested mutation changed moderation state",
+          "knownValues": [
+            "applied",
+            "unchanged"
+          ]
+        }
+      },
+      "description": "Result of an administrative moderation mutation"
+    },
+    "adminActionView": {
+      "type": "object",
+      "required": [
+        "action"
+      ],
+      "properties": {
+        "action": {
+          "ref": "#actionView",
+          "type": "ref",
+          "description": "Public moderation action projection"
+        },
+        "actorDid": {
+          "type": "string",
+          "format": "did",
+          "description": "Private DID of the administrator who performed the action"
+        },
+        "automatic": {
+          "ref": "#automaticAttribution",
+          "type": "ref",
+          "description": "Present when the instance applied this label automatically from a content classification result; absent for every action an administrator took"
+        },
+        "privateNote": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "Private administrative note that is never included in public projections",
+          "maxGraphemes": 1000
+        },
+        "privateSubject": {
+          "ref": "#subjectRef",
+          "type": "ref",
+          "description": "Private subject reference retained when the public projection restricts it or withholds its rootUri"
+        },
+        "contentSnapshot": {
+          "ref": "#contentSnapshot",
+          "type": "ref",
+          "description": "Text of a removed subject, captured at removal, including when the public projection withholds it; a restore carries the snapshot of the removal it reverses. A label or retract-label carries the post's current text, omitted when the post is deleted, gone, or has a doxing or illegal-content action. Returned by listAdminActions only, never in a mutation result"
+        }
+      },
+      "description": "Administrative moderation action projection with private operator context"
+    },
+    "contentSnapshot": {
+      "type": "object",
+      "required": [
+        "capturedCid"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Post body or comment text"
+        },
+        "title": {
+          "type": "string",
+          "description": "Post title"
+        },
+        "linkUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the post's external link embed"
+        },
+        "capturedCid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the record version the snapshot was taken from"
+        }
+      },
+      "description": "Text of a record: as indexed when it was removed, or for a label or retract-label, as indexed now"
+    },
+    "actionReasonType": {
+      "type": "string",
+      "maxLength": 640,
+      "description": "Reason vocabulary of logged moderation actions: reasonType plus the system-only reasonSubjectMoved, which no request accepts",
+      "knownValues": [
+        "social.coves.moderation.defs#reasonSpam",
+        "social.coves.moderation.defs#reasonHarassment",
+        "social.coves.moderation.defs#reasonDoxing",
+        "social.coves.moderation.defs#reasonIllegalContent",
+        "social.coves.moderation.defs#reasonRuleViolation",
+        "social.coves.moderation.defs#reasonModeratorDiscretion",
+        "social.coves.moderation.defs#reasonSubjectMoved"
+      ]
+    },
+    "contentLabelView": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Public content label value",
+          "knownValues": [
+            "nsfw"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "ref": "#sourceView",
+            "type": "ref"
+          },
+          "maxLength": 100,
+          "description": "Public sources contributing to this content label"
+        },
+        "sourcesTruncated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether additional content-label sources were omitted from this projection"
+        }
+      },
+      "description": "Effective public content label and its contributing sources"
+    },
+    "reasonHarassment": {
+      "type": "token",
+      "description": "Targeted abuse, intimidation, or repeated unwanted conduct classified as harassment"
+    },
+    "reasonSubjectMoved": {
+      "type": "token",
+      "description": "The subject was re-created outside the authority's scope, so the authority's decision lost or regained effect automatically; not an act of the authority"
+    },
+    "reasonRuleViolation": {
+      "type": "token",
+      "description": "Violation of an applicable instance or community rule"
+    },
+    "automaticAttribution": {
+      "type": "object",
+      "required": [
+        "resultId",
+        "modelId",
+        "policyVersion"
+      ],
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "description": "Identifier of the model that scored the content"
+        },
+        "resultId": {
+          "type": "integer",
+          "description": "Identifier of the stored classification result"
+        },
+        "policyVersion": {
+          "type": "string",
+          "description": "Version of the classification policy the content was scored under"
+        }
+      },
+      "description": "The stored content classification result an automatic label came from"
+    },
+    "reasonIllegalContent": {
+      "type": "token",
+      "description": "Content classified for public projection as violating applicable law"
+    },
+    "reasonModeratorDiscretion": {
+      "type": "token",
+      "description": "Moderation decision made under documented moderator discretion"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

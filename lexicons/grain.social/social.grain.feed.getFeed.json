@@ -16,6 +16,11 @@
             "cursor": {
               "type": "string"
             },
+            "feed": {
+              "description": "The feed itself, on each page of a feed of a kind of photography (street, bw, film, landscape, wildlife, architecture), for the page to be titled by.",
+              "ref": "social.grain.feed.defs#feedView",
+              "type": "ref"
+            },
             "items": {
               "items": {
                 "ref": "social.grain.gallery.defs#galleryView",

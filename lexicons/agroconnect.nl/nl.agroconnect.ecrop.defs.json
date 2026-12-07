@@ -1889,6 +1889,11 @@
           "ref": "#countryCodeType",
           "type": "ref"
         },
+        "cropCode": {
+          "description": "Code of the crop which is (planned to be) grown on the plot.",
+          "ref": "#codeType",
+          "type": "ref"
+        },
         "endDate": {
           "description": "The end data of the existence of the asset.",
           "ref": "#dateType",
@@ -1978,6 +1983,11 @@
         "country": {
           "description": "The country the plot is located in.",
           "ref": "#countryCodeType",
+          "type": "ref"
+        },
+        "cropCode": {
+          "description": "Code of the crop which is (planned to be) grown on the plot.",
+          "ref": "#codeType",
           "type": "ref"
         },
         "endDate": {
@@ -2503,6 +2513,14 @@
           },
           "type": "array"
         },
+        "plots": {
+          "description": "The plots the task concerns. To be used when a task is registered on farm (grower) level and concerns multiple plots, for instance by a contractor (POST/PUT /contractors/.../growers/.../tasks). The plots are identified by their thirdPartyIds. Not used when the task is registered on a plot: the plot is then part of the URI.",
+          "items": {
+            "ref": "#plotDetails",
+            "type": "ref"
+          },
+          "type": "array"
+        },
         "primaryId": {
           "description": "(OpenAPI property name: 'id')",
           "ref": "#primaryIdType",
@@ -2552,6 +2570,14 @@
         "operations": {
           "items": {
             "ref": "#operationDetails",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "plots": {
+          "description": "The plots the task concerns. To be used when a task is registered on farm (grower) level and concerns multiple plots, for instance by a contractor (POST/PUT /contractors/.../growers/.../tasks). The plots are identified by their thirdPartyIds. Not used when the task is registered on a plot: the plot is then part of the URI.",
+          "items": {
+            "ref": "#plotDetails",
             "type": "ref"
           },
           "type": "array"

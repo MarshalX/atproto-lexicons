@@ -1,0 +1,99 @@
+{
+  "id": "social.coves.moderation.restoreCommunity",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "ref": "#input",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "AuthRequired",
+          "description": "Authentication is required; authenticate with an authorized service account before retrying."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The authenticated actor lacks permission; do not retry unless its moderation authority changes."
+        },
+        {
+          "name": "InvalidRequest",
+          "description": "The request is incomplete or malformed, including a subject that is not a DID; correct it before retrying."
+        },
+        {
+          "name": "InvalidSubject",
+          "description": "The DID is not an indexed community and has no active community removal; do not retry."
+        },
+        {
+          "name": "StateConflict",
+          "description": "expectedVersion is stale or the community has no active removal; refetch getSubjectState before retrying."
+        },
+        {
+          "name": "IdempotencyConflict",
+          "description": "The same key was reused with a different request; do not retry with that key."
+        },
+        {
+          "name": "UnsupportedReason",
+          "description": "The reason is not supported for this action; choose a supported reason before retrying."
+        },
+        {
+          "name": "ModerationUnavailable",
+          "description": "The moderation service is temporarily unavailable; retry later."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "social.coves.moderation.defs#mutationResult",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "description": "Lift a community's instance removal, also when its community row has since been deleted, and publish the negation of its !takedown label on the community DID. Instance authority and actor identity come from the authenticated service context, never request fields."
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "subject",
+        "expectedVersion",
+        "idempotencyKey",
+        "reason"
+      ],
+      "properties": {
+        "reason": {
+          "ref": "social.coves.moderation.defs#reasonType",
+          "type": "ref",
+          "description": "Public reason classification for restoring the community; the doxing and illegal-content reasons are refused"
+        },
+        "subject": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the community to restore; a DID with no active community removal that is not an indexed community is refused with InvalidSubject"
+        },
+        "privateNote": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "Private administrative note retained only on the admin action",
+          "maxGraphemes": 1000
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Opaque key that makes equivalent restore requests idempotent"
+        },
+        "expectedVersion": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "description": "Opaque subject-state version of at://<subject> expected by the caller"
+        }
+      },
+      "description": "Request to restore a removed community"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

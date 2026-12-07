@@ -8,6 +8,18 @@
           "format": "datetime",
           "type": "string"
         },
+        "crossAccountRelayAllowDids": {
+          "description": "Optional allow list of DIDs that may use this Place as cross-account relay. Omitted or empty means anyone. When non-empty, both parties in a relayed share/invite pair MUST appear here (operatorDid is always permitted).",
+          "items": {
+            "format": "did",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "crossAccountRelayEnabled": {
+          "description": "When true (default if omitted), this Place MAY act as dual-home cross-account mailbox relay for shares and invites (ADR 125). When false, other Places MUST NOT treat it as live relay overlap.",
+          "type": "boolean"
+        },
         "displayName": {
           "type": "string"
         },

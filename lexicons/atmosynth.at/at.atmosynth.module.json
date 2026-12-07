@@ -343,7 +343,8 @@
           "type": "blob",
           "accept": [
             "audio/wav",
-            "audio/flac"
+            "audio/flac",
+            "application/json"
           ],
           "maxSize": 10485760
         },
@@ -352,7 +353,7 @@
           "format": "did"
         }
       },
-      "description": "A sample blob and the account that holds it."
+      "description": "A sample blob and the account that holds it: a WAV or a FLAC, or for a slot that holds a capture its `.nam` file, which is JSON."
     },
     "automation": {
       "type": "object",
@@ -463,6 +464,15 @@
           "type": "string",
           "maxLength": 2000,
           "maxGraphemes": 200
+        },
+        "format": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "What the slot's blob is. Absent or `audio`, sound, decoded and played at the context's rate. `nam`, only on a `dsp` node, a capture: a Neural Amp Modeler file, read rather than decoded, whose channels are the weights of the models it holds. Optional permanently: a slot that says nothing holds sound, as every slot written before a capture could be one does.",
+          "knownValues": [
+            "audio",
+            "nam"
+          ]
         },
         "default": {
           "ref": "#sampleRef",

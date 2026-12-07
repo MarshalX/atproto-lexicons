@@ -33,6 +33,11 @@
             "ref": "nl.agroconnect.ecrop.defs#codeType",
             "type": "ref"
           },
+          "grower": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.grower record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/crops.",
+            "format": "at-uri",
+            "type": "string"
+          },
           "name": {
             "type": "string"
           },
@@ -106,7 +111,8 @@
           "thirdPartyIds",
           "name",
           "year",
-          "plantSpecies"
+          "plantSpecies",
+          "grower"
         ],
         "type": "object"
       },

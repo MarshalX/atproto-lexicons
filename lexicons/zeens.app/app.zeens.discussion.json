@@ -54,6 +54,11 @@
             },
             "description": "Rich-text facets (mentions, links, tags) over text, reusing the Bluesky richtext lexicon."
           },
+          "editedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the author last edited the text. Absent until it is edited."
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"

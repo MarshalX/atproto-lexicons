@@ -1,0 +1,47 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Where the authenticated account stands with grain's moderators: each of its posts taken down in the last 90 days, and down still, is a strike. Requires auth.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "standing": {
+              "description": "good, no strikes; warning, one; atRisk, two or more; suspended, the account taken down.",
+              "knownValues": [
+                "good",
+                "warning",
+                "atRisk",
+                "suspended"
+              ],
+              "type": "string"
+            },
+            "strikes": {
+              "description": "How many of its posts were taken down in the last 90 days and are down still.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "strikesLapseAt": {
+              "description": "When the oldest strike stops counting, if there is one.",
+              "format": "datetime",
+              "type": "string"
+            }
+          },
+          "required": [
+            "standing",
+            "strikes"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {},
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.moderation.getStanding",
+  "lexicon": 1
+}

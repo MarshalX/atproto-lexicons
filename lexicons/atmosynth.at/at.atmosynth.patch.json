@@ -1178,7 +1178,8 @@
           "type": "blob",
           "accept": [
             "audio/wav",
-            "audio/flac"
+            "audio/flac",
+            "application/json"
           ],
           "maxSize": 10485760
         },

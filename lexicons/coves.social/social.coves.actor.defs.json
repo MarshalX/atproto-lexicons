@@ -98,6 +98,25 @@
       },
       "description": "Aggregated statistics for a user profile"
     },
+    "accountBanNotice": {
+      "type": "object",
+      "required": [
+        "reason"
+      ],
+      "properties": {
+        "reason": {
+          "ref": "social.coves.moderation.defs#reasonType",
+          "type": "ref",
+          "description": "Public reason classification of the ban"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When a temporary ban ends; absent for a permanent ban."
+        }
+      },
+      "description": "The instance ban in force on the viewer's own account"
+    },
     "profileViewDetailed": {
       "type": "object",
       "required": [
@@ -138,6 +157,11 @@
           "type": "ref",
           "description": "Viewer's relationship to this profile"
         },
+        "banNotice": {
+          "ref": "#accountBanNotice",
+          "type": "ref",
+          "description": "Present only on the account's own profile while it is banned on this instance."
+        },
         "createdAt": {
           "type": "string",
           "format": "datetime"
@@ -156,6 +180,13 @@
           "type": "string",
           "maxLength": 640,
           "maxGraphemes": 64
+        },
+        "accountStatus": {
+          "type": "string",
+          "description": "Set for viewers other than the account itself while the account is banned on this instance or its PDS has confirmed it is taken down or suspended; the profile then carries only did, handle, createdAt and zero stats.",
+          "knownValues": [
+            "suspended"
+          ]
         },
         "originSoftware": {
           "type": "string",

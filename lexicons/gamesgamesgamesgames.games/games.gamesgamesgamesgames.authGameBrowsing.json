@@ -8,8 +8,11 @@
       "permissions": [
         {
           "lxm": [
+            "games.gamesgamesgamesgames.community.getAdjectives",
+            "games.gamesgamesgamesgames.community.getScore",
             "games.gamesgamesgamesgames.getGame",
             "games.gamesgamesgamesgames.getGenreCounts",
+            "games.gamesgamesgamesgames.getLiveStreams",
             "games.gamesgamesgamesgames.getPopularGames",
             "games.gamesgamesgamesgames.getReviews",
             "games.gamesgamesgamesgames.listGames",
