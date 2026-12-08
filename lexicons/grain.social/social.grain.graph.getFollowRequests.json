@@ -1,0 +1,47 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "The viewer's follow requests, the newest first: each follow of the viewer by an account its social.grain.actor.private space's member list does not name, which the viewer has not denied (denyFollowRequest), and that neither blocks. Approving one puts its account in that member list, as the viewer at their PDS. Empty for an account that is not private. Requires auth, as the account followed.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "cursor": {
+              "type": "string"
+            },
+            "items": {
+              "items": {
+                "ref": "social.grain.graph.defs#followRequestItem",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "maxLength": 512,
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.graph.getFollowRequests",
+  "lexicon": 1
+}

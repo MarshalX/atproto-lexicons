@@ -228,6 +228,32 @@
       },
       "description": "A label was applied or retracted on a record in a subscribed space."
     },
+    "rateLimits": {
+      "type": "object",
+      "required": [
+        "messages",
+        "reactions"
+      ],
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "ref": "#rateLimitWindow",
+            "type": "ref"
+          },
+          "description": "The windows that limit how many messages one account may send."
+        },
+        "reactions": {
+          "type": "array",
+          "items": {
+            "ref": "#rateLimitWindow",
+            "type": "ref"
+          },
+          "description": "The windows that limit how many reactions one account may add."
+        }
+      },
+      "description": "The rate limits this AppView applies to messages and reactions. Sent on connect. Records over a limit are not shown to anyone."
+    },
     "subscribed": {
       "type": "object",
       "required": [
@@ -399,6 +425,51 @@
         }
       },
       "description": "Someone joined, left, or had their roles changed."
+    },
+    "rateLimited": {
+      "type": "object",
+      "required": [
+        "space",
+        "collection",
+        "rkey",
+        "scope",
+        "windowMs",
+        "limit"
+      ],
+      "properties": {
+        "rkey": {
+          "type": "string",
+          "format": "record-key",
+          "description": "The refused record's key."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "The limit for that window and scope."
+        },
+        "scope": {
+          "type": "string",
+          "description": "Which limit the record went over.",
+          "knownValues": [
+            "channel",
+            "space",
+            "global"
+          ]
+        },
+        "space": {
+          "type": "string",
+          "description": "The space URI of the channel or thread the record was written to."
+        },
+        "windowMs": {
+          "type": "integer",
+          "description": "The length of the window that was full, in milliseconds."
+        },
+        "collection": {
+          "type": "string",
+          "format": "nsid",
+          "description": "The record's collection."
+        }
+      },
+      "description": "Sent to the author's own connections when the AppView refuses one of their records for going over a rate limit."
     },
     "setPresence": {
       "type": "object",
@@ -813,6 +884,38 @@
         }
       },
       "description": "A moderation action was logged. Only sent to members who can read the log."
+    },
+    "rateLimitWindow": {
+      "type": "object",
+      "required": [
+        "windowMs",
+        "channel",
+        "space",
+        "global"
+      ],
+      "properties": {
+        "space": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The most records within the window across one Space."
+        },
+        "global": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The most records within the window across every Space."
+        },
+        "channel": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The most records within the window in one channel or thread."
+        },
+        "windowMs": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The window length in milliseconds."
+        }
+      },
+      "description": "How many records one account may create within a window of record key time. A record counts against every window, and each window has a limit per channel, per Space and across the network."
     },
     "readCursorEvent": {
       "type": "object",

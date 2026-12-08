@@ -141,6 +141,14 @@
           "description": "The reasonType the report was made with (com.atproto.moderation.defs#reasonType); none for one made before grain took them by it.",
           "type": "string"
         },
+        "records": {
+          "description": "For a report of a record in a private account's space: that record, and for a gallery the photos it places, as Grain held them when it was reported, kept though they are deleted since.",
+          "items": {
+            "ref": "#reportedRecord",
+            "type": "ref"
+          },
+          "type": "array"
+        },
         "reportedBy": {
           "format": "did",
           "type": "string"
@@ -166,7 +174,7 @@
           "type": "string"
         },
         "subject": {
-          "description": "An account's bare DID, a record's at:// URI, or a message's at:space/ URI (a report of a social.grain.chat.defs#messageRef).",
+          "description": "An account's bare DID, a record's at:// URI, or a message's or a private account's record's at:space/ URI (a report of a social.grain.chat.defs#messageRef or a social.grain.actor.defs#privateRecordRef).",
           "format": "uri",
           "type": "string"
         },
@@ -234,6 +242,39 @@
         "author",
         "text",
         "sentAt",
+        "reported"
+      ],
+      "type": "object"
+    },
+    "reportedRecord": {
+      "description": "A record in a private account's space, as Grain held it when a record there was reported.",
+      "properties": {
+        "author": {
+          "format": "did",
+          "type": "string"
+        },
+        "cid": {
+          "format": "cid",
+          "type": "string"
+        },
+        "reported": {
+          "description": "Whether it is the record reported.",
+          "type": "boolean"
+        },
+        "uri": {
+          "description": "Its record, as an at:space/ URI.",
+          "type": "string"
+        },
+        "value": {
+          "description": "The record as its author wrote it.",
+          "type": "unknown"
+        }
+      },
+      "required": [
+        "uri",
+        "cid",
+        "author",
+        "value",
         "reported"
       ],
       "type": "object"

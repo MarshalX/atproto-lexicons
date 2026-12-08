@@ -71,8 +71,8 @@
     },
     {
       "domain": "anisota.net",
-      "status": "full",
-      "lexicons": 12,
+      "status": "partial",
+      "lexicons": 13,
       "generated": 12,
       "provided_by_sdk": 0,
       "kinds": {
@@ -81,7 +81,9 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [],
+      "skipped_lexicons": [
+        "net.anisota.private"
+      ],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -388,12 +390,12 @@
     {
       "domain": "colibri.social",
       "status": "partial",
-      "lexicons": 237,
-      "generated": 229,
+      "lexicons": 238,
+      "generated": 230,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 40,
-        "query": 61,
+        "query": 62,
         "procedure": 98,
         "subscription": 2
       },
@@ -517,13 +519,13 @@
     {
       "domain": "delve.town",
       "status": "partial",
-      "lexicons": 208,
-      "generated": 205,
+      "lexicons": 214,
+      "generated": 211,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 23,
-        "query": 96,
-        "procedure": 55,
+        "query": 97,
+        "procedure": 60,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -670,16 +672,17 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 146,
-      "generated": 139,
+      "lexicons": 150,
+      "generated": 142,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 12,
-        "query": 79,
-        "procedure": 37,
+        "query": 81,
+        "procedure": 38,
         "subscription": 0
       },
       "skipped_lexicons": [
+        "social.grain.actor.private",
         "social.grain.chat.convo",
         "social.grain.group.pool"
       ],
@@ -872,7 +875,7 @@
     {
       "domain": "marque.at",
       "status": "partial",
-      "lexicons": 15,
+      "lexicons": 16,
       "generated": 14,
       "provided_by_sdk": 0,
       "kinds": {
@@ -882,7 +885,8 @@
         "subscription": 0
       },
       "skipped_lexicons": [
-        "at.marque.portfolio"
+        "at.marque.portfolio",
+        "at.marque.zone"
       ],
       "skipped_methods": [],
       "weakened_lexicons": []
@@ -1420,8 +1424,8 @@
     {
       "domain": "substratum.cloud",
       "status": "full",
-      "lexicons": 18,
-      "generated": 18,
+      "lexicons": 19,
+      "generated": 19,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 1,
@@ -1793,6 +1797,7 @@
     "Skipped at.atmosynth.band.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped at.atmosynth.sketchbook.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped at.marque.portfolio.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
+    "Skipped at.marque.zone.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped at.turtleme.chat.clan.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped at.turtleme.game.defs.json: defs.mark.object.properties.at: Input tag 'number' found using 'type' does not match any of the expected tags: 'unknown', 'cid-link', 'bytes', 'boolean', 'integer', 'string', 'ref', 'union', 'array', 'blob', 'object'",
     "Skipped buzz.bookhive.getPersonalBookCover.json: defs.main.query.output.encoding: Value error, Encoding must be a single MIME type without parameters",
@@ -1811,6 +1816,7 @@
     "Skipped fm.plyr.stg.privateMedia.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped io.atcr.hold.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped io.atcr.repo.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
+    "Skipped net.anisota.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped network.cosmik.collectionSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped network.cosmik.library.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped nl.agroconnect.ecrop.farm.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
@@ -1826,6 +1832,7 @@
     "Skipped social.colibri.beta.community.members.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped social.colibri.beta.community.moderation.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped social.colibri.beta.community.profile.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
+    "Skipped social.grain.actor.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped social.grain.chat.convo.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped social.grain.group.pool.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped tech.tokimeki.forum.public.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",

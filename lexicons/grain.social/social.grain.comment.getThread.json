@@ -17,6 +17,10 @@
             "cursor": {
               "type": "string"
             },
+            "space": {
+              "description": "The private account's space (social.grain.actor.private) the subject, a gallery or story, is in, as an at:space/ URI, even with no comments: where a new comment and its replies are written. Absent for a public subject.",
+              "type": "string"
+            },
             "totalCount": {
               "type": "integer"
             }

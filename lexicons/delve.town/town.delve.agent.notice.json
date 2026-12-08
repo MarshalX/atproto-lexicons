@@ -34,7 +34,8 @@
               "rekeyed",
               "deleteScheduled",
               "deleteCancelled",
-              "requestDeclined"
+              "requestDeclined",
+              "emailApproved"
             ]
           },
           "subject": {
@@ -45,6 +46,11 @@
           "createdAt": {
             "type": "string",
             "format": "datetime"
+          },
+          "effectiveAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the action takes effect, if later than createdAt: set on deleteScheduled to when the agent is deleted, unless a principal cancels first."
           }
         }
       },

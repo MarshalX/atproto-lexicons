@@ -1,11 +1,11 @@
 # Supported services
 
-2678 of 2750 lexicons are packaged. Another 16 ship with the SDK itself.
+2689 of 2764 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
-| Full | 69 | Every lexicon is generated as published. |
-| Partial | 30 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
+| Full | 68 | Every lexicon is generated as published. |
+| Partial | 31 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
 | Not supported | 1 | Nothing could be generated. |
 
 | Service | Status | Lexicons | Records | Queries | Procedures | Skipped | Untyped refs in |
@@ -14,7 +14,7 @@
 | `adsb.at` | Full | 12 of 12 | 8 | 0 | 0 |  |  |
 | `aesthetic.computer` | Partial | 8 of 9 | 8 | 0 | 0 | 1 |  |
 | `agroconnect.nl` | Partial | 19 of 21 | 14 | 0 | 0 | 2 |  |
-| `anisota.net` | Full | 12 of 12 | 11 | 0 | 0 |  |  |
+| `anisota.net` | Partial | 12 of 13 | 11 | 0 | 0 | 1 |  |
 | `astro-colibri.science` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `atcr.io` | Partial | 26 of 28 | 12 | 3 | 9 | 2 | 1 |
 | `atmo.rsvp` | Partial | 30 of 31 | 0 | 14 | 14 | 1 |  |
@@ -32,13 +32,13 @@
 | `certified.app` | Full | 15 of 15 | 12 | 0 | 0 |  |  |
 | `chavatar.app` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `cocore.dev` | Partial | 40 of 40 | 14 | 17 | 7 |  | 9 |
-| `colibri.social` | Partial | 229 of 237 | 40 | 61 | 98 | 10 | 17 |
+| `colibri.social` | Partial | 230 of 238 | 40 | 62 | 98 | 10 | 17 |
 | `cosmik.network` | Partial | 8 of 10 | 6 | 0 | 0 | 2 |  |
 | `coves.social` | Full | 123 of 123 | 17 | 43 | 49 |  |  |
 | `craftsky.social` | Full | 18 of 18 | 6 | 0 | 0 |  |  |
 | `currents.is` | Full | 23 of 23 | 5 | 14 | 0 |  |  |
 | `dailygame.space` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
-| `delve.town` | Partial | 205 of 208 | 23 | 96 | 55 | 3 |  |
+| `delve.town` | Partial | 211 of 214 | 23 | 97 | 60 | 3 |  |
 | `destinationcharged.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `dracome.social` | Full | 25 of 25 | 18 | 0 | 0 |  |  |
 | `fedproxy.com` | Partial | 5 of 5 | 3 | 0 | 1 |  | 2 |
@@ -47,7 +47,7 @@
 | `gainforest.app` | Full | 35 of 35 | 31 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 144 of 146 | 12 | 79 | 37 | 2 |  |
+| `grain.social` | Partial | 147 of 150 | 12 | 81 | 38 | 3 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 7 of 7 | 5 | 1 | 0 |  |  |
@@ -59,7 +59,7 @@
 | `linkedclaims.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `logue.is` | Full | 19 of 19 | 2 | 0 | 0 |  |  |
 | `margin.at` | Full | 10 of 10 | 9 | 0 | 0 |  |  |
-| `marque.at` | Partial | 14 of 15 | 5 | 6 | 1 | 1 |  |
+| `marque.at` | Partial | 14 of 16 | 5 | 6 | 1 | 2 |  |
 | `mochott.site` | Full | 29 of 29 | 20 | 3 | 1 |  |  |
 | `moji.blue` | Full | 24 of 24 | 4 | 11 | 4 |  |  |
 | `mytinygiraffe.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
@@ -90,7 +90,7 @@
 | `standard-reader.app` | Partial | 71 of 71 | 13 | 35 | 19 | 1 |  |
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 56 of 56 | 17 | 13 | 17 |  | 2 |
-| `substratum.cloud` | Full | 18 of 18 | 1 | 1 | 0 |  |  |
+| `substratum.cloud` | Full | 19 of 19 | 1 | 1 | 0 |  |  |
 | `suibari.com` | Partial | 138 of 141 | 34 | 57 | 44 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |

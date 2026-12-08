@@ -89,6 +89,10 @@
           "description": "Formatted location label for display.",
           "type": "string"
         },
+        "space": {
+          "description": "The permissioned space the story is in, as an at:space/ URI: a private account's space (social.grain.actor.private), which the account and the followers it approved alone see, the story's uri then its at:space/ URI. Absent for a public one.",
+          "type": "string"
+        },
         "thumb": {
           "description": "Thumbnail URL for the story image.",
           "format": "uri",

@@ -33,6 +33,13 @@
             ],
             "description": "Profile banner image."
           },
+          "labels": {
+            "refs": [
+              "com.atproto.label.defs#selfLabels"
+            ],
+            "type": "union",
+            "description": "Self-applied labels. The value bot marks the account as automated."
+          },
           "pronouns": {
             "type": "string",
             "maxLength": 640,

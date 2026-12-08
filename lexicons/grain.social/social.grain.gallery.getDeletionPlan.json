@@ -21,7 +21,7 @@
       "type": "object"
     },
     "main": {
-      "description": "Plan the deletion of one of the viewer's galleries with what hangs off it, as social.grain.gallery.deleteGallery deletes it: its items, the photos they place that no other of the viewer's galleries does, those photos' EXIF, the viewer's social.grain.group.submission records of it, and the viewer's own favorite of it and comments on it, children first, then the gallery. What others wrote about it stays theirs. Answered as the deletes of one com.atproto.repo.applyWrites, for an app to commit at the viewer's PDS all or none, then call social.grain.sync.refreshRecords with their URIs; of a gallery of the viewer's in a group's members-only pool rather than their repository, as the deletes of one com.atproto.space.applyWrites there, the space named in the answer. A plan more writes than one commit takes is refused, never split. Requires auth.",
+      "description": "Plan the deletion of one of the viewer's galleries with what hangs off it, as social.grain.gallery.deleteGallery deletes it: its items, the photos they place that no other of the viewer's galleries does, those photos' EXIF, the viewer's social.grain.group.submission records of it, and the viewer's own favorite of it and comments on it, children first, then the gallery. What others wrote about it stays theirs. Answered as the deletes of one com.atproto.repo.applyWrites, for an app to commit at the viewer's PDS all or none, then call social.grain.sync.refreshRecords with their URIs; of a gallery of the viewer's in a group's members-only pool rather than their repository, or in their private account's space (social.grain.actor.private, the gallery named by its at:space/ URI), as the deletes of one com.atproto.space.applyWrites there, the space named in the answer. A plan more writes than one commit takes is refused, never split. Requires auth.",
       "errors": [
         {
           "description": "The viewer has no gallery by that URI.",
@@ -37,7 +37,7 @@
         "schema": {
           "properties": {
             "space": {
-              "description": "The space the deletes are in, as an at:space/ URI, for a gallery in a group's members-only pool: commit them there, as one com.atproto.space.applyWrites. Absent for the viewer's repository.",
+              "description": "The space the deletes are in, as an at:space/ URI, for a gallery in a group's members-only pool or the viewer's private account's space: commit them there, as one com.atproto.space.applyWrites. Absent for the viewer's repository.",
               "type": "string"
             },
             "writes": {
@@ -59,7 +59,7 @@
       "parameters": {
         "properties": {
           "gallery": {
-            "description": "The viewer's gallery to delete.",
+            "description": "The viewer's gallery to delete: its at:// URI, or, for one in their private account's space, its at:space/ URI.",
             "format": "at-uri",
             "type": "string"
           }

@@ -1,0 +1,30 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Sharer-authored one-way trust for outside-Places content share (not Trusted space, not household invite).",
+      "properties": {
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "subjectDid": {
+          "description": "DID of the person the author trusts for folder/file share without re-confirm.",
+          "format": "did",
+          "type": "string"
+        },
+        "subjectHandle": {
+          "description": "Optional handle cache for display.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subjectDid",
+        "createdAt"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "cloud.substratum.share.trustedUser",
+  "lexicon": 1
+}
