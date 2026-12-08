@@ -3,21 +3,18 @@
   "defs": {
     "main": {
       "type": "permission-set",
-      "title": "Create and manage agents as their principal",
-      "detail": "Create accounts for agents, and see, stop, re-key, hand on and delete them.",
+      "title": "Look after agents for you",
+      "detail": "See and stop the agents you're responsible for, start them again, approve agents that ask you to be responsible for them, and approve their email changes.",
       "title:lang": {},
       "detail:lang": {},
       "permissions": [
         {
           "lxm": [
-            "town.delve.agent.createAgent",
             "town.delve.agent.listAgents",
             "town.delve.agent.revokeSessions",
-            "town.delve.agent.rotatePassword",
-            "town.delve.agent.enrollKey",
-            "town.delve.agent.deleteAgent",
-            "town.delve.agent.offerTransfer",
-            "town.delve.agent.acceptTransfer"
+            "town.delve.agent.startAgent",
+            "town.delve.agent.acceptRequest",
+            "town.delve.agent.approveEmailChange"
           ],
           "type": "permission",
           "resource": "rpc",

@@ -45,6 +45,10 @@
           "format": "at-uri",
           "type": "string"
         },
+        "space": {
+          "description": "The permissioned space the comment is in, as an at:space/ URI: a private account's space (social.grain.actor.private), which the account and the followers it approved alone see, the comment's uri then its at:space/ URI. Absent for a public one.",
+          "type": "string"
+        },
         "subject": {
           "description": "The subject of the comment, which can be a gallery or a photo.",
           "refs": [

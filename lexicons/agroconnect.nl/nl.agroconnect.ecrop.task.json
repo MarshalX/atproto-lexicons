@@ -59,6 +59,15 @@
             "format": "at-uri",
             "type": "string"
           },
+          "source": {
+            "accept": [
+              "application/json",
+              "application/xml"
+            ],
+            "description": "Raw remote party response this record was extracted from.",
+            "maxSize": 10000000,
+            "type": "blob"
+          },
           "startDateTime": {
             "description": "The date/timestamp of beginning the execution of the task.",
             "ref": "nl.agroconnect.ecrop.defs#dateTimeType",

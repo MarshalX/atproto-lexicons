@@ -24,6 +24,7 @@
             "cloud.substratum.place.inviteRevoke",
             "cloud.substratum.place.joinRequest",
             "cloud.substratum.place.joinPackage",
+            "cloud.substratum.share.trustedUser",
             "cloud.substratum.account.browserDiagnostics",
             "cloud.substratum.experimental.feature"
           ],

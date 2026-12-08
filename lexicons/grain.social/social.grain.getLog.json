@@ -1,6 +1,25 @@
 {
   "$type": "com.atproto.lexicon.schema",
   "defs": {
+    "logSpace": {
+      "description": "What a private account's space the viewer sees holds, or whom it shows to, changed: a gallery, story or photo of the account's, or a favorite or comment there, kept or dropped; its members; its labels; it hidden, shown again or forgotten. To each account it showed to before the change or shows to after. A hint to read the account's profile, galleries, stories and feeds again.",
+      "properties": {
+        "did": {
+          "description": "The private account whose space changed.",
+          "format": "did",
+          "type": "string"
+        },
+        "rev": {
+          "description": "This entry's place in the log.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "did",
+        "rev"
+      ],
+      "type": "object"
+    },
     "main": {
       "description": "What is addressed to the viewer that changed since a cursor, the oldest first: one source a client polls (or, later, streams) to know which conversations, notifications, lists and counts to read again. Each entry is a hint, never content: what it names is read again through the methods that read it, which keep their own rules. What goes to everyone, as a gallery in a feed, is never in it. Without a cursor, no entries and the cursor of now. Requires auth.",
       "output": {
@@ -26,7 +45,8 @@
                   "social.grain.chat.defs#logMuteConvo",
                   "social.grain.chat.defs#logUnmuteConvo",
                   "social.grain.notification.defs#logNotification",
-                  "social.grain.notification.defs#logNotificationsSeen"
+                  "social.grain.notification.defs#logNotificationsSeen",
+                  "#logSpace"
                 ],
                 "type": "union"
               },

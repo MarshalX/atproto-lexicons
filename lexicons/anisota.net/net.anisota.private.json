@@ -1,0 +1,35 @@
+{
+  "id": "net.anisota.private",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "Private Anisota records",
+      "collections": [
+        "net.anisota.graph.scopedMute",
+        "net.anisota.graph.mute",
+        "net.anisota.graph.listMute",
+        "net.anisota.feed.template",
+        "net.anisota.feed.hand",
+        "net.anisota.feed.listItem",
+        "net.anisota.fieldwork.state",
+        "net.anisota.settings",
+        "net.anisota.player.state",
+        "net.anisota.chronicle.log",
+        "net.anisota.chronicle.log.daily",
+        "net.anisota.chronicle.log.weekly",
+        "net.anisota.chronicle.log.monthly",
+        "net.anisota.chronicle.log.yearly",
+        "net.anisota.chronicle.level",
+        "net.anisota.chronicle.progress",
+        "net.anisota.chronicle.milestone",
+        "net.anisota.chronicle.fieldwork",
+        "net.anisota.chronicle.collection",
+        "net.anisota.sync.state",
+        "net.anisota.private.probe"
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

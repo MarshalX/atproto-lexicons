@@ -25,6 +25,16 @@
               "type": "string",
               "format": "did",
               "description": "The community to ban the member from."
+            },
+            "hideMessages": {
+              "type": "string",
+              "description": "Labels the member's messages in this community as hidden, from the chosen window up to now. Leave it out to hide nothing.",
+              "knownValues": [
+                "lastHour",
+                "lastDay",
+                "lastWeek",
+                "all"
+              ]
             }
           }
         },
@@ -63,7 +73,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "Bans a member from a community. This removes their member record and stops the community issuing them space credentials. Their existing content is not deleted: it stays in their own repo, where it can still be labelled or filtered."
+      "description": "Bans a member from a community. This removes their member record and stops the community issuing them space credentials. Their messages stay in their own repo. With hideMessages, the community also labels their messages from the chosen window as hidden, in the background after the ban returns."
     }
   },
   "$type": "com.atproto.lexicon.schema",

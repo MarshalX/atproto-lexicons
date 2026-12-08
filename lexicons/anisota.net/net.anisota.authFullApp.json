@@ -4,7 +4,7 @@
     "main": {
       "type": "permission-set",
       "title": "Full Anisota App Permissions",
-      "detail": "Manage posts, interactions, chronicles, spells, harvests, player state, lists, and all other Anisota features.",
+      "detail": "Manage posts, interactions, chronicles, spells, harvests, player state, lists, and all other Anisota features, including private records kept out of your public repository.",
       "permissions": [
         {
           "type": "permission",
@@ -67,7 +67,8 @@
             "net.anisota.lab.petri",
             "net.anisota.lab.plasmodium",
             "net.anisota.lab.poetry",
-            "net.anisota.lab.redaction"
+            "net.anisota.lab.redaction",
+            "net.anisota.private.probe"
           ]
         },
         {
@@ -78,6 +79,43 @@
           "resource": "repo",
           "collection": [
             "net.anisota.spell.stats"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read_self",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create"
+          ],
+          "resource": "space",
+          "spaceType": "net.anisota.private",
+          "collection": [
+            "net.anisota.graph.scopedMute",
+            "net.anisota.graph.mute",
+            "net.anisota.graph.listMute",
+            "net.anisota.feed.template",
+            "net.anisota.feed.hand",
+            "net.anisota.feed.listItem",
+            "net.anisota.fieldwork.state",
+            "net.anisota.settings",
+            "net.anisota.player.state",
+            "net.anisota.chronicle.log",
+            "net.anisota.chronicle.log.daily",
+            "net.anisota.chronicle.log.weekly",
+            "net.anisota.chronicle.log.monthly",
+            "net.anisota.chronicle.log.yearly",
+            "net.anisota.chronicle.level",
+            "net.anisota.chronicle.progress",
+            "net.anisota.chronicle.milestone",
+            "net.anisota.chronicle.fieldwork",
+            "net.anisota.chronicle.collection",
+            "net.anisota.sync.state",
+            "net.anisota.private.probe"
           ]
         }
       ]

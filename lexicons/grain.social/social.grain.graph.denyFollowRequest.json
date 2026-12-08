@@ -1,0 +1,49 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Deny an account's request to follow the viewer, a private account: it leaves getFollowRequests until that account follows anew. Kept by Grain, not as a record: the follow is the other account's, and nothing at either PDS changes. An account already in the viewer's member list is taken out there by the viewer, at their PDS, not by this. Requires auth, as the account followed.",
+      "errors": [
+        {
+          "description": "The account does not follow the viewer, or is already among those it approved.",
+          "name": "NotRequested"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "subject": {
+              "description": "The account whose request is denied.",
+              "format": "did",
+              "type": "string"
+            }
+          },
+          "required": [
+            "subject"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "subject": {
+              "description": "The account whose request was denied.",
+              "format": "did",
+              "type": "string"
+            }
+          },
+          "required": [
+            "subject"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "social.grain.graph.denyFollowRequest",
+  "lexicon": 1
+}

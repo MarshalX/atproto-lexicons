@@ -1,0 +1,17 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "collections": [
+        "at.marque.dns"
+      ],
+      "description": "The space key is the domain name and the authority is the domain owner.",
+      "key": "any",
+      "title": "Marque team DNS",
+      "type": "space"
+    }
+  },
+  "description": "A shared space for one domain's DNS zone, edited by the domain owner and the team members Marque allows. Access is decided by Marque through com.atproto.managedspace.checkAccess.",
+  "id": "at.marque.zone",
+  "lexicon": 1
+}

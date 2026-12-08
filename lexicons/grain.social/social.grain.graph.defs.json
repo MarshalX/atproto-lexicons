@@ -31,8 +31,50 @@
       ],
       "type": "object"
     },
+    "followRequestItem": {
+      "description": "An account asking to follow a private account: its follow, and how it shows.",
+      "properties": {
+        "avatar": {
+          "type": "string"
+        },
+        "avatarThumb": {
+          "description": "The avatar drawn small, 144 pixels square, for faces in lines and lists.",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "When the follow was made, as its record says.",
+          "format": "datetime",
+          "type": "string"
+        },
+        "did": {
+          "format": "did",
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "follow": {
+          "description": "The account's social.grain.graph.follow record of the viewer.",
+          "format": "at-uri",
+          "type": "string"
+        },
+        "handle": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "did",
+        "follow",
+        "createdAt"
+      ],
+      "type": "object"
+    },
     "followerItem": {
       "properties": {
+        "approved": {
+          "description": "In getFollowers of the viewer's own followers, where the viewer is private: whether its space's member list names this follower reading (true), or not, a request or one denied (false). Absent in every other listing.",
+          "type": "boolean"
+        },
         "avatar": {
           "type": "string"
         },
