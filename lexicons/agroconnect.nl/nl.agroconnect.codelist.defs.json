@@ -2,15 +2,15 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "codeType": {
-      "description": "Code Type, can be converted to an at-uri by using the reversed first 3 elements of the listId nsid as the at-identifier (authority), so if listId = nl.agroconnect.codelist.fertilizer and content = 7843, the resulting at-uri will be at://codelist.agroconnect.nl/nl.agroconnect.codelist.fertilizer/7843 ",
+      "description": "Reference to an entry in a published code list, which can be resolved: listId is the NSID of the code list lexicon and content the record key of the entry. It converts to an at-uri by using the reversed first 3 elements of listId as the authority: listId nl.agroconnect.codelist.fertilizer with content 7843 is at://codelist.agroconnect.nl/nl.agroconnect.codelist.fertilizer/7843. Use idType for identifiers that are not entries of a published code list. Corresponds to the UN/CEFACT CodeType (listID).",
       "properties": {
         "content": {
-          "description": "Specific code (record key ) from the code list that is referred to by listId.",
+          "description": "Code of the entry: the record key of the entry in the code list referred to by listId.",
           "format": "record-key",
           "type": "string"
         },
         "listId": {
-          "description": "Identifier as namespace identifier (NSID) expression of the standard code list that contains the allowed codes.",
+          "description": "NSID of the code list lexicon that contains the code, e.g. nl.agroconnect.codelist.unit.",
           "format": "nsid",
           "type": "string"
         }
@@ -18,6 +18,26 @@
       "required": [
         "content",
         "listId"
+      ],
+      "type": "object"
+    },
+    "idType": {
+      "description": "Identifier in an external scheme, kept as written, e.g. the original code in an AgroConnect code list (schemeId cl363). Unlike codeType it is not necessarily a record key and can't necessarily be resolved: content may contain spaces and other characters, e.g. 'REG NL 104181'. Use codeType to refer to an entry of a published code list. Corresponds to the UN/CEFACT IDType (schemeID).",
+      "properties": {
+        "content": {
+          "description": "Identifier as written in the scheme, e.g. '900 t/m 999'.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "schemeId": {
+          "description": "Identifier of the scheme, e.g. cl363 for the AgroConnect code list CL363.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "content",
+        "schemeId"
       ],
       "type": "object"
     },
@@ -68,10 +88,23 @@
           },
           "type": "array"
         },
+        "modified": {
+          "description": "Date / time this entry was last modified",
+          "format": "datetime",
+          "type": "string"
+        },
         "name": {
           "maxGraphemes": 100,
           "maxLength": 1000,
           "type": "string"
+        },
+        "thirdPartyIds": {
+          "description": "List of alternative identifiers (\"AKA, also-known-as\") with which the entry is identified by third parties, e.g. the original AgroConnect code list (schemeId cl363) and code",
+          "items": {
+            "ref": "#idType",
+            "type": "ref"
+          },
+          "type": "array"
         }
       },
       "required": [

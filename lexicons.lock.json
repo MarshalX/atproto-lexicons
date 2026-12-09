@@ -153,20 +153,128 @@
       }
     },
     "agroconnect.nl": {
+      "nl.agroconnect.codelist.allocationType": {
+        "cid": "bafyreibj73sqr3bkfvwled2r7ukllnqui6rrqqbkpqvu7yu33j53t4edha",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.authManage": {
+        "cid": "bafyreiex5fd6jegrazzojedxp4gvi2iepjbnc3lhwb7nnvf2usaiaywf4i",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.cropFieldCharacteristic": {
+        "cid": "bafyreidalkrwk3p5fxqnjdhytbr5hemcru2r6cvfb4wwyhvgpuzjilbuwe",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.cropProductionPurpose": {
+        "cid": "bafyreih7z2jr4457aqwpykbahcaptof46qpm75aq4meluljqtbdulm666m",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.cropType": {
+        "cid": "bafyreiap3ing37vxzuemnqfkwvi7srpa3vfsuzaezcr4gfjun4v73cakuu",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.cropVariety": {
+        "cid": "bafyreibsh23wt26ygvtm7446dgpm65g3hwogotqmvr4ou4as35gd7ssauu",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.cultivationGroup": {
+        "cid": "bafyreifuvadxervial4ubhiqdpvyqh2t7zhrjufvu4hez6yr3k2ek4xa6i",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.culturalPractice": {
+        "cid": "bafyreihu2ob6teogxeb6sddk3n23lcglt5ysvodhobwmokv2fvo73rma54",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.culturalPracticeDetail": {
+        "cid": "bafyreih2kn32zjzvodtl7bdqdoovkgbaplfgptqk5sp4owjuqelsmjl2nq",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
       "nl.agroconnect.codelist.defs": {
-        "cid": "bafyreiafr2sl5telscs3g2xwnky2pczg6fv5kqjz6df6kfoauo7ffcwiju",
+        "cid": "bafyreih3oynx5spm5amadc2awsjnjvlzm6ewark6r3irxaa4lghx4ld6rm",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.feedAnalysisParameter": {
+        "cid": "bafyreiaya5hmb4do2khbld3mbkadillm2jq66hehqafkpu5hsh6zixllhq",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.codelist.fertilizer": {
-        "cid": "bafyreibcnisjsfec24gde5bzk6adxqgz5c23flueox2pcq55cz42otmixq",
+        "cid": "bafyreie723prjipo4plumgfj3p5jpxi3tsbhfvkdlyamreo77owlpfceey",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.fieldPhase": {
+        "cid": "bafyreihwhtmscr6vrchgb3z7gq72g3tnsz2nnmurrt7dfzg7ugx6nj4zoy",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.fieldUse": {
+        "cid": "bafyreidnwlkmopm7mcjfwjuevbxspcebwyaz4hbpq3qfok3decril6apfq",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.greenManure": {
+        "cid": "bafyreiclrf7ng44yodu2reata75umrv3hucokezxv2rtkf5b5l5o2w4uni",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.irrigationWaterSource": {
+        "cid": "bafyreiakpgrf5oxyqkv5dgd3r5qyf76awaf2ttbqdbgjzpztah7jngrsgm",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.manureAnalysisParameter": {
+        "cid": "bafyreiburukca5erghhojlvxsykhfzpy4vj2535yqr47zljjopfcagfb7u",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.codelist.nutrient": {
-        "cid": "bafyreidmpxudq2mvhd437sx2tfynkny23u3slltvbpclblq2zmd3eba5ii",
+        "cid": "bafyreidsdr4q4shn5wsiauyx5xnadlsc2be3gv6ynixel2fdownb4iihai",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
-      "nl.agroconnect.codelist.unitOfMeasurement": {
-        "cid": "bafyreigo2lkhssina5czm4tb6fvvlwgoqs4pz5qogvd24olwoydlhlgxta",
+      "nl.agroconnect.codelist.operationMainCategory": {
+        "cid": "bafyreif54tojsgk6nqi2xxk7co2ppuezjnjulbqugfhmsmcyrdfphk5xum",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.operationStatus": {
+        "cid": "bafyreiaeb6svry6qq5bfgse4uave26xc3twoo7gwclrsq2hpirhwqwbeey",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.operationTechnique": {
+        "cid": "bafyreifiudonvuykdpx7rejadvlx6lf5ytejeojefjcxflrq6dn72csbje",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.operationType": {
+        "cid": "bafyreiay7uhhlqbdzk6r5vn3perdpz54ap24e4tuqczcdhd4xu2sedocmu",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.rvoCropCategory": {
+        "cid": "bafyreifdtf4ivevuxzpescdepyiqoygq5tpavbn62p4ysqljywxtz5rrfu",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.rvoCropType": {
+        "cid": "bafyreiekmqb2x726w7z6zuhq24a5qqtoby3e5oy3io6h67cpzo55iclzgm",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.rvoUseTitle": {
+        "cid": "bafyreibmp53sstz2w5zy6nbx7uq5bti7puz6rdqu5dkf7ccvbsmo74u2ui",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.soilBiologicalParameter": {
+        "cid": "bafyreib7zw465kb2uwvyi4cbgumujm3xxzyup6sneqrtqibrxfgrxxrjc4",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.soilChemicalParameter": {
+        "cid": "bafyreicpdvqq5dvgl7al4mdpqon27enwg7kwianxqtcrqrsbley4fo6fhu",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.soilTextureClass": {
+        "cid": "bafyreihmqqmzn5a7dmzw5hjxkc6eugu6glwxzr5xcark6pipv5cjieoqfi",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.soilType": {
+        "cid": "bafyreicdv3vgfpbnxynmtcbvvodvx3s7vex3fku2oouytfefubhqu3whke",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.space": {
+        "cid": "bafyreicjuwkhaeyayhgyeszgfzgvmgbmlqtu3hbsdo4uvmxqj4vu6rq62i",
+        "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
+      },
+      "nl.agroconnect.codelist.unit": {
+        "cid": "bafyreiaobztk4m6njd6rroqk7bqklvctxr6ns42c35nluyjngqjbar5iuy",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.ecrop.authFootprintReader": {
@@ -761,6 +869,10 @@
       },
       "community.blacksky.assembly.vote": {
         "cid": "bafyreihoa4xt7tu532yesrksrznut2lu2r7j4iel542zpw6rmw6vrksw4a",
+        "did": "did:plc:kta7dqcqoamo5ixlajxbtjps"
+      },
+      "community.blacksky.authSpaces": {
+        "cid": "bafyreihnhnja4hz34fse5iodz5lsnogbe3kna2bfptplzqmcnmsfbt43oi",
         "did": "did:plc:kta7dqcqoamo5ixlajxbtjps"
       }
     },
@@ -4186,7 +4298,7 @@
         "did": "did:web:gamesgamesgamesgames.games"
       },
       "games.gamesgamesgamesgames.defs": {
-        "cid": "bafyreiebklut3navfi5kbvsvvnqxmsr5gh3bacgph4qb3ah4wns4ckm5z4",
+        "cid": "bafyreidhxe7wgcg3keyfhoqstx7ei3tzk5wdvynkcgmaurs2a75cp2zzbu",
         "did": "did:web:gamesgamesgamesgames.games"
       },
       "games.gamesgamesgamesgames.engine": {
@@ -4638,7 +4750,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.authFull": {
-        "cid": "bafyreigwdztwblka6k2twrin5dws3hpgyup7qzumjerzyov6z46c6kq3cq",
+        "cid": "bafyreibwtkj5tmn7rxyqql3j5fokwroscr5fbv6vioztyc4wzuwzm6jt54",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.chat.convo": {
@@ -4722,7 +4834,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.gallery.defs": {
-        "cid": "bafyreibciepp7tzkkrelgu76lzp3uawxqxmekob7cfguguygmwdemwqmna",
+        "cid": "bafyreihzz4yekpt3skhfzglgmtcykyfxkxwlyaza7tebob3icm5duzkcxm",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.gallery.deleteGallery": {
@@ -4778,7 +4890,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.graph.defs": {
-        "cid": "bafyreigjgg6uhzjti5jv4ma55ttr7xat4lfe2pcycqhr3svhp5tmrziwau",
+        "cid": "bafyreihgb3cxjwgnaura5f4vskwwpjrgfxvwbwjkiwqourpe6xx26sr2ia",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.graph.denyFollowRequest": {
@@ -4894,7 +5006,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.notification.defs": {
-        "cid": "bafyreihhpzol45uqw3gycrycdigfzocfeedktvr7cvg24tvqrghditnuza",
+        "cid": "bafyreic4drxouelwy7mbi7j5tdlkwdowc3huse6wazqb6guxfxhxj4mkoi",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.notification.getUnreadCount": {
@@ -4974,11 +5086,11 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.story": {
-        "cid": "bafyreifpo6f7wwkh7yixjbewsk2hj7duvcrqolh2jflwa2y4dldgyo5tye",
+        "cid": "bafyreid4dbxr4md5vbc3sxey54c2lqhrsotiyfjnm6muxrgzlcrjfzshpa",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.story.defs": {
-        "cid": "bafyreih7bwrswyfpqt52iuiupax5on55xvxhvygcol7examvgdegiwvey4",
+        "cid": "bafyreibrwpflmnsyurabon5e4oianwgsogkjgpbtnldswfnjd6snzm5ldm",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.story.getArchive": {
@@ -5225,6 +5337,10 @@
       },
       "dev.keytrace.userPublicKey": {
         "cid": "bafyreihqmqbd22og6p23lfwvyl2blicczlirudk64wo4eqfcblybpzokoa",
+        "did": "did:plc:hcwfdlmprcc335oixyfsw7u3"
+      },
+      "dev.keytrace.verifyClaim": {
+        "cid": "bafyreieah66d4h3ued7jij67nqccjpjkdklogg7j2rhctqcpxliwvwopvq",
         "did": "did:plc:hcwfdlmprcc335oixyfsw7u3"
       }
     },
@@ -6321,6 +6437,10 @@
       },
       "community.lexicon.media.book.searchEditions": {
         "cid": "bafyreigttdny6253gmwmzf3pwo4tussp2vwem4fkwsjwfbd47rfsijyjym",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.meta.links": {
+        "cid": "bafyreibceyvz4patpcv2l5iel3wcdryzgxygakohvuarvw3ac3j7vsfwwi",
         "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
       },
       "community.lexicon.payments.webMonetization": {
@@ -7621,7 +7741,7 @@
         "did": "did:plc:zimrxnxvvkwixvtkazpx3zfx"
       },
       "software.release.manifest": {
-        "cid": "bafyreiciuu5dmdy64gvjtbkywt3derav7cac2dwcrwvmt5b6l2d4wll77a",
+        "cid": "bafyreia565hp6jb7ehfkiwqmxnmyowspvt5gglm6toqspvyhgmzx5e5ooy",
         "did": "did:plc:zimrxnxvvkwixvtkazpx3zfx"
       },
       "software.release.project": {
@@ -9021,15 +9141,23 @@
         "did": "did:plc:gqtagsooi75obldmytuow57q"
       },
       "place.stream.broadcast.defs": {
-        "cid": "bafyreigwnwunwtyxkp5cabozpgvqxymsoy57h5e5r3dzosfhgyl2t3kk4q",
+        "cid": "bafyreif6oguiu33nen7b6aasaz4wzdmsp2f4vywhm677asjxiorcehqsgm",
         "did": "did:web:stream.place"
       },
       "place.stream.broadcast.getBroadcaster": {
         "cid": "bafyreiea7zdyi64qs6isjm7wdtdqnwxi5h6xdnlmp3cjxcqmexbcdnncxe",
         "did": "did:web:stream.place"
       },
+      "place.stream.broadcast.getSyndication": {
+        "cid": "bafyreihtbtc6m6dldooyvmcdrvinjlnencsio2em4byuytwbcpmdgmygdm",
+        "did": "did:web:stream.place"
+      },
       "place.stream.broadcast.origin": {
         "cid": "bafyreigvs2fm6vfwxk6a5d4cli6rj63kvcalaqvo6vzz2wefp2uqjbjzwq",
+        "did": "did:web:stream.place"
+      },
+      "place.stream.broadcast.syndicate": {
+        "cid": "bafyreihz2k4ghycchm75ietqbr7bpi23yf275d5cmk7spxf3rxcijbxyei",
         "did": "did:web:stream.place"
       },
       "place.stream.broadcast.syndication": {
@@ -9373,7 +9501,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.appviewAccess": {
-        "cid": "bafyreigaet3ti5tk3cmahsz2sctohvqqoizey4jjmshdehehxzxg5lyaoe",
+        "cid": "bafyreie6brbe7y7a7ablrsyfgaqjc7l74zjqmgtasw27k7hul74swkrxhi",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.beginPrivateSpaceMigration": {
@@ -9382,6 +9510,10 @@
       },
       "com.suibari.nagi.bluemoji": {
         "cid": "bafyreibdx3ai3lcwk2jnaiz4ueabmqbgfezs32fs3sn4mih2nr5zot2y5q",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.cancelBlueskyMoodImport": {
+        "cid": "bafyreifz7jjhw255we4dvsuq76hgmva6m3sthxczmtod4hl5wstj6bpm44",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.cardGet": {
@@ -9414,6 +9546,10 @@
       },
       "com.suibari.nagi.deleteAccountData": {
         "cid": "bafyreiczbjgexkrcyixk4wmstgsjcqawvtmfcpwx3a7zy2g3q2bpckxbma",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.deleteBlueskyMoodImport": {
+        "cid": "bafyreiceetk3ogh4e3izb7zgbigxswq6gzzmt556iysqlpp2smvehjwwm4",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.deleteBookmark": {
@@ -9482,6 +9618,10 @@
       },
       "com.suibari.nagi.getAppIcon": {
         "cid": "bafyreiat6lhirr63hq3s7gwa2ajslxzumbhifeta7hnawhqftfwdqjrmtq",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.getBlueskyMoodImport": {
+        "cid": "bafyreidknb72mpvfu577ytflsudq2wjdahppgl5yi2wendifajblbichai",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getBookmarkFolders": {
@@ -9568,6 +9708,10 @@
         "cid": "bafyreibkas3oadqjk3bjqtri5vcerkmosqaztnefasc5almj7lsrxncp4u",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
+      "com.suibari.nagi.getNewsByDay": {
+        "cid": "bafyreiboko723gd6ckmiv27bjwhanuecv2hrbiugmuon2p5dqywftchvbi",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
       "com.suibari.nagi.getNewsItem": {
         "cid": "bafyreifdkv7uycogdiukygtdb4p6sgr2ew4rwvoqsgt5ps5gwpuuu2igca",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
@@ -9577,7 +9721,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getNewsSubmissionPreview": {
-        "cid": "bafyreigcaalcju3mo54af3pewnlcaiaeq2u6pt2js7675gv5yuwkbe44ka",
+        "cid": "bafyreiezkdcj3epifseathjhfxd5aacx467kup6s5rgbo7veyp5ccziqkq",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getNotifications": {
@@ -9618,6 +9762,10 @@
       },
       "com.suibari.nagi.getProfileWebsite": {
         "cid": "bafyreiapf6v54xw4nksnuaqyhxdmto6ofu7v2yx4cipb5fo2wnyeukf74m",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.getProfiles": {
+        "cid": "bafyreibr44mgl4g5iy4paypr6bn2eywlmcefuk67te257f4zqbol3rkwu4",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getRadioHistory": {
@@ -9801,7 +9949,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.requestNewsReview": {
-        "cid": "bafyreibfvsx66x5tqxdspn3fuhpzyxangrv4bdv72xooivbbcfkk4bo4j4",
+        "cid": "bafyreigxhjus6g7csvh3unuvjc3wipyctije7cilc64e3eexli5brsjuhy",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.resetZenkatsu": {
@@ -9854,6 +10002,10 @@
       },
       "com.suibari.nagi.setPrivateListMember": {
         "cid": "bafyreicxb4xnclycg5upir6k4aiky3mo5bctmtjwtmrwixnnftpqncrhae",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.startBlueskyMoodImport": {
+        "cid": "bafyreieqaz7eh3p64lrgn7f35lggir33kedirrqpp5h7tild27ajwdm35i",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.syncPrivateSpace": {
@@ -11282,7 +11434,7 @@
     "4000.radio": "2026-12-03",
     "adsb.at": "2026-11-13",
     "aesthetic.computer": "2026-12-03",
-    "agroconnect.nl": "2026-12-08",
+    "agroconnect.nl": "2026-12-09",
     "anisota.net": "2026-12-08",
     "astro-colibri.science": "2026-11-13",
     "atcr.io": "2026-11-13",
@@ -11293,7 +11445,7 @@
     "atpcraft.at": "2026-11-13",
     "atpota.to": "2026-12-03",
     "atstore.fyi": "2026-12-07",
-    "blacksky.community": "2026-11-13",
+    "blacksky.community": "2026-12-09",
     "blampow.app": "2026-11-13",
     "bluefeed.app": "2026-11-13",
     "bookhive.buzz": "2026-11-20",
@@ -11314,16 +11466,16 @@
     "fisl.dev": "2026-11-13",
     "flashes.blue": "2026-11-13",
     "gainforest.app": "2026-11-13",
-    "gamesgamesgamesgames.games": "2026-12-07",
+    "gamesgamesgamesgames.games": "2026-12-09",
     "gamethesky.com": "2026-11-13",
-    "grain.social": "2026-12-08",
+    "grain.social": "2026-12-09",
     "hypercerts.org": "2026-11-17",
     "jgs.me": "2026-11-13",
-    "keytrace.dev": "2026-11-13",
+    "keytrace.dev": "2026-12-09",
     "kipclip.com": "2026-11-13",
     "knotless.dev": "2026-12-04",
     "leaflet.pub": "2026-11-25",
-    "lexicon.community": "2026-11-17",
+    "lexicon.community": "2026-12-09",
     "lichen.wiki": "2026-12-07",
     "linkedclaims.com": "2026-11-13",
     "logue.is": "2026-11-13",
@@ -11346,7 +11498,7 @@
     "publicdomainrelay.com": "2026-11-13",
     "pythonplayer123.dev": "2026-11-13",
     "rcape.org": "2026-11-13",
-    "release.software": "2026-12-03",
+    "release.software": "2026-12-09",
     "rocksky.app": "2026-11-29",
     "rpg.actor": "2026-11-13",
     "sensorthings.dev": "2026-11-13",
@@ -11358,9 +11510,9 @@
     "sprk.so": "2026-11-13",
     "standard-reader.app": "2026-11-13",
     "standard.site": "2026-11-13",
-    "stream.place": "2026-11-13",
+    "stream.place": "2026-12-09",
     "substratum.cloud": "2026-12-08",
-    "suibari.com": "2026-12-07",
+    "suibari.com": "2026-12-09",
     "sylvanus.garden": "2026-11-13",
     "syui.ai": "2026-11-13",
     "tangled.org": "2026-11-13",

@@ -24,6 +24,7 @@
         },
         {
           "action": [
+            "read_self",
             "create",
             "update",
             "delete"
@@ -75,6 +76,7 @@
         },
         {
           "action": [
+            "read_self",
             "create",
             "update",
             "delete"
@@ -97,6 +99,7 @@
         },
         {
           "action": [
+            "read_self",
             "create",
             "update",
             "delete"

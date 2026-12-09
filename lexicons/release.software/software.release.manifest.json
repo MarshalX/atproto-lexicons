@@ -2,7 +2,7 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "An immutable collection of release artifacts. Written once and never updated: all facts (artifact digests, sizes, locations) are fixed at creation. Lifecycle changes use software.release.status records and software.release.channel moves. Any update to an existing release record is treated by indexers as a probable-compromise signal. Valid only when this record's DID matches the referenced project's DID.",
+      "description": "An immutable record that lists the artifacts for a software release. Artifact digests, sizes, and locations are fixed when the manifest is created. Publishers MUST create a new manifest rather than edit an existing one. An update to an existing manifest is a possible sign of compromise. The manifest MUST be published in the same repository as the project it references.",
       "key": "tid",
       "record": {
         "properties": {

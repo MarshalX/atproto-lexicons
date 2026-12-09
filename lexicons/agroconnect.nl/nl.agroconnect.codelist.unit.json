@@ -1,0 +1,43 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Unit of measurement (AgroConnect code list CL020). Where possible based on the UN/ECE Recommendation 20 common codes.",
+      "key": "any",
+      "record": {
+        "description": "",
+        "properties": {
+          "listEntry": {
+            "ref": "nl.agroconnect.codelist.defs#listEntry",
+            "type": "ref"
+          },
+          "symbol": {
+            "description": "Symbol or abbreviation of the unit, e.g. % or ppm",
+            "maxGraphemes": 50,
+            "maxLength": 500,
+            "type": "string"
+          },
+          "uneceCommonCode": {
+            "description": "True when the code is a UN/ECE Recommendation 20 common code, false when it is an AgroConnect specific code",
+            "type": "boolean"
+          },
+          "unitType": {
+            "description": "'basic' for a base unit (e.g. kilogram), 'composed' for a unit composed of other units (e.g. kilogram per hectare)",
+            "knownValues": [
+              "basic",
+              "composed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "listEntry"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "nl.agroconnect.codelist.unit",
+  "lexicon": 1
+}

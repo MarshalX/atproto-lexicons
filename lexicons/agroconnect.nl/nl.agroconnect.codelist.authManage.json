@@ -1,0 +1,101 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "detail": "Read and maintain AgroConnect code list records in code list spaces and publish them in your repository.",
+      "detail:lang": {
+        "nl": "AgroConnect codelijstrecords lezen en beheren in codelijst-spaces en publiceren in je repository."
+      },
+      "permissions": [
+        {
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "authority": "*",
+          "collection": [
+            "nl.agroconnect.codelist.allocationType",
+            "nl.agroconnect.codelist.cropFieldCharacteristic",
+            "nl.agroconnect.codelist.cropProductionPurpose",
+            "nl.agroconnect.codelist.cropType",
+            "nl.agroconnect.codelist.cropVariety",
+            "nl.agroconnect.codelist.cultivationGroup",
+            "nl.agroconnect.codelist.culturalPractice",
+            "nl.agroconnect.codelist.culturalPracticeDetail",
+            "nl.agroconnect.codelist.feedAnalysisParameter",
+            "nl.agroconnect.codelist.fertilizer",
+            "nl.agroconnect.codelist.fieldPhase",
+            "nl.agroconnect.codelist.fieldUse",
+            "nl.agroconnect.codelist.greenManure",
+            "nl.agroconnect.codelist.irrigationWaterSource",
+            "nl.agroconnect.codelist.manureAnalysisParameter",
+            "nl.agroconnect.codelist.nutrient",
+            "nl.agroconnect.codelist.operationMainCategory",
+            "nl.agroconnect.codelist.operationStatus",
+            "nl.agroconnect.codelist.operationTechnique",
+            "nl.agroconnect.codelist.operationType",
+            "nl.agroconnect.codelist.rvoCropCategory",
+            "nl.agroconnect.codelist.rvoCropType",
+            "nl.agroconnect.codelist.rvoUseTitle",
+            "nl.agroconnect.codelist.soilBiologicalParameter",
+            "nl.agroconnect.codelist.soilChemicalParameter",
+            "nl.agroconnect.codelist.soilTextureClass",
+            "nl.agroconnect.codelist.soilType",
+            "nl.agroconnect.codelist.unit"
+          ],
+          "resource": "space",
+          "spaceType": "nl.agroconnect.codelist.space",
+          "type": "permission"
+        },
+        {
+          "action": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "collection": [
+            "nl.agroconnect.codelist.allocationType",
+            "nl.agroconnect.codelist.cropFieldCharacteristic",
+            "nl.agroconnect.codelist.cropProductionPurpose",
+            "nl.agroconnect.codelist.cropType",
+            "nl.agroconnect.codelist.cropVariety",
+            "nl.agroconnect.codelist.cultivationGroup",
+            "nl.agroconnect.codelist.culturalPractice",
+            "nl.agroconnect.codelist.culturalPracticeDetail",
+            "nl.agroconnect.codelist.feedAnalysisParameter",
+            "nl.agroconnect.codelist.fertilizer",
+            "nl.agroconnect.codelist.fieldPhase",
+            "nl.agroconnect.codelist.fieldUse",
+            "nl.agroconnect.codelist.greenManure",
+            "nl.agroconnect.codelist.irrigationWaterSource",
+            "nl.agroconnect.codelist.manureAnalysisParameter",
+            "nl.agroconnect.codelist.nutrient",
+            "nl.agroconnect.codelist.operationMainCategory",
+            "nl.agroconnect.codelist.operationStatus",
+            "nl.agroconnect.codelist.operationTechnique",
+            "nl.agroconnect.codelist.operationType",
+            "nl.agroconnect.codelist.rvoCropCategory",
+            "nl.agroconnect.codelist.rvoCropType",
+            "nl.agroconnect.codelist.rvoUseTitle",
+            "nl.agroconnect.codelist.soilBiologicalParameter",
+            "nl.agroconnect.codelist.soilChemicalParameter",
+            "nl.agroconnect.codelist.soilTextureClass",
+            "nl.agroconnect.codelist.soilType",
+            "nl.agroconnect.codelist.unit"
+          ],
+          "resource": "repo",
+          "type": "permission"
+        }
+      ],
+      "title": "Manage AgroConnect code lists",
+      "title:lang": {
+        "nl": "AgroConnect codelijsten beheren"
+      },
+      "type": "permission-set"
+    }
+  },
+  "id": "nl.agroconnect.codelist.authManage",
+  "lexicon": 1
+}

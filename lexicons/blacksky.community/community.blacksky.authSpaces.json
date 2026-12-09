@@ -1,0 +1,28 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "detail": "Post and interact in Blacksky permissioned feeds",
+      "permissions": [
+        {
+          "authority": "*",
+          "collection": [
+            "app.bsky.feed.post",
+            "app.bsky.feed.like",
+            "app.bsky.feed.repost",
+            "app.bsky.feed.threadgate",
+            "app.bsky.feed.postgate",
+            "com.atproto.label.record"
+          ],
+          "resource": "space",
+          "spaceType": "community.blacksky.feed",
+          "type": "permission"
+        }
+      ],
+      "title": "Blacksky Spaces",
+      "type": "permission-set"
+    }
+  },
+  "id": "community.blacksky.authSpaces",
+  "lexicon": 1
+}

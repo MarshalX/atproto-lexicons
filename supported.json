@@ -53,16 +53,17 @@
     {
       "domain": "agroconnect.nl",
       "status": "partial",
-      "lexicons": 21,
-      "generated": 19,
+      "lexicons": 48,
+      "generated": 45,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 14,
+        "record": 39,
         "query": 0,
         "procedure": 0,
         "subscription": 0
       },
       "skipped_lexicons": [
+        "nl.agroconnect.codelist.space",
         "nl.agroconnect.ecrop.farm",
         "nl.agroconnect.ecrop.footprint"
       ],
@@ -246,8 +247,8 @@
     {
       "domain": "blacksky.community",
       "status": "full",
-      "lexicons": 3,
-      "generated": 3,
+      "lexicons": 4,
+      "generated": 4,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 3,
@@ -724,13 +725,13 @@
     {
       "domain": "keytrace.dev",
       "status": "full",
-      "lexicons": 7,
-      "generated": 7,
+      "lexicons": 8,
+      "generated": 8,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 5,
         "query": 1,
-        "procedure": 0,
+        "procedure": 1,
         "subscription": 0
       },
       "skipped_lexicons": [],
@@ -791,11 +792,11 @@
     {
       "domain": "lexicon.community",
       "status": "partial",
-      "lexicons": 27,
-      "generated": 26,
+      "lexicons": 28,
+      "generated": 27,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 11,
+        "record": 12,
         "query": 4,
         "procedure": 2,
         "subscription": 0
@@ -1405,13 +1406,13 @@
     {
       "domain": "stream.place",
       "status": "partial",
-      "lexicons": 56,
-      "generated": 51,
+      "lexicons": 58,
+      "generated": 53,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 17,
-        "query": 13,
-        "procedure": 17,
+        "query": 14,
+        "procedure": 18,
         "subscription": 1
       },
       "skipped_lexicons": [],
@@ -1440,13 +1441,13 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 141,
-      "generated": 138,
+      "lexicons": 147,
+      "generated": 144,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 34,
-        "query": 57,
-        "procedure": 44,
+        "query": 60,
+        "procedure": 47,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -1819,6 +1820,7 @@
     "Skipped net.anisota.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped network.cosmik.collectionSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped network.cosmik.library.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
+    "Skipped nl.agroconnect.codelist.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped nl.agroconnect.ecrop.farm.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped nl.agroconnect.ecrop.footprint.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped place.wisp.fs.json: defs.main.record.key: Field required",

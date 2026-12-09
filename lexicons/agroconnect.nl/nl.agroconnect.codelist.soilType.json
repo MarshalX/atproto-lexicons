@@ -1,0 +1,24 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Soil type (soil analysis) (AgroConnect code list CL021)",
+      "key": "any",
+      "record": {
+        "properties": {
+          "listEntry": {
+            "ref": "nl.agroconnect.codelist.defs#listEntry",
+            "type": "ref"
+          }
+        },
+        "required": [
+          "listEntry"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "nl.agroconnect.codelist.soilType",
+  "lexicon": 1
+}
