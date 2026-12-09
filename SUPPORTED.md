@@ -1,6 +1,6 @@
 # Supported services
 
-2689 of 2764 lexicons are packaged. Another 16 ship with the SDK itself.
+2726 of 2802 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -13,7 +13,7 @@
 | `4000.radio` | Full | 13 of 13 | 5 | 6 | 0 |  |  |
 | `adsb.at` | Full | 12 of 12 | 8 | 0 | 0 |  |  |
 | `aesthetic.computer` | Partial | 8 of 9 | 8 | 0 | 0 | 1 |  |
-| `agroconnect.nl` | Partial | 19 of 21 | 14 | 0 | 0 | 2 |  |
+| `agroconnect.nl` | Partial | 45 of 48 | 39 | 0 | 0 | 3 |  |
 | `anisota.net` | Partial | 12 of 13 | 11 | 0 | 0 | 1 |  |
 | `astro-colibri.science` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `atcr.io` | Partial | 26 of 28 | 12 | 3 | 9 | 2 | 1 |
@@ -24,7 +24,7 @@
 | `atpcraft.at` | Partial | 5 of 5 | 4 | 0 | 0 |  | 1 |
 | `atpota.to` | Full | 8 of 8 | 7 | 0 | 0 |  |  |
 | `atstore.fyi` | Full | 11 of 11 | 5 | 4 | 0 |  |  |
-| `blacksky.community` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
+| `blacksky.community` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
 | `blampow.app` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `bluefeed.app` | Not supported | 0 of 1 | 1 | 0 | 0 | 1 |  |
 | `bookhive.buzz` | Partial | 41 of 44 | 4 | 20 | 18 | 3 |  |
@@ -50,11 +50,11 @@
 | `grain.social` | Partial | 147 of 150 | 12 | 81 | 38 | 3 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
-| `keytrace.dev` | Full | 7 of 7 | 5 | 1 | 0 |  |  |
+| `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |
 | `kipclip.com` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `knotless.dev` | Partial | 190 of 192 | 32 | 67 | 88 | 2 |  |
 | `leaflet.pub` | Full | 53 of 53 | 15 | 0 | 0 |  |  |
-| `lexicon.community` | Partial | 26 of 27 | 11 | 4 | 2 | 1 |  |
+| `lexicon.community` | Partial | 27 of 28 | 12 | 4 | 2 | 1 |  |
 | `lichen.wiki` | Partial | 11 of 12 | 5 | 5 | 0 | 1 |  |
 | `linkedclaims.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `logue.is` | Full | 19 of 19 | 2 | 0 | 0 |  |  |
@@ -89,9 +89,9 @@
 | `sprk.so` | Full | 89 of 89 | 12 | 42 | 11 |  |  |
 | `standard-reader.app` | Partial | 71 of 71 | 13 | 35 | 19 | 1 |  |
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
-| `stream.place` | Partial | 56 of 56 | 17 | 13 | 17 |  | 2 |
+| `stream.place` | Partial | 58 of 58 | 17 | 14 | 18 |  | 2 |
 | `substratum.cloud` | Full | 19 of 19 | 1 | 1 | 0 |  |  |
-| `suibari.com` | Partial | 138 of 141 | 34 | 57 | 44 | 3 |  |
+| `suibari.com` | Partial | 144 of 147 | 34 | 60 | 47 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |

@@ -1,0 +1,23 @@
+{
+  "id": "com.suibari.nagi.cancelBlueskyMoodImport",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "errors": [
+        {
+          "name": "AuthRequired"
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "com.suibari.nagi.getBlueskyMoodImport#status",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "description": "取得待ち・採点中の Bluesky 過去投稿の取り込みを止める。採点済みの分も残さない。それ以外の状態では何もしない。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

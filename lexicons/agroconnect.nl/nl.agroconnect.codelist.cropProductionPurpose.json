@@ -1,0 +1,24 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Crop production purpose (AgroConnect code list CL251)",
+      "key": "any",
+      "record": {
+        "properties": {
+          "listEntry": {
+            "ref": "nl.agroconnect.codelist.defs#listEntry",
+            "type": "ref"
+          }
+        },
+        "required": [
+          "listEntry"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "nl.agroconnect.codelist.cropProductionPurpose",
+  "lexicon": 1
+}

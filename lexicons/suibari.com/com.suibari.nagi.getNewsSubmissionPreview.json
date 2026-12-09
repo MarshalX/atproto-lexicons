@@ -8,7 +8,8 @@
           "name": "MetadataUnavailable"
         },
         {
-          "name": "Duplicate"
+          "name": "Duplicate",
+          "description": "追加済みの記事（error: duplicate_news）。運用者が隠していなければ、応答の existing に既存ニュースの com.atproto.repo.strongRef が入る。"
         }
       ],
       "output": {

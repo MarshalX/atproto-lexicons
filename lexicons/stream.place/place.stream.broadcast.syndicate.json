@@ -1,0 +1,45 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Syndicate an account on this node: rebroadcast its livestreams and sync all of its data. Requires admin authorization.",
+      "errors": [
+        {
+          "description": "The authenticated DID is not an admin of this node",
+          "name": "Unauthorized"
+        },
+        {
+          "description": "The account could not be resolved",
+          "name": "RepoNotFound"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "repo": {
+              "description": "Handle or DID of the account to syndicate.",
+              "format": "at-identifier",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "ref": "place.stream.broadcast.defs#syndicationState",
+          "type": "ref"
+        }
+      },
+      "parameters": null,
+      "type": "procedure"
+    }
+  },
+  "id": "place.stream.broadcast.syndicate",
+  "lexicon": 1
+}

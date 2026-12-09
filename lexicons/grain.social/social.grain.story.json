@@ -1,6 +1,65 @@
 {
   "$type": "com.atproto.lexicon.schema",
   "defs": {
+    "box": {
+      "description": "A rectangle on a photo, in thousandths of its width and height from its top left corner.",
+      "properties": {
+        "height": {
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width": {
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "x": {
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "type": "object"
+    },
+    "link": {
+      "description": "A place on a story's photo that opens an account, a gallery or a place: exactly one of did, uri and place.",
+      "properties": {
+        "box": {
+          "ref": "#box",
+          "type": "ref"
+        },
+        "did": {
+          "description": "The account the story mentions there.",
+          "format": "did",
+          "type": "string"
+        },
+        "place": {
+          "ref": "community.lexicon.location.hthree",
+          "type": "ref"
+        },
+        "uri": {
+          "description": "The gallery shown there, by its AT URI.",
+          "format": "at-uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "box"
+      ],
+      "type": "object"
+    },
     "main": {
       "description": "A story: a photo or video posted to an account's stories.",
       "key": "tid",
@@ -9,6 +68,12 @@
           "address": {
             "ref": "community.lexicon.location.address",
             "type": "ref"
+          },
+          "alt": {
+            "description": "Alt text describing the photo, for people who can't see it.",
+            "maxGraphemes": 1000,
+            "maxLength": 10000,
+            "type": "string"
           },
           "aspectRatio": {
             "ref": "social.grain.defs#aspectRatio",
@@ -24,6 +89,15 @@
               "com.atproto.label.defs#selfLabels"
             ],
             "type": "union"
+          },
+          "links": {
+            "description": "The places on the photo that open something when tapped: a mention of an account, a gallery, or a place, each where its sticker was drawn.",
+            "items": {
+              "ref": "#link",
+              "type": "ref"
+            },
+            "maxLength": 20,
+            "type": "array"
           },
           "location": {
             "ref": "community.lexicon.location.hthree",

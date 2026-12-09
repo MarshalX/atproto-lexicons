@@ -2,13 +2,26 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "Nutrient",
+      "description": "Nutrient (AgroConnect code list CL363)",
       "key": "any",
       "record": {
         "description": "",
         "properties": {
           "listEntry": {
             "ref": "nl.agroconnect.codelist.defs#listEntry",
+            "type": "ref"
+          },
+          "parentChild": {
+            "description": "Position of the nutrient in the hierarchy: 'parent' for a main component (e.g. N-total), 'child' for a sub component or form of a main component (e.g. N-organic). Totals are not the sum of their children, and children may overlap.",
+            "knownValues": [
+              "parent",
+              "child"
+            ],
+            "type": "string"
+          },
+          "unit": {
+            "description": "Unit in which the nutrient content is expressed, a code from the units of measurement code list (CL020), e.g. P1 (percent)",
+            "ref": "nl.agroconnect.codelist.defs#codeType",
             "type": "ref"
           }
         },

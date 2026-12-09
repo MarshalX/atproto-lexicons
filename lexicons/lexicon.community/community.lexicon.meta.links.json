@@ -1,0 +1,55 @@
+{
+  "id": "community.lexicon.meta.links",
+  "defs": {
+    "link": {
+      "type": "object",
+      "required": [
+        "href",
+        "rel"
+      ],
+      "properties": {
+        "rel": {
+          "type": "string",
+          "description": "Relationship of the linked resource to the containing record. See https://www.iana.org/assignments/link-relations/.",
+          "knownValues": [
+            "alternate",
+            "canonical",
+            "author"
+          ]
+        },
+        "href": {
+          "type": "string",
+          "format": "uri",
+          "description": "URI of the linked resource. Any URI scheme is allowed; common ones are https:, at:, and did:."
+        },
+        "mediaType": {
+          "type": "string",
+          "description": "Media type (MIME type) of the linked resource."
+        }
+      },
+      "description": "A link whose relationship is relative to the containing record."
+    },
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "links"
+        ],
+        "properties": {
+          "links": {
+            "type": "array",
+            "items": {
+              "ref": "#link",
+              "type": "ref"
+            }
+          }
+        }
+      },
+      "description": "Links elsewhere associated with the containing record. Store this in the community.lexicon.meta.links field of that record (preferred), or as a separate sidecar record."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

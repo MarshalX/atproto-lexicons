@@ -917,7 +917,8 @@
       "properties": {
         "platform": {
           "type": "string",
-          "maxLength": 128
+          "maxLength": 128,
+          "description": "Free-text platform name, used when no platform record exists."
         },
         "hasDropIn": {
           "type": "boolean"
@@ -930,6 +931,11 @@
         },
         "offlineMax": {
           "type": "integer"
+        },
+        "platformUri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT URI of a platform record."
         },
         "onlineCoopMax": {
           "type": "integer"

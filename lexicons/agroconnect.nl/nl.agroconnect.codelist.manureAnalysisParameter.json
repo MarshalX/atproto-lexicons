@@ -1,0 +1,29 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Manure analysis parameter (AgroConnect code list CL445)",
+      "key": "any",
+      "record": {
+        "properties": {
+          "listEntry": {
+            "ref": "nl.agroconnect.codelist.defs#listEntry",
+            "type": "ref"
+          },
+          "unit": {
+            "description": "Unit, a code from the units of measurement code list (CL020)",
+            "ref": "nl.agroconnect.codelist.defs#codeType",
+            "type": "ref"
+          }
+        },
+        "required": [
+          "listEntry"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "nl.agroconnect.codelist.manureAnalysisParameter",
+  "lexicon": 1
+}
