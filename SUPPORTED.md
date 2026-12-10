@@ -1,6 +1,6 @@
 # Supported services
 
-2726 of 2802 lexicons are packaged. Another 16 ship with the SDK itself.
+2727 of 2803 lexicons are packaged. Another 16 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -23,7 +23,7 @@
 | `atni.me` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
 | `atpcraft.at` | Partial | 5 of 5 | 4 | 0 | 0 |  | 1 |
 | `atpota.to` | Full | 8 of 8 | 7 | 0 | 0 |  |  |
-| `atstore.fyi` | Full | 11 of 11 | 5 | 4 | 0 |  |  |
+| `atstore.fyi` | Full | 12 of 12 | 6 | 4 | 0 |  |  |
 | `blacksky.community` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
 | `blampow.app` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `bluefeed.app` | Not supported | 0 of 1 | 1 | 0 | 0 | 1 |  |

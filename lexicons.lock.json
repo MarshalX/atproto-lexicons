@@ -814,7 +814,7 @@
     },
     "atstore.fyi": {
       "fyi.atstore.authBasic": {
-        "cid": "bafyreiae2ks5nwgylsbp3almpn6iaalk432vodazcewqbljldwavlaosz4",
+        "cid": "bafyreigqox5tbvlmaiuxvajpnsrlhuzp23i6lkrioqvq2kiukllspylkbe",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.authThirdPartyReviews": {
@@ -843,6 +843,10 @@
       },
       "fyi.atstore.listing.reviewReply": {
         "cid": "bafyreihouxebenjr76a5dksnivw3u6fbxjm2ovygzm7p2lag3fm42c7ahq",
+        "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
+      },
+      "fyi.atstore.listing.sidecar": {
+        "cid": "bafyreicvs5mv2s5capicxryydec5iuog3xbk2rtz62rba25e6rpmzxyufi",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.profile": {
@@ -2344,7 +2348,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.actor.defs": {
-        "cid": "bafyreic5yflay3zbmdpstmhf5mfn7e4vjmdwszjq3mb757d4vaayoiik5m",
+        "cid": "bafyreigvtcyvd7dmmo6w5dwsndhyidhu7zwxx4n3cdkiwsoolkttpundju",
         "did": "did:web:coves.social"
       },
       "social.coves.actor.dismissBlueskyProfileImport": {
@@ -2480,7 +2484,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.comment.defs": {
-        "cid": "bafyreie62vxohzanhwmeslzco6jia27bjihc54d6y3zxhzla75ytga4cyi",
+        "cid": "bafyreigwfolh76iaa56kwasnii5d244xaaxlvsewk2jetfgwiru5wukqq4",
         "did": "did:web:coves.social"
       },
       "social.coves.community.comment.delete": {
@@ -2496,7 +2500,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.create": {
-        "cid": "bafyreids2jay7t3mo6v7h3hs4ulbyqa2dbdcl4p2haoone7p6j64qik64i",
+        "cid": "bafyreihctakxe2k2jyxja6zrmt2buyyv7kakk46pwrgv4epc2d4ds36h2q",
         "did": "did:web:coves.social"
       },
       "social.coves.community.declineInvitation": {
@@ -2580,7 +2584,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.post.defs": {
-        "cid": "bafyreigqdr26hei7gcmqrpixq5oljtpzblnio2hukji2bflmqfnkyq7n2q",
+        "cid": "bafyreiaowtvmc52vlz2teg3ppoivth4p7lgdjmmchwm7edwdj2r3coknmq",
         "did": "did:web:coves.social"
       },
       "social.coves.community.post.delete": {
@@ -2748,11 +2752,11 @@
         "did": "did:web:coves.social"
       },
       "social.coves.moderation.defs": {
-        "cid": "bafyreihinpdenz5irc5cxt462jzcuywwfztep3kqmn4gt6mvrgm42si6ze",
+        "cid": "bafyreic756g5ve5j6rclky7hhrzoebfvl4flxmfjucnmprkvomhbzxjopa",
         "did": "did:web:coves.social"
       },
       "social.coves.moderation.getCommunityState": {
-        "cid": "bafyreif4mec2nmwdosoufj4ibux2qgg7strxuslbgfo7ofzdmobri5njc4",
+        "cid": "bafyreievf4zynpphwyqoczxnl3onjhlzoec7xnqq4pp7id4ioh4ry26vtu",
         "did": "did:web:coves.social"
       },
       "social.coves.moderation.getSubjectState": {
@@ -2764,7 +2768,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.moderation.listActions": {
-        "cid": "bafyreih7x3vmhqveqqfwj6nhmjykc3lfrln3kx4i2i3f6yvnjmnoh3fosa",
+        "cid": "bafyreiaw6eklpxhpspaxp4ex3abfztb2dijrsnebzmxzqighw4q2pda7za",
         "did": "did:web:coves.social"
       },
       "social.coves.moderation.listAdminActions": {
@@ -2796,7 +2800,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.notification.defs": {
-        "cid": "bafyreigwgi4emtfo5qfas4x3ropndzx6yyegsxbnqwfksgjsqfcsr3m6re",
+        "cid": "bafyreid77245gdujyyqznhpirkq4outzjwgcojlhdpzlgm62sghh34biqy",
         "did": "did:web:coves.social"
       },
       "social.coves.notification.getPreferences": {
@@ -6634,7 +6638,7 @@
         "did": "did:plc:nckosudltxrtrjkt4zz4jy5y"
       },
       "at.marque.dns": {
-        "cid": "bafyreibrkxbao4zga3tyut4ac44byyxaxziwfjemtis65655k5q5qz4zpm",
+        "cid": "bafyreigatdzzzoqhlbilvvtkhrhy3v7et75te7eedmwh743run22ubopwm",
         "did": "did:plc:nckosudltxrtrjkt4zz4jy5y"
       },
       "at.marque.dns.getDsRecords": {
@@ -6646,7 +6650,7 @@
         "did": "did:plc:nckosudltxrtrjkt4zz4jy5y"
       },
       "at.marque.domain": {
-        "cid": "bafyreiavh5xg4jm4dh5aambxv5jb2hs4rtukxzrdzpqxubj52ywxdnxsyu",
+        "cid": "bafyreifr2keyeq5kngzqtn5fbidisqmiuue5nas6h4cod4apya4lzluprm",
         "did": "did:plc:nckosudltxrtrjkt4zz4jy5y"
       },
       "at.marque.partner.checkAvailability": {
@@ -6678,7 +6682,7 @@
         "did": "did:plc:nckosudltxrtrjkt4zz4jy5y"
       },
       "at.marque.team": {
-        "cid": "bafyreig7slj7qip3gyg7ypmqhillwtyjcoylcp6ne7caboguuepcvlzaea",
+        "cid": "bafyreigbilj7ryxj4ruzahyrdvnmiglswilo5ovfqw4qms6dgao5plguty",
         "did": "did:plc:nckosudltxrtrjkt4zz4jy5y"
       },
       "at.marque.team.member": {
@@ -11418,7 +11422,9 @@
       }
     }
   },
-  "unreachable": [],
+  "unreachable": [
+    "podping.at"
+  ],
   "unresolved": [
     "app.rocksky.mirror.defs",
     "app.rocksky.song.defs.songViewBasic",
@@ -11444,7 +11450,7 @@
     "atni.me": "2026-11-15",
     "atpcraft.at": "2026-11-13",
     "atpota.to": "2026-12-03",
-    "atstore.fyi": "2026-12-07",
+    "atstore.fyi": "2026-12-10",
     "blacksky.community": "2026-12-09",
     "blampow.app": "2026-11-13",
     "bluefeed.app": "2026-11-13",
@@ -11455,7 +11461,7 @@
     "cocore.dev": "2026-11-13",
     "colibri.social": "2026-12-08",
     "cosmik.network": "2026-11-13",
-    "coves.social": "2026-12-07",
+    "coves.social": "2026-12-10",
     "craftsky.social": "2026-11-13",
     "currents.is": "2026-11-13",
     "dailygame.space": "2026-12-02",
@@ -11480,7 +11486,7 @@
     "linkedclaims.com": "2026-11-13",
     "logue.is": "2026-11-13",
     "margin.at": "2026-11-13",
-    "marque.at": "2026-12-08",
+    "marque.at": "2026-12-10",
     "mochott.site": "2026-12-04",
     "moji.blue": "2026-11-13",
     "mytinygiraffe.com": "2026-11-13",

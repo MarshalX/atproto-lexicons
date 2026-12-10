@@ -13,6 +13,10 @@
           "description": "Priority value for MX and SRV records.",
           "type": "integer"
         },
+        "proxied": {
+          "description": "Whether the record is proxied through Cloudflare. Only kept for A, AAAA and CNAME records of a zone hosted in the owner's Cloudflare account; ignored everywhere else.",
+          "type": "boolean"
+        },
         "recordType": {
           "description": "DNS record type.",
           "knownValues": [

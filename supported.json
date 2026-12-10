@@ -231,11 +231,11 @@
     {
       "domain": "atstore.fyi",
       "status": "full",
-      "lexicons": 11,
-      "generated": 11,
+      "lexicons": 12,
+      "generated": 12,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 5,
+        "record": 6,
         "query": 4,
         "procedure": 0,
         "subscription": 0
