@@ -31,6 +31,10 @@
           "format": "uri",
           "description": "Bridge-written URL of the account on its home instance; display only."
         },
+        "aggregator": {
+          "type": "boolean",
+          "description": "True when this account has a registered aggregator service declaration (social.coves.aggregator.service). Clients may show it as an automated account."
+        },
         "displayName": {
           "type": "string",
           "maxLength": 640,
@@ -170,6 +174,10 @@
           "type": "string",
           "format": "uri",
           "description": "Bridge-written URL of the account on its home instance; display only."
+        },
+        "aggregator": {
+          "type": "boolean",
+          "description": "True when this account has a registered aggregator service declaration (social.coves.aggregator.service). Clients may show it as an automated account."
         },
         "description": {
           "type": "string",

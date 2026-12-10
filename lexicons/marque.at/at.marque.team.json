@@ -2,7 +2,7 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "Record representing the team for one domain. The record key is the domain name, created lazily with the first accepted membership.",
+      "description": "Record representing the team for one domain. The record key is the domain name, created lazily with the first membership invitation.",
       "key": "any",
       "record": {
         "properties": {
