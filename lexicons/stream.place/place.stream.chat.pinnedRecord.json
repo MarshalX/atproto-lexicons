@@ -1,41 +1,41 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.chat.pinnedRecord",
   "defs": {
     "main": {
-      "description": "Record pinning a chat message for prominent display.",
       "key": "tid",
+      "type": "record",
       "record": {
-        "properties": {
-          "createdAt": {
-            "description": "When this pin was created.",
-            "format": "datetime",
-            "type": "string"
-          },
-          "expiresAt": {
-            "description": "Optional expiration time. If set, the pin is considered inactive after this time.",
-            "format": "datetime",
-            "type": "string"
-          },
-          "pinnedBy": {
-            "description": "DID of the user who pinned the message.",
-            "format": "did",
-            "type": "string"
-          },
-          "pinnedMessage": {
-            "description": "AT-URI of the pinned chat message.",
-            "format": "at-uri",
-            "type": "string"
-          }
-        },
+        "type": "object",
         "required": [
           "pinnedMessage",
           "createdAt"
         ],
-        "type": "object"
+        "properties": {
+          "pinnedBy": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the user who pinned the message."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When this pin was created."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Optional expiration time. If set, the pin is considered inactive after this time."
+          },
+          "pinnedMessage": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the pinned chat message."
+          }
+        }
       },
-      "type": "record"
+      "description": "Record pinning a chat message for prominent display."
     }
   },
-  "id": "place.stream.chat.pinnedRecord",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

@@ -9,7 +9,8 @@
         "social.colibri.beta.channel",
         "social.colibri.beta.message",
         "social.colibri.beta.reaction",
-        "social.colibri.beta.label"
+        "social.colibri.beta.label",
+        "social.colibri.beta.channel.placement"
       ],
       "description": "A voice channel. Holds its configuration record and the messages, reactions and labels of its text chat. Call state is off-protocol."
     }

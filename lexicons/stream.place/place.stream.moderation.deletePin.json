@@ -1,55 +1,54 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.moderation.deletePin",
   "defs": {
     "main": {
-      "description": "Unpin a pinned chat message on behalf of a streamer. Requires 'message.pin' permission. Deletes the place.stream.chat.pinnedRecord from the streamer's repo.",
-      "errors": [
-        {
-          "description": "The request lacks valid authentication credentials.",
-          "name": "Unauthorized"
-        },
-        {
-          "description": "The caller does not have permission to unpin messages for this streamer.",
-          "name": "Forbidden"
-        },
-        {
-          "description": "The streamer's OAuth session could not be found or is invalid.",
-          "name": "SessionNotFound"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "pinUri": {
-              "description": "The AT-URI of the pinned record to delete.",
-              "format": "at-uri",
-              "type": "string"
-            },
-            "streamer": {
-              "description": "The DID of the streamer.",
-              "format": "did",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "streamer",
             "pinUri"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "pinUri": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "The AT-URI of the pinned record to delete."
+            },
+            "streamer": {
+              "type": "string",
+              "format": "did",
+              "description": "The DID of the streamer."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The request lacks valid authentication credentials."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The caller does not have permission to unpin messages for this streamer."
+        },
+        {
+          "name": "SessionNotFound",
+          "description": "The streamer's OAuth session could not be found or is invalid."
+        }
+      ],
       "output": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {},
-          "type": "object"
-        }
+          "type": "object",
+          "properties": {}
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Unpin a pinned chat message on behalf of a streamer. Requires 'message.pin' permission. Deletes the place.stream.chat.pinnedRecord from the streamer's repo."
     }
   },
-  "id": "place.stream.moderation.deletePin",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

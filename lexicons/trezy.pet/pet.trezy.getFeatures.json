@@ -1,129 +1,20 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.getFeatures",
   "defs": {
-    "entry": {
-      "properties": {
-        "consenting": {
-          "type": "boolean"
-        },
-        "keeper": {
-          "format": "did",
-          "type": "string"
-        },
-        "passedOver": {
-          "items": {
-            "format": "did",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "pet": {
-          "ref": "#pet",
-          "type": "ref"
-        },
-        "pickedAt": {
-          "format": "datetime",
-          "type": "string"
-        },
-        "post": {
-          "format": "at-uri",
-          "type": "string"
-        },
-        "postedAt": {
-          "format": "datetime",
-          "type": "string"
-        },
-        "reply": {
-          "ref": "#reply",
-          "type": "ref"
-        },
-        "status": {
-          "knownValues": [
-            "picked",
-            "posted",
-            "skipped"
-          ],
-          "type": "string"
-        },
-        "week": {
-          "maxLength": 8,
-          "type": "string"
-        }
-      },
-      "required": [
-        "week",
-        "status",
-        "passedOver",
-        "pickedAt",
-        "consenting"
-      ],
-      "type": "object"
-    },
-    "main": {
-      "description": "Feature records, newest week first, with what a reader needs to show them: the pet's facts, the keeper's reply and consent. Public: every field here is already public in somebody's repo.",
-      "output": {
-        "encoding": "application/json",
-        "schema": {
-          "properties": {
-            "cursor": {
-              "type": "string"
-            },
-            "features": {
-              "items": {
-                "ref": "#entry",
-                "type": "ref"
-              },
-              "type": "array"
-            }
-          },
-          "required": [
-            "features"
-          ],
-          "type": "object"
-        }
-      },
-      "parameters": {
-        "properties": {
-          "cursor": {
-            "description": "A week. Returns weeks strictly before it.",
-            "type": "string"
-          },
-          "limit": {
-            "default": 25,
-            "maximum": 50,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "pet": {
-            "format": "at-uri",
-            "type": "string"
-          },
-          "status": {
-            "knownValues": [
-              "picked",
-              "posted",
-              "skipped"
-            ],
-            "type": "string"
-          },
-          "week": {
-            "maxLength": 8,
-            "type": "string"
-          }
-        },
-        "type": "params"
-      },
-      "type": "query"
-    },
     "pet": {
+      "type": "object",
+      "required": [
+        "uri",
+        "name",
+        "species",
+        "createdAt",
+        "interactions",
+        "retired"
+      ],
       "properties": {
-        "createdAt": {
-          "format": "datetime",
-          "type": "string"
-        },
-        "interactions": {
-          "minimum": 0,
-          "type": "integer"
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
         },
         "name": {
           "type": "string"
@@ -134,44 +25,153 @@
         "species": {
           "type": "string"
         },
-        "uri": {
-          "format": "at-uri",
-          "type": "string"
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "interactions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "features"
+          ],
+          "properties": {
+            "cursor": {
+              "type": "string"
+            },
+            "features": {
+              "type": "array",
+              "items": {
+                "ref": "#entry",
+                "type": "ref"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "pet": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "week": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "limit": {
+            "type": "integer",
+            "default": 25,
+            "maximum": 50,
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string",
+            "description": "A week. Returns weeks strictly before it."
+          },
+          "status": {
+            "type": "string",
+            "knownValues": [
+              "picked",
+              "posted",
+              "skipped"
+            ]
+          }
         }
       },
-      "required": [
-        "uri",
-        "name",
-        "species",
-        "createdAt",
-        "interactions",
-        "retired"
-      ],
-      "type": "object"
+      "description": "Feature records, newest week first, with what a reader needs to show them: the pet's facts, the keeper's reply and consent. Public: every field here is already public in somebody's repo."
     },
-    "reply": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "week",
+        "status",
+        "passedOver",
+        "pickedAt",
+        "consenting"
+      ],
       "properties": {
-        "createdAt": {
-          "format": "datetime",
-          "type": "string"
+        "pet": {
+          "ref": "#pet",
+          "type": "ref"
         },
-        "decline": {
+        "post": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "week": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "reply": {
+          "ref": "#reply",
+          "type": "ref"
+        },
+        "keeper": {
+          "type": "string",
+          "format": "did"
+        },
+        "status": {
+          "type": "string",
+          "knownValues": [
+            "picked",
+            "posted",
+            "skipped"
+          ]
+        },
+        "pickedAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "postedAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "consenting": {
           "type": "boolean"
         },
-        "text": {
-          "maxGraphemes": 140,
-          "maxLength": 1400,
-          "type": "string"
+        "passedOver": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "did"
+          }
         }
-      },
+      }
+    },
+    "reply": {
+      "type": "object",
       "required": [
         "decline",
         "text",
         "createdAt"
       ],
-      "type": "object"
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 1400,
+          "maxGraphemes": 140
+        },
+        "decline": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      }
     }
   },
-  "id": "pet.trezy.getFeatures",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

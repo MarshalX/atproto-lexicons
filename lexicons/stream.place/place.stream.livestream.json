@@ -95,7 +95,17 @@
       ],
       "properties": {
         "count": {
-          "type": "integer"
+          "type": "integer",
+          "description": "Viewers watching right now."
+        },
+        "total": {
+          "type": "integer",
+          "description": "Running number of playback sessions this livestream has had (cumulative, session-based; the X-style 'views' beside the concurrent count)."
+        },
+        "presence": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Current channel WebSocket connections on this node, including while offline. Counts connections, not unique people, separately from playback viewers."
         }
       }
     },
@@ -217,6 +227,7 @@
     },
     "notificationSettings": {
       "type": "object",
+      "required": [],
       "properties": {
         "pushNotification": {
           "type": "boolean",

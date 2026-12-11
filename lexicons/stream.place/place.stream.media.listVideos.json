@@ -1,0 +1,153 @@
+{
+  "id": "place.stream.media.listVideos",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "NotPermitted",
+          "description": "The caller is neither the streamer nor a moderator with livestream.manage from them."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "repoDID",
+            "videos",
+            "uploads"
+          ],
+          "properties": {
+            "videos": {
+              "type": "array",
+              "items": {
+                "ref": "#video",
+                "type": "ref"
+              }
+            },
+            "repoDID": {
+              "type": "string",
+              "format": "did"
+            },
+            "uploads": {
+              "type": "array",
+              "items": {
+                "ref": "#upload",
+                "type": "ref"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "repo"
+        ],
+        "properties": {
+          "repo": {
+            "type": "string",
+            "format": "did",
+            "description": "The streamer's DID."
+          }
+        }
+      },
+      "description": "A streamer's place.stream.video records (read from their PDS) and this node's uploads for them: everything updateVideo, deleteVideo and publishVideo take. The caller must be the streamer or hold livestream.manage from them."
+    },
+    "video": {
+      "type": "object",
+      "required": [
+        "uri",
+        "cid",
+        "title",
+        "tracks"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "thumb": {
+          "type": "boolean",
+          "description": "Whether the record carries a thumbnail."
+        },
+        "title": {
+          "type": "string"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "description": "The track records the video's source points at."
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "durationMs": {
+          "type": "integer"
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "description": "The livestream records the video is connected to."
+        }
+      }
+    },
+    "upload": {
+      "type": "object",
+      "required": [
+        "uploadId",
+        "status",
+        "backend"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "description": "Processing status: pending, processing, done or error."
+        },
+        "tracks": {
+          "type": "integer",
+          "description": "How many track records the upload has published."
+        },
+        "backend": {
+          "type": "string"
+        },
+        "blobSize": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string",
+          "description": "For a finalized recording, the livestream record it came from."
+        },
+        "uploadId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "contentCid": {
+          "type": "string"
+        },
+        "durationMs": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

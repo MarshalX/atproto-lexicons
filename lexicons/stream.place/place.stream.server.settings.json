@@ -1,29 +1,30 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.server.settings",
   "defs": {
     "main": {
-      "description": "Record containing user settings for a particular Streamplace node",
       "key": "any",
+      "type": "record",
       "record": {
+        "type": "object",
+        "required": [],
         "properties": {
-          "autoPublishVods": {
-            "description": "Whether this node should publish the VOD of each of your recorded livestreams as soon as it ends",
-            "type": "boolean"
-          },
           "debugRecording": {
-            "description": "Whether this node may archive your livestream for improving the service",
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether this node may archive your livestream for improving the service"
+          },
+          "autoPublishVods": {
+            "type": "boolean",
+            "description": "Whether this node should publish the VOD of each of your recorded livestreams as soon as it ends"
           },
           "livestreamRecording": {
-            "description": "Whether this node should record your livestreams into VODs that you can publish",
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether this node should record your livestreams into VODs that you can publish"
           }
-        },
-        "type": "object"
+        }
       },
-      "type": "record"
+      "description": "Record containing user settings for a particular Streamplace node"
     }
   },
-  "id": "place.stream.server.settings",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

@@ -25,7 +25,7 @@
               "image/gif",
               "image/webp"
             ],
-            "maxSize": 4194304,
+            "maxSize": 10485760,
             "description": "Wide image shown at the top of the community."
           },
           "picture": {
@@ -36,7 +36,7 @@
               "image/gif",
               "image/webp"
             ],
-            "maxSize": 1048576,
+            "maxSize": 5242880,
             "description": "Square image shown as the community's icon."
           },
           "description": {

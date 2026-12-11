@@ -1,0 +1,69 @@
+{
+  "id": "place.stream.local.putRecord",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "repo",
+            "collection",
+            "rkey",
+            "record"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string",
+              "format": "did",
+              "description": "The caller's DID; a node keeps local records for their own author only."
+            },
+            "rkey": {
+              "type": "string",
+              "format": "record-key",
+              "maxLength": 512
+            },
+            "record": {
+              "type": "unknown"
+            },
+            "collection": {
+              "type": "string",
+              "format": "nsid",
+              "description": "One of the collections this node keeps locally."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "InvalidCollection",
+          "description": "This node does not keep records of the collection locally."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "uri",
+            "cid"
+          ],
+          "properties": {
+            "cid": {
+              "type": "string",
+              "format": "cid"
+            },
+            "uri": {
+              "type": "string",
+              "format": "at-uri"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Write a record that stays on this node instead of the caller's repo, such as its configuration for this node. Shaped like com.atproto.repo.putRecord."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

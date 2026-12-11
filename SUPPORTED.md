@@ -1,6 +1,6 @@
 # Supported services
 
-2727 of 2803 lexicons are packaged. Another 16 ship with the SDK itself.
+2805 of 2883 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -32,13 +32,13 @@
 | `certified.app` | Full | 15 of 15 | 12 | 0 | 0 |  |  |
 | `chavatar.app` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `cocore.dev` | Partial | 40 of 40 | 14 | 17 | 7 |  | 9 |
-| `colibri.social` | Partial | 230 of 238 | 40 | 62 | 98 | 10 | 17 |
+| `colibri.social` | Partial | 231 of 239 | 41 | 62 | 98 | 10 | 17 |
 | `cosmik.network` | Partial | 8 of 10 | 6 | 0 | 0 | 2 |  |
 | `coves.social` | Full | 123 of 123 | 17 | 43 | 49 |  |  |
 | `craftsky.social` | Full | 18 of 18 | 6 | 0 | 0 |  |  |
 | `currents.is` | Full | 23 of 23 | 5 | 14 | 0 |  |  |
 | `dailygame.space` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
-| `delve.town` | Partial | 211 of 214 | 23 | 97 | 60 | 3 |  |
+| `delve.town` | Partial | 218 of 221 | 23 | 99 | 64 | 3 |  |
 | `destinationcharged.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `dracome.social` | Full | 25 of 25 | 18 | 0 | 0 |  |  |
 | `fedproxy.com` | Partial | 5 of 5 | 3 | 0 | 1 |  | 2 |
@@ -47,7 +47,7 @@
 | `gainforest.app` | Full | 35 of 35 | 31 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 147 of 150 | 12 | 81 | 38 | 3 |  |
+| `grain.social` | Partial | 148 of 151 | 12 | 82 | 38 | 3 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |
@@ -89,9 +89,9 @@
 | `sprk.so` | Full | 89 of 89 | 12 | 42 | 11 |  |  |
 | `standard-reader.app` | Partial | 71 of 71 | 13 | 35 | 19 | 1 |  |
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
-| `stream.place` | Partial | 58 of 58 | 17 | 14 | 18 |  | 2 |
+| `stream.place` | Partial | 127 of 128 | 31 | 42 | 36 | 1 |  |
 | `substratum.cloud` | Full | 19 of 19 | 1 | 1 | 0 |  |  |
-| `suibari.com` | Partial | 144 of 147 | 34 | 60 | 47 | 3 |  |
+| `suibari.com` | Partial | 145 of 148 | 35 | 60 | 47 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |

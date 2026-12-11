@@ -1,36 +1,42 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.replyToFeature",
   "defs": {
     "main": {
-      "description": "The featured keeper's answer for one week: a note to quote in the post (text, may be empty) or decline: true for 'not this time'. Writes pet.trezy.featureReply/<week> into the caller's repo. Refuses unless the caller is that week's keeper and the post has not gone out yet.",
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "decline": {
-              "type": "boolean"
-            },
-            "text": {
-              "maxGraphemes": 140,
-              "maxLength": 1400,
-              "type": "string"
-            },
-            "week": {
-              "maxLength": 8,
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "week"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 1400,
+              "maxGraphemes": 140
+            },
+            "week": {
+              "type": "string",
+              "maxLength": 8
+            },
+            "decline": {
+              "type": "boolean"
+            }
+          }
+        },
+        "encoding": "application/json"
       },
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
+            "week": {
+              "type": "string",
+              "description": "Present only on success."
+            },
             "error": {
+              "type": "string",
               "knownValues": [
                 "not-authenticated",
                 "missing-week",
@@ -38,24 +44,18 @@
                 "closed",
                 "too-long",
                 "save-failed"
-              ],
-              "type": "string"
+              ]
             },
             "message": {
               "type": "string"
-            },
-            "week": {
-              "description": "Present only on success.",
-              "type": "string"
             }
-          },
-          "required": [],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
-      "type": "procedure"
+      "description": "The featured keeper's answer for one week: a note to quote in the post (text, may be empty) or decline: true for 'not this time'. Writes pet.trezy.featureReply/<week> into the caller's repo. Refuses unless the caller is that week's keeper and the post has not gone out yet."
     }
   },
-  "id": "pet.trezy.replyToFeature",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

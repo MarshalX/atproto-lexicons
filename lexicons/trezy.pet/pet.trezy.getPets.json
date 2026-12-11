@@ -1,54 +1,23 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.getPets",
   "defs": {
-    "hydratedPet": {
-      "properties": {
-        "active": {
-          "type": "boolean"
-        },
-        "createdAt": {
-          "format": "datetime",
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "price": {
-          "type": "integer"
-        },
-        "retired": {
-          "type": "boolean"
-        },
-        "species": {
-          "type": "string"
-        },
-        "tier": {
-          "type": "string"
-        },
-        "totalInteractions": {
-          "type": "integer"
-        },
-        "uri": {
-          "format": "at-uri",
-          "type": "string"
-        }
-      },
-      "required": [
-        "uri"
-      ],
-      "type": "object"
-    },
     "main": {
-      "description": "The at-uris of a player's pets, newest first, optionally filtered by state. Returns IDs only by default.",
+      "type": "query",
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
-            "cursor": {
-              "description": "Absent if there are no more results.",
-              "type": "string"
+            "pets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "at-uri"
+              },
+              "description": "Sorted list of pet AT URIs."
             },
             "error": {
+              "type": "string",
               "description": "The type of error encountered.",
               "knownValues": [
                 "bad-did",
@@ -57,64 +26,40 @@
                 "unknown-direction",
                 "bad-cursor",
                 "unavailable"
-              ],
-              "type": "string"
+              ]
+            },
+            "cursor": {
+              "type": "string",
+              "description": "Absent if there are no more results."
             },
             "message": {
               "type": "string"
             },
-            "pets": {
-              "description": "Sorted list of pet AT URIs.",
-              "items": {
-                "format": "at-uri",
-                "type": "string"
-              },
-              "type": "array"
-            },
             "records": {
-              "description": "Pet records (only present if `hydrate` is true).",
+              "type": "array",
               "items": {
                 "ref": "#hydratedPet",
                 "type": "ref"
               },
-              "type": "array"
+              "description": "Pet records (only present if `hydrate` is true)."
             }
-          },
-          "required": [],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
       "parameters": {
+        "type": "params",
+        "required": [
+          "did"
+        ],
         "properties": {
-          "cursor": {
-            "type": "string"
-          },
           "did": {
-            "description": "Ther owner for whom to retrieve pets.",
+            "type": "string",
             "format": "did",
-            "type": "string"
-          },
-          "direction": {
-            "default": "desc",
-            "description": "Whether to sort ascending or descending.",
-            "knownValues": [
-              "asc",
-              "desc"
-            ],
-            "type": "string"
-          },
-          "hydrate": {
-            "default": false,
-            "description": "Whether to return the pet's full record.",
-            "type": "boolean"
-          },
-          "limit": {
-            "default": 50,
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer"
+            "description": "Ther owner for whom to retrieve pets."
           },
           "sort": {
+            "type": "string",
             "default": "age",
             "knownValues": [
               "rarity",
@@ -122,30 +67,85 @@
               "price",
               "age",
               "attention"
-            ],
-            "type": "string"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
           },
           "state": {
-            "description": "Filter on state.",
+            "type": "array",
             "items": {
+              "type": "string",
               "knownValues": [
                 "active",
                 "inactive",
                 "retired"
-              ],
-              "type": "string"
+              ]
             },
-            "type": "array"
+            "description": "Filter on state."
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "hydrate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to return the pet's full record."
+          },
+          "direction": {
+            "type": "string",
+            "default": "desc",
+            "description": "Whether to sort ascending or descending.",
+            "knownValues": [
+              "asc",
+              "desc"
+            ]
           }
-        },
-        "required": [
-          "did"
-        ],
-        "type": "params"
+        }
       },
-      "type": "query"
+      "description": "The at-uris of a player's pets, newest first, optionally filtered by state. Returns IDs only by default."
+    },
+    "hydratedPet": {
+      "type": "object",
+      "required": [
+        "uri"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string"
+        },
+        "price": {
+          "type": "integer"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "retired": {
+          "type": "boolean"
+        },
+        "species": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "totalInteractions": {
+          "type": "integer"
+        }
+      }
     }
   },
-  "id": "pet.trezy.getPets",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

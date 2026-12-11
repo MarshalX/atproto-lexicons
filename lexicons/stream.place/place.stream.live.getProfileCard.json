@@ -1,33 +1,31 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.getProfileCard",
   "defs": {
     "main": {
-      "description": "Get an OG image associated with a given account.",
+      "type": "query",
       "errors": [
         {
-          "description": null,
           "name": "RepoNotFound"
         }
       ],
       "output": {
-        "encoding": "*/*",
-        "schema": null
+        "encoding": "*/*"
       },
       "parameters": {
-        "properties": {
-          "id": {
-            "description": "The DID or handle of the account.",
-            "type": "string"
-          }
-        },
+        "type": "params",
         "required": [
           "id"
         ],
-        "type": "params"
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The DID or handle of the account."
+          }
+        }
       },
-      "type": "query"
+      "description": "Get an OG image associated with a given account."
     }
   },
-  "id": "place.stream.live.getProfileCard",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

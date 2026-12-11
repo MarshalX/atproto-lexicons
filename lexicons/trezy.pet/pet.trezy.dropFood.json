@@ -1,37 +1,39 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.dropFood",
   "defs": {
     "main": {
-      "description": "Put one morsel on the ground. Writes to the caller's terrarium space; the space is created lazily by the first drop, so a player who never feeds anything never gets one.",
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "food": {
-              "description": "The id of a published pet.trezy.food.",
-              "type": "string"
-            },
-            "x": {
-              "description": "Horizontal position in scaled world px.",
-              "type": "integer"
-            }
-          },
+          "type": "object",
           "required": [
             "food",
             "x"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "x": {
+              "type": "integer",
+              "description": "Horizontal position in scaled world px."
+            },
+            "food": {
+              "type": "string",
+              "description": "The id of a published pet.trezy.food."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
-            "droppedAt": {
-              "format": "datetime",
-              "type": "string"
+            "rkey": {
+              "type": "string",
+              "description": "The morsel's key in the space. What the client passes back as createInteraction's `drop` when a pet eats it."
             },
             "error": {
+              "type": "string",
               "description": "Present instead of rkey/droppedAt when the drop was refused for an expected reason. A stable machine code the client branches on — add codes, never rename them.",
               "knownValues": [
                 "not-authenticated",
@@ -39,25 +41,23 @@
                 "bad-position",
                 "terrarium-full",
                 "save-failed"
-              ],
-              "type": "string"
+              ]
             },
             "message": {
-              "description": "A sentence to show the player, accompanying `error`. Free to reword; do not branch on it.",
-              "type": "string"
+              "type": "string",
+              "description": "A sentence to show the player, accompanying `error`. Free to reword; do not branch on it."
             },
-            "rkey": {
-              "description": "The morsel's key in the space. What the client passes back as createInteraction's `drop` when a pet eats it.",
-              "type": "string"
+            "droppedAt": {
+              "type": "string",
+              "format": "datetime"
             }
-          },
-          "required": [],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
-      "type": "procedure"
+      "description": "Put one morsel on the ground. Writes to the caller's terrarium space; the space is created lazily by the first drop, so a player who never feeds anything never gets one."
     }
   },
-  "id": "pet.trezy.dropFood",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

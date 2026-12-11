@@ -1,29 +1,46 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.getLeaderboard",
   "defs": {
-    "entry": {
-      "properties": {
-        "did": {
-          "format": "did",
-          "type": "string"
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "entries"
+          ],
+          "properties": {
+            "cursor": {
+              "type": "string"
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "ref": "#entry",
+                "type": "ref"
+              }
+            }
+          }
         },
-        "level": {
-          "type": "integer"
-        },
-        "name": {
-          "type": "string"
-        },
-        "pet": {
-          "format": "at-uri",
-          "type": "string"
-        },
-        "score": {
-          "type": "integer"
-        },
-        "species": {
-          "type": "string"
-        }
+        "encoding": "application/json"
       },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 25,
+            "maximum": 50,
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
       "required": [
         "did",
         "pet",
@@ -32,47 +49,30 @@
         "score",
         "level"
       ],
-      "type": "object"
-    },
-    "main": {
-      "output": {
-        "encoding": "application/json",
-        "schema": {
-          "properties": {
-            "cursor": {
-              "type": "string"
-            },
-            "entries": {
-              "items": {
-                "ref": "#entry",
-                "type": "ref"
-              },
-              "type": "array"
-            }
-          },
-          "required": [
-            "entries"
-          ],
-          "type": "object"
-        }
-      },
-      "parameters": {
-        "properties": {
-          "cursor": {
-            "type": "string"
-          },
-          "limit": {
-            "default": 25,
-            "maximum": 50,
-            "minimum": 1,
-            "type": "integer"
-          }
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
         },
-        "type": "params"
-      },
-      "type": "query"
+        "pet": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "name": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "species": {
+          "type": "string"
+        }
+      }
     }
   },
-  "id": "pet.trezy.getLeaderboard",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

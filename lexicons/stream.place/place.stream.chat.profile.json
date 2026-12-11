@@ -1,108 +1,109 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.chat.profile",
   "defs": {
-    "badgeSelections": {
-      "description": "Selected badges for display in chat, organized by slot.",
-      "properties": {
-        "global": {
-          "description": "Selected globally-issued badge (e.g. event badge).",
-          "ref": "com.atproto.repo.strongRef",
-          "type": "ref"
-        },
-        "streamer": {
-          "description": "Selected streamer-issued badges, one per streamer channel.",
-          "items": {
-            "ref": "#streamerBadgeSelection",
-            "type": "ref"
-          },
-          "maxLength": 20,
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "color": {
-      "description": "Customizations for the color of a user's name in chat",
-      "properties": {
-        "blue": {
-          "maximum": 255,
-          "minimum": 0,
-          "type": "integer"
-        },
-        "green": {
-          "maximum": 255,
-          "minimum": 0,
-          "type": "integer"
-        },
-        "red": {
-          "maximum": 255,
-          "minimum": 0,
-          "type": "integer"
-        }
-      },
-      "required": [
-        "red",
-        "green",
-        "blue"
-      ],
-      "type": "object"
-    },
     "main": {
-      "description": "Record containing customizations for a user's chat profile.",
       "key": "literal:self",
+      "type": "record",
       "record": {
+        "type": "object",
+        "required": [],
         "properties": {
-          "badges": {
-            "description": "Badge selections for display in chat.",
-            "ref": "#badgeSelections",
-            "type": "ref"
-          },
           "color": {
             "ref": "#color",
             "type": "ref"
           },
+          "badges": {
+            "ref": "#badgeSelections",
+            "type": "ref",
+            "description": "Badge selections for display in chat."
+          },
           "selfLabels": {
-            "description": "Self-applied labels for this profile, e.g. 'bot'.",
+            "type": "array",
             "items": {
               "ref": "#selfLabel",
               "type": "ref"
             },
             "maxLength": 10,
-            "type": "array"
+            "description": "Self-applied labels for this profile, e.g. 'bot'."
           }
-        },
-        "type": "object"
+        }
       },
-      "type": "record"
+      "description": "Record containing customizations for a user's chat profile."
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "properties": {
+        "red": {
+          "type": "integer",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "blue": {
+          "type": "integer",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "green": {
+          "type": "integer",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "description": "Customizations for the color of a user's name in chat"
     },
     "selfLabel": {
+      "type": "string",
       "description": "Label that a user can apply to their own profile.",
       "knownValues": [
         "bot"
-      ],
-      "type": "string"
+      ]
     },
-    "streamerBadgeSelection": {
-      "description": "A selected badge for a specific streamer's channel.",
+    "badgeSelections": {
+      "type": "object",
       "properties": {
-        "badge": {
-          "description": "Strong reference to the selected place.stream.badge.issuance record.",
+        "global": {
           "ref": "com.atproto.repo.strongRef",
-          "type": "ref"
+          "type": "ref",
+          "description": "Selected globally-issued badge (e.g. event badge)."
         },
         "streamer": {
-          "description": "DID of the streamer whose channel this selection applies to.",
-          "format": "did",
-          "type": "string"
+          "type": "array",
+          "items": {
+            "ref": "#streamerBadgeSelection",
+            "type": "ref"
+          },
+          "maxLength": 20,
+          "description": "Selected streamer-issued badges, one per streamer channel."
         }
       },
+      "description": "Selected badges for display in chat, organized by slot."
+    },
+    "streamerBadgeSelection": {
+      "type": "object",
       "required": [
         "streamer",
         "badge"
       ],
-      "type": "object"
+      "properties": {
+        "badge": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref",
+          "description": "Strong reference to the selected place.stream.badge.issuance record."
+        },
+        "streamer": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the streamer whose channel this selection applies to."
+        }
+      },
+      "description": "A selected badge for a specific streamer's channel."
     }
   },
-  "id": "place.stream.chat.profile",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

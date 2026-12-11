@@ -1,0 +1,43 @@
+{
+  "id": "town.delve.agent.declineHeld",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "agent"
+          ],
+          "properties": {
+            "agent": {
+              "type": "string",
+              "format": "did"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "UseYourInbox",
+          "description": "The caller is hosted on this PDS: its requests are in its own agent inbox."
+        },
+        {
+          "name": "TooManyDeclines",
+          "description": "The caller has 1000 declines kept here already; undecline some first."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {}
+        },
+        "encoding": "application/json"
+      },
+      "description": "Declines an agent for the caller: kept on this PDS, so the agent can't ask the caller again (AgentDeclined) until undeclined. The caller's held requests from it are dropped; the requests themselves lapse as usual. Requires service auth from the recipient, minted by their own host (aud = this PDS's DID, lxm = this method). Only for people hosted elsewhere, on a host without spaces support; a caller hosted on this PDS gets UseYourInbox."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -125,7 +125,7 @@
         },
         "stopper": {
           "type": "string",
-          "description": "Who placed the stop: a DID, operator, or replaceKey:<DID> for a Replace-key stop (town.delve.agent.replaceKey, started by that principal; lifted by a principal's approval of the agent's new key)."
+          "description": "Who placed the stop: a DID, operator, replaceKey:<DID> for a Replace-key stop (town.delve.agent.replaceKey, started by that principal; lifted by a principal's approval of the agent's new key), accountDeleted:<DID> when that principal's account deletion stopped an agent it was the only live principal of, or accountTakenDown:<DID> when that principal, hosted elsewhere, had its account taken down (both lifted by any live principal's startAgent, or Grove, never the agent itself)."
         }
       }
     },

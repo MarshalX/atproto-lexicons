@@ -1,75 +1,74 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.moderation.createPin",
   "defs": {
     "main": {
-      "description": "Pin a chat message on behalf of a streamer. Requires 'message.pin' permission. Creates a place.stream.chat.pinnedRecord in the streamer's repo, replacing any existing pin.",
-      "errors": [
-        {
-          "description": "The request lacks valid authentication credentials.",
-          "name": "Unauthorized"
-        },
-        {
-          "description": "The caller does not have permission to pin messages for this streamer.",
-          "name": "Forbidden"
-        },
-        {
-          "description": "The streamer's OAuth session could not be found or is invalid.",
-          "name": "SessionNotFound"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "expiresAt": {
-              "description": "Optional expiration time for this pin.",
-              "format": "datetime",
-              "type": "string"
-            },
-            "messageUri": {
-              "description": "The AT-URI of the chat message to pin.",
-              "format": "at-uri",
-              "type": "string"
-            },
-            "streamer": {
-              "description": "The DID of the streamer.",
-              "format": "did",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "streamer",
             "messageUri"
           ],
-          "type": "object"
-        }
-      },
-      "output": {
-        "encoding": "application/json",
-        "schema": {
           "properties": {
-            "cid": {
-              "description": "The CID of the created pinned record.",
-              "format": "cid",
-              "type": "string"
+            "streamer": {
+              "type": "string",
+              "format": "did",
+              "description": "The DID of the streamer."
             },
-            "uri": {
-              "description": "The AT-URI of the created pinned record.",
+            "expiresAt": {
+              "type": "string",
+              "format": "datetime",
+              "description": "Optional expiration time for this pin."
+            },
+            "messageUri": {
+              "type": "string",
               "format": "at-uri",
-              "type": "string"
+              "description": "The AT-URI of the chat message to pin."
             }
-          },
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The request lacks valid authentication credentials."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The caller does not have permission to pin messages for this streamer."
+        },
+        {
+          "name": "SessionNotFound",
+          "description": "The streamer's OAuth session could not be found or is invalid."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
           "required": [
             "uri",
             "cid"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "cid": {
+              "type": "string",
+              "format": "cid",
+              "description": "The CID of the created pinned record."
+            },
+            "uri": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "The AT-URI of the created pinned record."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Pin a chat message on behalf of a streamer. Requires 'message.pin' permission. Creates a place.stream.chat.pinnedRecord in the streamer's repo, replacing any existing pin."
     }
   },
-  "id": "place.stream.moderation.createPin",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

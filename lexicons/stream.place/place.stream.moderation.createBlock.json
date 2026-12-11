@@ -1,75 +1,74 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.moderation.createBlock",
   "defs": {
     "main": {
-      "description": "Create a block (ban) on behalf of a streamer. Requires 'ban' permission. Creates an app.bsky.graph.block record in the streamer's repository.",
-      "errors": [
-        {
-          "description": "The request lacks valid authentication credentials.",
-          "name": "Unauthorized"
-        },
-        {
-          "description": "The caller does not have permission to create blocks for this streamer.",
-          "name": "Forbidden"
-        },
-        {
-          "description": "The streamer's OAuth session could not be found or is invalid.",
-          "name": "SessionNotFound"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "reason": {
-              "description": "Optional reason for the block.",
-              "maxLength": 300,
-              "type": "string"
-            },
-            "streamer": {
-              "description": "The DID of the streamer whose chat this block applies to.",
-              "format": "did",
-              "type": "string"
-            },
-            "subject": {
-              "description": "The DID of the user being blocked from chat.",
-              "format": "did",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "streamer",
             "subject"
           ],
-          "type": "object"
-        }
-      },
-      "output": {
-        "encoding": "application/json",
-        "schema": {
           "properties": {
-            "cid": {
-              "description": "The CID of the created block record.",
-              "format": "cid",
-              "type": "string"
+            "reason": {
+              "type": "string",
+              "maxLength": 300,
+              "description": "Optional reason for the block."
             },
-            "uri": {
-              "description": "The AT-URI of the created block record.",
-              "format": "at-uri",
-              "type": "string"
+            "subject": {
+              "type": "string",
+              "format": "did",
+              "description": "The DID of the user being blocked from chat."
+            },
+            "streamer": {
+              "type": "string",
+              "format": "did",
+              "description": "The DID of the streamer whose chat this block applies to."
             }
-          },
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The request lacks valid authentication credentials."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The caller does not have permission to create blocks for this streamer."
+        },
+        {
+          "name": "SessionNotFound",
+          "description": "The streamer's OAuth session could not be found or is invalid."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
           "required": [
             "uri",
             "cid"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "cid": {
+              "type": "string",
+              "format": "cid",
+              "description": "The CID of the created block record."
+            },
+            "uri": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "The AT-URI of the created block record."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Create a block (ban) on behalf of a streamer. Requires 'ban' permission. Creates an app.bsky.graph.block record in the streamer's repository."
     }
   },
-  "id": "place.stream.moderation.createBlock",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

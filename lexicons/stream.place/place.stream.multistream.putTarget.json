@@ -1,0 +1,45 @@
+{
+  "id": "place.stream.multistream.putTarget",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "multistreamTarget"
+          ],
+          "properties": {
+            "rkey": {
+              "type": "string",
+              "format": "record-key",
+              "maxLength": 512,
+              "description": "The Record Key."
+            },
+            "multistreamTarget": {
+              "ref": "place.stream.multistream.target",
+              "type": "ref"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "InvalidTargetUrl",
+          "description": "The provided target URL is invalid or unreachable."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "place.stream.multistream.defs#targetView",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "description": "Update an existing target for rebroadcasting a Streamplace stream."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

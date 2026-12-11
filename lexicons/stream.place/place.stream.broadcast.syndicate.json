@@ -1,45 +1,44 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.broadcast.syndicate",
   "defs": {
     "main": {
-      "description": "Syndicate an account on this node: rebroadcast its livestreams and sync all of its data. Requires admin authorization.",
-      "errors": [
-        {
-          "description": "The authenticated DID is not an admin of this node",
-          "name": "Unauthorized"
-        },
-        {
-          "description": "The account could not be resolved",
-          "name": "RepoNotFound"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "repo": {
-              "description": "Handle or DID of the account to syndicate.",
-              "format": "at-identifier",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "repo"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "repo": {
+              "type": "string",
+              "format": "at-identifier",
+              "description": "Handle or DID of the account to syndicate."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The authenticated DID is not an admin of this node"
+        },
+        {
+          "name": "RepoNotFound",
+          "description": "The account could not be resolved"
+        }
+      ],
       "output": {
-        "encoding": "application/json",
         "schema": {
           "ref": "place.stream.broadcast.defs#syndicationState",
           "type": "ref"
-        }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Syndicate an account on this node: rebroadcast its livestreams and sync all of its data. Requires admin authorization."
     }
   },
-  "id": "place.stream.broadcast.syndicate",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

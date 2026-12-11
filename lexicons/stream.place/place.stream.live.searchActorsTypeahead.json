@@ -1,63 +1,63 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.searchActorsTypeahead",
   "defs": {
-    "actor": {
-      "properties": {
-        "did": {
-          "description": "The actor's DID",
-          "format": "did",
-          "type": "string"
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "actors"
+          ],
+          "properties": {
+            "actors": {
+              "type": "array",
+              "items": {
+                "ref": "#actor",
+                "type": "ref"
+              }
+            }
+          }
         },
-        "handle": {
-          "description": "The actor's handle",
-          "format": "handle",
-          "type": "string"
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search query prefix; not a full query string."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1
+          }
         }
       },
+      "description": "Find actor suggestions for a prefix search term. Expected use is for auto-completion during text field entry."
+    },
+    "actor": {
+      "type": "object",
       "required": [
         "did",
         "handle"
       ],
-      "type": "object"
-    },
-    "main": {
-      "description": "Find actor suggestions for a prefix search term. Expected use is for auto-completion during text field entry.",
-      "output": {
-        "encoding": "application/json",
-        "schema": {
-          "properties": {
-            "actors": {
-              "items": {
-                "ref": "#actor",
-                "type": "ref"
-              },
-              "type": "array"
-            }
-          },
-          "required": [
-            "actors"
-          ],
-          "type": "object"
-        }
-      },
-      "parameters": {
-        "properties": {
-          "limit": {
-            "default": 10,
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "q": {
-            "description": "Search query prefix; not a full query string.",
-            "type": "string"
-          }
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did",
+          "description": "The actor's DID"
         },
-        "type": "params"
-      },
-      "type": "query"
+        "handle": {
+          "type": "string",
+          "format": "handle",
+          "description": "The actor's handle"
+        }
+      }
     }
   },
-  "id": "place.stream.live.searchActorsTypeahead",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

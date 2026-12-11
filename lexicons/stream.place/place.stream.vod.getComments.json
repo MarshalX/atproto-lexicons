@@ -1,0 +1,56 @@
+{
+  "id": "place.stream.vod.getComments",
+  "defs": {
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "comments"
+          ],
+          "properties": {
+            "cursor": {
+              "type": "string"
+            },
+            "comments": {
+              "type": "array",
+              "items": {
+                "ref": "place.stream.vod.defs#commentView",
+                "type": "ref"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "video"
+        ],
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "description": "Maximum number of comments to return."
+          },
+          "video": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the place.stream.video record."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Optional pagination cursor."
+          }
+        }
+      },
+      "description": "Get comments for a place.stream.video record."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

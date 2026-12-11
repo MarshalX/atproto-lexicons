@@ -1,0 +1,36 @@
+{
+  "id": "place.stream.ingest.getIngestUrls",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "ingests"
+          ],
+          "properties": {
+            "ingests": {
+              "type": "array",
+              "items": {
+                "refs": [
+                  "place.stream.ingest.defs#ingest"
+                ],
+                "type": "union"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {}
+      },
+      "description": "Get ingest URLs for a Streamplace station."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

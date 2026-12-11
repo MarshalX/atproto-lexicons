@@ -1,0 +1,44 @@
+{
+  "id": "place.stream.vod.getDraft",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "NotFound",
+          "description": "No draft exists with the given URI for the authenticated user."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "draft"
+          ],
+          "properties": {
+            "draft": {
+              "ref": "place.stream.vod.draftDefs#draftView",
+              "type": "ref"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "uri"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "The ats:// URI of the draft record."
+          }
+        }
+      },
+      "description": "Get a single draft VOD by its ats:// URI. Only accessible by the draft's author."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

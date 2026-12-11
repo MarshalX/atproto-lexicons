@@ -52,6 +52,7 @@
             "town.delve.graph.getSuggestedFollowsByActor",
             "town.delve.graph.searchStarterPacks",
             "town.delve.graph.searchStarterPacksV2",
+            "town.delve.group.searchGroups",
             "town.delve.labeler.getServices",
             "town.delve.notification.getGroupNotificationPrefs",
             "town.delve.notification.getPreferences",

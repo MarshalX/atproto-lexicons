@@ -1,70 +1,69 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.moderation.createVodGate",
   "defs": {
     "main": {
-      "description": "Create a gate (hide VOD comment) on behalf of a streamer. Requires 'vod.comment.hide' permission. Creates a place.stream.vod.gate record in the streamer's repository.",
-      "errors": [
-        {
-          "description": "The request lacks valid authentication credentials.",
-          "name": "Unauthorized"
-        },
-        {
-          "description": "The caller does not have permission to hide VOD comments for this streamer.",
-          "name": "Forbidden"
-        },
-        {
-          "description": "The streamer's OAuth session could not be found or is invalid.",
-          "name": "SessionNotFound"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "commentUri": {
-              "description": "The AT-URI of the VOD comment to hide.",
-              "format": "at-uri",
-              "type": "string"
-            },
-            "streamer": {
-              "description": "The DID of the streamer.",
-              "format": "did",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "streamer",
             "commentUri"
           ],
-          "type": "object"
-        }
-      },
-      "output": {
-        "encoding": "application/json",
-        "schema": {
           "properties": {
-            "cid": {
-              "description": "The CID of the created gate record.",
-              "format": "cid",
-              "type": "string"
+            "streamer": {
+              "type": "string",
+              "format": "did",
+              "description": "The DID of the streamer."
             },
-            "uri": {
-              "description": "The AT-URI of the created gate record.",
+            "commentUri": {
+              "type": "string",
               "format": "at-uri",
-              "type": "string"
+              "description": "The AT-URI of the VOD comment to hide."
             }
-          },
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The request lacks valid authentication credentials."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The caller does not have permission to hide VOD comments for this streamer."
+        },
+        {
+          "name": "SessionNotFound",
+          "description": "The streamer's OAuth session could not be found or is invalid."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
           "required": [
             "uri",
             "cid"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "cid": {
+              "type": "string",
+              "format": "cid",
+              "description": "The CID of the created gate record."
+            },
+            "uri": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "The AT-URI of the created gate record."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Create a gate (hide VOD comment) on behalf of a streamer. Requires 'vod.comment.hide' permission. Creates a place.stream.vod.gate record in the streamer's repository."
     }
   },
-  "id": "place.stream.moderation.createVodGate",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

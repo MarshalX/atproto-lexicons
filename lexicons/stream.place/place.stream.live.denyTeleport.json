@@ -1,53 +1,52 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.denyTeleport",
   "defs": {
     "main": {
-      "description": "Deny an incoming teleport request.",
-      "errors": [
-        {
-          "description": "The specified teleport was not found.",
-          "name": "TeleportNotFound"
-        },
-        {
-          "description": "The authenticated user is not the target of this teleport.",
-          "name": "Unauthorized"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "uri": {
-              "description": "The URI of the teleport record to deny.",
-              "format": "at-uri",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "uri"
           ],
-          "type": "object"
-        }
-      },
-      "output": {
-        "encoding": "application/json",
-        "schema": {
           "properties": {
-            "success": {
-              "description": "Whether the teleport was successfully denied.",
-              "type": "boolean"
+            "uri": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "The URI of the teleport record to deny."
             }
-          },
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "TeleportNotFound",
+          "description": "The specified teleport was not found."
+        },
+        {
+          "name": "Unauthorized",
+          "description": "The authenticated user is not the target of this teleport."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
           "required": [
             "success"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "success": {
+              "type": "boolean",
+              "description": "Whether the teleport was successfully denied."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Deny an incoming teleport request."
     }
   },
-  "id": "place.stream.live.denyTeleport",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

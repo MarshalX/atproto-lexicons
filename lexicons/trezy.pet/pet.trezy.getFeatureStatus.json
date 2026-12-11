@@ -1,87 +1,87 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.getFeatureStatus",
   "defs": {
-    "current": {
-      "properties": {
-        "pet": {
-          "format": "at-uri",
-          "type": "string"
-        },
-        "petName": {
-          "description": "Absent when the pet's name can't be read — its trezy_pet_pets row is missing or hasn't caught up with the feature record yet. Requiring it would fail response validation and turn a valid answer into a 500 on that lag.",
-          "type": "string"
-        },
-        "replied": {
-          "type": "boolean"
-        },
-        "week": {
-          "maxLength": 8,
-          "type": "string"
-        }
-      },
-      "required": [
-        "week",
-        "pet",
-        "replied"
-      ],
-      "type": "object"
-    },
     "main": {
-      "description": "The caller's own Pet of the Week state: consent, the account-wide interaction count, this week's pick and the last posted feature. ⚠ IT ONLY EVER DESCRIBES THE CALLER; there is no parameter that names anybody else.",
+      "type": "query",
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
-            "consenting": {
-              "type": "boolean"
+            "error": {
+              "type": "string",
+              "knownValues": [
+                "not-authenticated"
+              ]
             },
             "current": {
               "ref": "#current",
               "type": "ref"
             },
-            "error": {
-              "knownValues": [
-                "not-authenticated"
-              ],
+            "message": {
               "type": "string"
             },
-            "interactions": {
-              "description": "Account-wide, not per pet.",
-              "minimum": 0,
-              "type": "integer"
+            "consenting": {
+              "type": "boolean"
             },
             "lastPosted": {
               "ref": "#posted",
               "type": "ref"
             },
-            "message": {
-              "type": "string"
+            "interactions": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Account-wide, not per pet."
             }
-          },
-          "required": [],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
-      "type": "query"
+      "description": "The caller's own Pet of the Week state: consent, the account-wide interaction count, this week's pick and the last posted feature. ⚠ IT ONLY EVER DESCRIBES THE CALLER; there is no parameter that names anybody else."
     },
     "posted": {
-      "properties": {
-        "post": {
-          "format": "at-uri",
-          "type": "string"
-        },
-        "week": {
-          "maxLength": 8,
-          "type": "string"
-        }
-      },
+      "type": "object",
       "required": [
         "week",
         "post"
       ],
-      "type": "object"
+      "properties": {
+        "post": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "week": {
+          "type": "string",
+          "maxLength": 8
+        }
+      }
+    },
+    "current": {
+      "type": "object",
+      "required": [
+        "week",
+        "pet",
+        "replied"
+      ],
+      "properties": {
+        "pet": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "week": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "petName": {
+          "type": "string",
+          "description": "Absent when the pet's name can't be read — its trezy_pet_pets row is missing or hasn't caught up with the feature record yet. Requiring it would fail response validation and turn a valid answer into a 500 on that lag."
+        },
+        "replied": {
+          "type": "boolean"
+        }
+      }
     }
   },
-  "id": "pet.trezy.getFeatureStatus",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

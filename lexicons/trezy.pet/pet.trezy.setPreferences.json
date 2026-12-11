@@ -1,61 +1,63 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.setPreferences",
   "defs": {
     "main": {
-      "description": "Save a text style, either for the whole account or for one device. ⚠ `scope` IS REQUIRED AND HAS NO DEFAULT. Guessing it is the one mistake that cannot be undone by guessing again: silently defaulting to `account` changes the typeface on every device somebody owns when they meant to change one, and silently defaulting to `device` leaves them wondering why their laptop never followed. The client always knows which the player asked for, because the player was asked.",
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [
+            "scope"
+          ],
           "properties": {
-            "deviceId": {
-              "description": "Required for `device` scope; optional for `account`, where supplying it clears this device's override. Opaque — the client generates it and it must carry nothing about the device or the person.",
-              "maxLength": 64,
-              "type": "string"
-            },
-            "featureOffered": {
-              "description": "Account-scope only.",
-              "type": "boolean"
-            },
-            "fingerprint": {
-              "maxLength": 64,
-              "type": "string"
-            },
             "label": {
-              "maxLength": 60,
-              "type": "string"
+              "type": "string",
+              "maxLength": 60
             },
             "scope": {
+              "type": "string",
               "description": "`account` writes the account-wide default AND deletes this device's override, so the device the player is holding actually follows the choice they just made. `device` writes an override for `deviceId` alone and leaves the account default untouched.",
               "knownValues": [
                 "account",
                 "device"
-              ],
-              "type": "string"
+              ]
+            },
+            "deviceId": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "Required for `device` scope; optional for `account`, where supplying it clears this device's override. Opaque — the client generates it and it must carry nothing about the device or the person."
             },
             "typeMode": {
+              "type": "string",
               "knownValues": [
                 "pixel",
                 "softer",
                 "system"
-              ],
-              "type": "string"
+              ]
+            },
+            "fingerprint": {
+              "type": "string",
+              "maxLength": 64
             },
             "typeOffered": {
-              "description": "Account-scope only. Refused with `device`, because being told about pixel type is a fact about a person and storing it per-device would re-arm the notice on every new device.",
-              "type": "boolean"
+              "type": "boolean",
+              "description": "Account-scope only. Refused with `device`, because being told about pixel type is a fact about a person and storing it per-device would re-arm the notice on every new device."
+            },
+            "featureOffered": {
+              "type": "boolean",
+              "description": "Account-scope only."
             }
-          },
-          "required": [
-            "scope"
-          ],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
             "error": {
+              "type": "string",
               "description": "A stable machine code the client branches on — add codes, never rename them.",
               "knownValues": [
                 "not-authenticated",
@@ -65,39 +67,37 @@
                 "offered-is-account-scope",
                 "nothing-to-do",
                 "save-failed"
-              ],
-              "type": "string"
-            },
-            "featureOffered": {
-              "description": "Account-scope only.",
-              "type": "boolean"
+              ]
             },
             "message": {
               "type": "string"
             },
             "typeMode": {
+              "type": "string",
               "knownValues": [
                 "pixel",
                 "softer",
                 "system"
-              ],
-              "type": "string"
+              ]
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "datetime"
             },
             "typeOffered": {
               "type": "boolean"
             },
-            "updatedAt": {
-              "format": "datetime",
-              "type": "string"
+            "featureOffered": {
+              "type": "boolean",
+              "description": "Account-scope only."
             }
-          },
-          "required": [],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
-      "type": "procedure"
+      "description": "Save a text style, either for the whole account or for one device. ⚠ `scope` IS REQUIRED AND HAS NO DEFAULT. Guessing it is the one mistake that cannot be undone by guessing again: silently defaulting to `account` changes the typeface on every device somebody owns when they meant to change one, and silently defaulting to `device` leaves them wondering why their laptop never followed. The client always knows which the player asked for, because the player was asked."
     }
   },
-  "id": "pet.trezy.setPreferences",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

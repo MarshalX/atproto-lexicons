@@ -1,49 +1,49 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.getSegments",
   "defs": {
     "main": {
-      "description": "Get a list of livestream segments for a user",
+      "type": "query",
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
           "properties": {
             "segments": {
+              "type": "array",
               "items": {
                 "ref": "place.stream.segment#segmentView",
                 "type": "ref"
-              },
-              "type": "array"
+              }
             }
-          },
-          "type": "object"
-        }
-      },
-      "parameters": {
-        "properties": {
-          "before": {
-            "format": "datetime",
-            "type": "string"
-          },
-          "limit": {
-            "default": 50,
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "userDID": {
-            "description": "The DID of the potentially-following user",
-            "format": "did",
-            "type": "string"
           }
         },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
         "required": [
           "userDID"
         ],
-        "type": "params"
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          },
+          "before": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "userDID": {
+            "type": "string",
+            "format": "did",
+            "description": "The DID of the potentially-following user"
+          }
+        }
       },
-      "type": "query"
+      "description": "Get a list of livestream segments for a user"
     }
   },
-  "id": "place.stream.live.getSegments",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

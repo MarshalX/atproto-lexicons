@@ -1,0 +1,38 @@
+{
+  "id": "place.stream.ingest.audioRendition",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "codec",
+          "bitrate",
+          "createdAt"
+        ],
+        "properties": {
+          "codec": {
+            "type": "string",
+            "knownValues": [
+              "aac",
+              "opus"
+            ]
+          },
+          "bitrate": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Target bitrate, in kbps."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "An audio codec the streamer's encoder sends each of its audio tracks in (the full mix and any stems). A node keeps these locally (place.stream.local.putRecord)."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

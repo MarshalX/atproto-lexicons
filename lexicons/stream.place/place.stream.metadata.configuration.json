@@ -1,0 +1,29 @@
+{
+  "id": "place.stream.metadata.configuration",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "properties": {
+          "contentRights": {
+            "ref": "place.stream.metadata.contentRights",
+            "type": "ref"
+          },
+          "contentWarnings": {
+            "ref": "place.stream.metadata.contentWarnings",
+            "type": "ref"
+          },
+          "distributionPolicy": {
+            "ref": "place.stream.metadata.distributionPolicy",
+            "type": "ref"
+          }
+        }
+      },
+      "description": "Default metadata record for livestream including content warnings, rights, and distribution policy"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

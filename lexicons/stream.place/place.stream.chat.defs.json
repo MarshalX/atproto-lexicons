@@ -1,51 +1,8 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.chat.defs",
   "defs": {
     "messageView": {
-      "properties": {
-        "author": {
-          "ref": "app.bsky.actor.defs#profileViewBasic",
-          "type": "ref"
-        },
-        "badges": {
-          "description": "Up to 3 badge tokens to display with the message. First badge is server-controlled, remaining badges are user-settable. Tokens are looked up in badges.json for display info.",
-          "items": {
-            "ref": "place.stream.badge.defs#badgeView",
-            "type": "ref"
-          },
-          "maxLength": 3,
-          "type": "array"
-        },
-        "chatProfile": {
-          "ref": "place.stream.chat.profile",
-          "type": "ref"
-        },
-        "cid": {
-          "format": "cid",
-          "type": "string"
-        },
-        "deleted": {
-          "description": "If true, this message has been deleted or labeled and should be cleared from the cache",
-          "type": "boolean"
-        },
-        "indexedAt": {
-          "format": "datetime",
-          "type": "string"
-        },
-        "record": {
-          "type": "unknown"
-        },
-        "replyTo": {
-          "refs": [
-            "#messageView"
-          ],
-          "type": "union"
-        },
-        "uri": {
-          "format": "at-uri",
-          "type": "string"
-        }
-      },
+      "type": "object",
       "required": [
         "uri",
         "cid",
@@ -53,18 +10,71 @@
         "record",
         "indexedAt"
       ],
-      "type": "object"
-    },
-    "pinnedRecordView": {
-      "description": "View of a pinned chat record with hydrated message data.",
       "properties": {
         "cid": {
-          "format": "cid",
-          "type": "string"
+          "type": "string",
+          "format": "cid"
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "author": {
+          "ref": "app.bsky.actor.defs#profileViewBasic",
+          "type": "ref"
+        },
+        "badges": {
+          "type": "array",
+          "items": {
+            "ref": "place.stream.badge.defs#badgeView",
+            "type": "ref"
+          },
+          "maxLength": 3,
+          "description": "Up to 3 badge tokens to display with the message. First badge is server-controlled, remaining badges are user-settable. Tokens are looked up in badges.json for display info."
+        },
+        "record": {
+          "type": "unknown"
+        },
+        "deleted": {
+          "type": "boolean",
+          "description": "If true, this message has been deleted or labeled and should be cleared from the cache"
+        },
+        "replyTo": {
+          "refs": [
+            "#messageView"
+          ],
+          "type": "union"
         },
         "indexedAt": {
-          "format": "datetime",
-          "type": "string"
+          "type": "string",
+          "format": "datetime"
+        },
+        "chatProfile": {
+          "ref": "place.stream.chat.profile",
+          "type": "ref"
+        }
+      }
+    },
+    "pinnedRecordView": {
+      "type": "object",
+      "required": [
+        "uri",
+        "cid",
+        "record",
+        "indexedAt"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "record": {
+          "ref": "place.stream.chat.pinnedRecord",
+          "type": "ref"
         },
         "message": {
           "ref": "#messageView",
@@ -74,24 +84,14 @@
           "ref": "place.stream.chat.profile",
           "type": "ref"
         },
-        "record": {
-          "ref": "place.stream.chat.pinnedRecord",
-          "type": "ref"
-        },
-        "uri": {
-          "format": "at-uri",
-          "type": "string"
+        "indexedAt": {
+          "type": "string",
+          "format": "datetime"
         }
       },
-      "required": [
-        "uri",
-        "cid",
-        "record",
-        "indexedAt"
-      ],
-      "type": "object"
+      "description": "View of a pinned chat record with hydrated message data."
     }
   },
-  "id": "place.stream.chat.defs",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

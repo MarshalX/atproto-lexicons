@@ -70,6 +70,7 @@
             "town.delve.graph.unmuteActor",
             "town.delve.graph.unmuteActorList",
             "town.delve.graph.unmuteThread",
+            "town.delve.group.searchGroups",
             "town.delve.labeler.getServices",
             "town.delve.notification.getGroupNotificationPrefs",
             "town.delve.notification.getPreferences",

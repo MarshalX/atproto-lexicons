@@ -1,25 +1,25 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.chat.gate",
   "defs": {
     "main": {
-      "description": "Record defining a single gated chat message.",
       "key": "tid",
+      "type": "record",
       "record": {
-        "properties": {
-          "hiddenMessage": {
-            "description": "URI of the hidden chat message.",
-            "format": "at-uri",
-            "type": "string"
-          }
-        },
+        "type": "object",
         "required": [
           "hiddenMessage"
         ],
-        "type": "object"
+        "properties": {
+          "hiddenMessage": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "URI of the hidden chat message."
+          }
+        }
       },
-      "type": "record"
+      "description": "Record defining a single gated chat message."
     }
   },
-  "id": "place.stream.chat.gate",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

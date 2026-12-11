@@ -1,0 +1,25 @@
+{
+  "id": "place.stream.vod.gate",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "hiddenComment"
+        ],
+        "properties": {
+          "hiddenComment": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "URI of the hidden VOD comment."
+          }
+        }
+      },
+      "description": "Record defining a single gated VOD comment."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

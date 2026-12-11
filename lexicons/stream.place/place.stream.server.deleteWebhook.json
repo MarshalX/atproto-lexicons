@@ -1,52 +1,51 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.server.deleteWebhook",
   "defs": {
     "main": {
-      "description": "Delete an existing webhook.",
-      "errors": [
-        {
-          "description": "The specified webhook was not found.",
-          "name": "WebhookNotFound"
-        },
-        {
-          "description": "The authenticated user does not have access to this webhook.",
-          "name": "Unauthorized"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "id": {
-              "description": "The ID of the webhook to delete.",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "id"
           ],
-          "type": "object"
-        }
-      },
-      "output": {
-        "encoding": "application/json",
-        "schema": {
           "properties": {
-            "success": {
-              "description": "Whether the webhook was successfully deleted.",
-              "type": "boolean"
+            "id": {
+              "type": "string",
+              "description": "The ID of the webhook to delete."
             }
-          },
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "WebhookNotFound",
+          "description": "The specified webhook was not found."
+        },
+        {
+          "name": "Unauthorized",
+          "description": "The authenticated user does not have access to this webhook."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
           "required": [
             "success"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "success": {
+              "type": "boolean",
+              "description": "Whether the webhook was successfully deleted."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Delete an existing webhook."
     }
   },
-  "id": "place.stream.server.deleteWebhook",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

@@ -1,27 +1,25 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.server.deleteStorage",
   "defs": {
     "main": {
-      "description": "Delete S3 storage configuration.",
-      "input": null,
+      "type": "procedure",
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [
+            "success"
+          ],
           "properties": {
             "success": {
               "type": "boolean"
             }
-          },
-          "required": [
-            "success"
-          ],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Delete S3 storage configuration."
     }
   },
-  "id": "place.stream.server.deleteStorage",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

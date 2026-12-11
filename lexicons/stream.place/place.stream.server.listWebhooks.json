@@ -1,48 +1,40 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.server.listWebhooks",
   "defs": {
     "main": {
-      "description": "List webhooks for the authenticated user.",
+      "type": "query",
       "errors": [
         {
-          "description": "The provided cursor is invalid or expired.",
-          "name": "InvalidCursor"
+          "name": "InvalidCursor",
+          "description": "The provided cursor is invalid or expired."
         }
       ],
       "output": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "cursor": {
-              "description": "A cursor for pagination, if there are more results.",
-              "type": "string"
-            },
-            "webhooks": {
-              "items": {
-                "ref": "place.stream.server.defs#webhook",
-                "type": "ref"
-              },
-              "type": "array"
-            }
-          },
+          "type": "object",
           "required": [
             "webhooks"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "cursor": {
+              "type": "string",
+              "description": "A cursor for pagination, if there are more results."
+            },
+            "webhooks": {
+              "type": "array",
+              "items": {
+                "ref": "place.stream.server.defs#webhook",
+                "type": "ref"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
       },
       "parameters": {
+        "type": "params",
         "properties": {
-          "active": {
-            "description": "Filter webhooks by active status.",
-            "type": "boolean"
-          },
-          "cursor": {
-            "description": "An optional cursor for pagination.",
-            "type": "string"
-          },
           "event": {
-            "description": "Filter webhooks that handle this event type.",
             "enum": [
               "chat",
               "livestream",
@@ -50,21 +42,29 @@
               "mention",
               "stream.received"
             ],
-            "type": "string"
+            "type": "string",
+            "description": "Filter webhooks that handle this event type."
           },
           "limit": {
+            "type": "integer",
             "default": 50,
-            "description": "The number of webhooks to return.",
             "maximum": 100,
             "minimum": 1,
-            "type": "integer"
+            "description": "The number of webhooks to return."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Filter webhooks by active status."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "An optional cursor for pagination."
           }
-        },
-        "type": "params"
+        }
       },
-      "type": "query"
+      "description": "List webhooks for the authenticated user."
     }
   },
-  "id": "place.stream.server.listWebhooks",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

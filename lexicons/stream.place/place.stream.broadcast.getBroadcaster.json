@@ -1,49 +1,51 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.broadcast.getBroadcaster",
   "defs": {
     "main": {
-      "description": "Get information about a Streamplace broadcaster.",
+      "type": "query",
+      "errors": [],
       "output": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "admins": {
-              "description": "Array of DIDs authorized as admins",
-              "items": {
-                "format": "did",
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "broadcaster": {
-              "description": "DID of the Streamplace broadcaster to which this server belongs",
-              "format": "did",
-              "type": "string"
-            },
-            "moqURL": {
-              "description": "moqt:// URL of this server's Media over QUIC listener, which peers push streams to and pull them from; a certhash query parameter pins the server certificate (SHA-256, hex) when it is self-signed. Absent when the listener is off.",
-              "format": "uri",
-              "type": "string"
-            },
-            "server": {
-              "description": "DID of this particular Streamplace server",
-              "format": "did",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "broadcaster"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "admins": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "did"
+              },
+              "description": "Array of DIDs authorized as admins"
+            },
+            "moqURL": {
+              "type": "string",
+              "format": "uri",
+              "description": "moqt:// URL of this server's Media over QUIC listener, which peers push streams to and pull them from; a certhash query parameter pins the server certificate (SHA-256, hex) when it is self-signed. Absent when the listener is off."
+            },
+            "server": {
+              "type": "string",
+              "format": "did",
+              "description": "DID of this particular Streamplace server"
+            },
+            "broadcaster": {
+              "type": "string",
+              "format": "did",
+              "description": "DID of the Streamplace broadcaster to which this server belongs"
+            }
+          }
+        },
+        "encoding": "application/json"
       },
       "parameters": {
-        "properties": {},
-        "type": "params"
+        "type": "params",
+        "required": [],
+        "properties": {}
       },
-      "type": "query"
+      "description": "Get information about a Streamplace broadcaster."
     }
   },
-  "id": "place.stream.broadcast.getBroadcaster",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

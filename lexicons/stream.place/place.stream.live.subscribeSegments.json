@@ -1,8 +1,9 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.subscribeSegments",
   "defs": {
     "main": {
-      "description": "Subscribe to a stream's new segments as they come in!",
+      "type": "subscription",
+      "errors": [],
       "message": {
         "schema": {
           "refs": [
@@ -12,24 +13,24 @@
         }
       },
       "parameters": {
-        "properties": {
-          "streamer": {
-            "description": "The DID of the streamer to subscribe to",
-            "type": "string"
-          }
-        },
+        "type": "params",
         "required": [
           "streamer"
         ],
-        "type": "params"
+        "properties": {
+          "streamer": {
+            "type": "string",
+            "description": "The DID of the streamer to subscribe to"
+          }
+        }
       },
-      "type": "subscription"
+      "description": "Subscribe to a stream's new segments as they come in!"
     },
     "segment": {
-      "description": "MP4 file of a user's signed livestream segment",
-      "type": "bytes"
+      "type": "bytes",
+      "description": "MP4 file of a user's signed livestream segment"
     }
   },
-  "id": "place.stream.live.subscribeSegments",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

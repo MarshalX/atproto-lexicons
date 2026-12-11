@@ -1,60 +1,60 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.broadcast.defs",
   "defs": {
-    "broadcastOriginView": {
+    "syndicationState": {
+      "type": "object",
+      "required": [
+        "did",
+        "syncing",
+        "syndicated"
+      ],
       "properties": {
-        "author": {
-          "ref": "app.bsky.actor.defs#profileViewBasic",
-          "type": "ref"
+        "did": {
+          "type": "string",
+          "format": "did"
         },
-        "cid": {
-          "format": "cid",
-          "type": "string"
+        "handle": {
+          "type": "string",
+          "format": "handle"
         },
-        "record": {
-          "type": "unknown"
+        "syncing": {
+          "type": "boolean",
+          "description": "True when this node backfills the account's repo rather than only indexing its live firehose events."
         },
-        "uri": {
-          "format": "at-uri",
-          "type": "string"
+        "syndicated": {
+          "type": "boolean",
+          "description": "True when an admin has syndicated the account on this node."
         }
       },
+      "description": "Whether this node indexes an account, and whether an admin has syndicated it."
+    },
+    "broadcastOriginView": {
+      "type": "object",
       "required": [
         "uri",
         "cid",
         "author",
         "record"
       ],
-      "type": "object"
-    },
-    "syndicationState": {
-      "description": "Whether this node indexes an account, and whether an admin has syndicated it.",
       "properties": {
-        "did": {
-          "format": "did",
-          "type": "string"
+        "cid": {
+          "type": "string",
+          "format": "cid"
         },
-        "handle": {
-          "format": "handle",
-          "type": "string"
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
         },
-        "syncing": {
-          "description": "True when this node backfills the account's repo rather than only indexing its live firehose events.",
-          "type": "boolean"
+        "author": {
+          "ref": "app.bsky.actor.defs#profileViewBasic",
+          "type": "ref"
         },
-        "syndicated": {
-          "description": "True when an admin has syndicated the account on this node.",
-          "type": "boolean"
+        "record": {
+          "type": "unknown"
         }
-      },
-      "required": [
-        "did",
-        "syncing",
-        "syndicated"
-      ],
-      "type": "object"
+      }
     }
   },
-  "id": "place.stream.broadcast.defs",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

@@ -1,57 +1,57 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.broadcast.origin",
   "defs": {
     "main": {
-      "description": "Record indicating a livestream is published and available for replication at a given address. By convention, the record key is streamer::server",
       "key": "any",
+      "type": "record",
       "record": {
-        "properties": {
-          "broadcaster": {
-            "description": "did of the broadcaster that operates the server syndicating the livestream",
-            "format": "did",
-            "type": "string"
-          },
-          "irohTicket": {
-            "description": "Iroh ticket that can be used to access the livestream from the server",
-            "maxLength": 2048,
-            "type": "string"
-          },
-          "moqURL": {
-            "description": "moqt:// URL of the Media over QUIC endpoint serving the livestream's MUXL segments; a certhash query parameter pins the server certificate (SHA-256, hex) when it is self-signed",
-            "format": "uri",
-            "type": "string"
-          },
-          "server": {
-            "description": "did of the server that's currently rebroadcasting the livestream",
-            "format": "did",
-            "type": "string"
-          },
-          "streamer": {
-            "description": "DID of the streamer whose livestream is being published",
-            "format": "did",
-            "type": "string"
-          },
-          "updatedAt": {
-            "description": "Periodically updated timestamp when this origin last saw a livestream",
-            "format": "datetime",
-            "type": "string"
-          },
-          "websocketURL": {
-            "description": "URL of the websocket endpoint for the livestream",
-            "format": "uri",
-            "type": "string"
-          }
-        },
+        "type": "object",
         "required": [
           "streamer",
           "server",
           "updatedAt"
         ],
-        "type": "object"
+        "properties": {
+          "moqURL": {
+            "type": "string",
+            "format": "uri",
+            "description": "moqt:// URL of the Media over QUIC endpoint serving the livestream's MUXL segments; a certhash query parameter pins the server certificate (SHA-256, hex) when it is self-signed"
+          },
+          "server": {
+            "type": "string",
+            "format": "did",
+            "description": "did of the server that's currently rebroadcasting the livestream"
+          },
+          "streamer": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the streamer whose livestream is being published"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Periodically updated timestamp when this origin last saw a livestream"
+          },
+          "irohTicket": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Iroh ticket that can be used to access the livestream from the server"
+          },
+          "broadcaster": {
+            "type": "string",
+            "format": "did",
+            "description": "did of the broadcaster that operates the server syndicating the livestream"
+          },
+          "websocketURL": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the websocket endpoint for the livestream"
+          }
+        }
       },
-      "type": "record"
+      "description": "Record indicating a livestream is published and available for replication at a given address. By convention, the record key is streamer::server"
     }
   },
-  "id": "place.stream.broadcast.origin",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

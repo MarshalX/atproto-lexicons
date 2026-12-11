@@ -43,6 +43,11 @@
             "required": true,
             "description": "Weak reference to a `site.standard.publication` compatible record."
           },
+          "releaseProject": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Weak reference to the `software.release.project` this logue is the changelog of. Its records announce the project's versions (see `is.logue.record#releaseVersion`). The project should be published by the logue's owner."
+          },
           "coverImageAspectRatio": {
             "ref": "#aspectRatio",
             "type": "ref"

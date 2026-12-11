@@ -1,80 +1,79 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.moderation.updateLivestream",
   "defs": {
     "main": {
-      "description": "Update livestream metadata on behalf of a streamer. Requires 'livestream.manage' permission. Updates a place.stream.livestream record in the streamer's repository.",
-      "errors": [
-        {
-          "description": "The request lacks valid authentication credentials.",
-          "name": "Unauthorized"
-        },
-        {
-          "description": "The caller does not have permission to update livestream metadata for this streamer.",
-          "name": "Forbidden"
-        },
-        {
-          "description": "The streamer's OAuth session could not be found or is invalid.",
-          "name": "SessionNotFound"
-        },
-        {
-          "description": "The specified livestream record does not exist.",
-          "name": "RecordNotFound"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "livestreamUri": {
-              "description": "The AT-URI of the livestream record to update.",
-              "format": "at-uri",
-              "type": "string"
-            },
-            "streamer": {
-              "description": "The DID of the streamer.",
-              "format": "did",
-              "type": "string"
-            },
-            "title": {
-              "description": "New title for the livestream.",
-              "maxGraphemes": 140,
-              "maxLength": 1400,
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "streamer",
             "livestreamUri"
           ],
-          "type": "object"
-        }
-      },
-      "output": {
-        "encoding": "application/json",
-        "schema": {
           "properties": {
-            "cid": {
-              "description": "The CID of the updated livestream record.",
-              "format": "cid",
-              "type": "string"
+            "title": {
+              "type": "string",
+              "maxLength": 1400,
+              "description": "New title for the livestream.",
+              "maxGraphemes": 140
             },
-            "uri": {
-              "description": "The AT-URI of the updated livestream record.",
+            "streamer": {
+              "type": "string",
+              "format": "did",
+              "description": "The DID of the streamer."
+            },
+            "livestreamUri": {
+              "type": "string",
               "format": "at-uri",
-              "type": "string"
+              "description": "The AT-URI of the livestream record to update."
             }
-          },
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The request lacks valid authentication credentials."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The caller does not have permission to update livestream metadata for this streamer."
+        },
+        {
+          "name": "SessionNotFound",
+          "description": "The streamer's OAuth session could not be found or is invalid."
+        },
+        {
+          "name": "RecordNotFound",
+          "description": "The specified livestream record does not exist."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
           "required": [
             "uri",
             "cid"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "cid": {
+              "type": "string",
+              "format": "cid",
+              "description": "The CID of the updated livestream record."
+            },
+            "uri": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "The AT-URI of the updated livestream record."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Update livestream metadata on behalf of a streamer. Requires 'livestream.manage' permission. Updates a place.stream.livestream record in the streamer's repository."
     }
   },
-  "id": "place.stream.moderation.updateLivestream",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

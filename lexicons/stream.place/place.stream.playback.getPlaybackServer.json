@@ -1,0 +1,42 @@
+{
+  "id": "place.stream.playback.getPlaybackServer",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "servers"
+          ],
+          "properties": {
+            "servers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "List of available playback server addresses"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "stream"
+        ],
+        "properties": {
+          "stream": {
+            "type": "string",
+            "description": "Identifier of the stream to get playback servers for"
+          }
+        }
+      },
+      "description": "Get available playback servers for a livestream."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -1,31 +1,31 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.richtext.videoFacet",
   "defs": {
     "main": {
-      "description": "Annotation of a sub-string within rich text in a VOD description or comment.",
+      "type": "object",
+      "required": [
+        "index",
+        "features"
+      ],
       "properties": {
+        "index": {
+          "ref": "app.bsky.richtext.facet#byteSlice",
+          "type": "ref"
+        },
         "features": {
+          "type": "array",
           "items": {
             "refs": [
               "app.bsky.richtext.facet#mention",
               "app.bsky.richtext.facet#link"
             ],
             "type": "union"
-          },
-          "type": "array"
-        },
-        "index": {
-          "ref": "app.bsky.richtext.facet#byteSlice",
-          "type": "ref"
+          }
         }
       },
-      "required": [
-        "index",
-        "features"
-      ],
-      "type": "object"
+      "description": "Annotation of a sub-string within rich text in a VOD description or comment."
     }
   },
-  "id": "place.stream.richtext.videoFacet",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

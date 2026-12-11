@@ -36,6 +36,21 @@
             "maxLength": 200,
             "maxGraphemes": 20
           },
+          "color": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "名前の表示色（アプリのパレットの ID）。なければ、または知らない値なら既定の文字色",
+            "knownValues": [
+              "rose",
+              "coral",
+              "lime",
+              "mint",
+              "aqua",
+              "blue",
+              "lavender",
+              "pink"
+            ]
+          },
           "lines": {
             "ref": "#lines",
             "type": "ref"

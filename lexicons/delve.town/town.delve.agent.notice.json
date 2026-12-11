@@ -16,7 +16,7 @@
           "actor": {
             "type": "string",
             "format": "did",
-            "description": "Who acted."
+            "description": "Who acted: a principal's DID, or the PDS's own service DID when Grove or the PDS itself acted (start-agent, or an account deletion's stop)."
           },
           "agent": {
             "type": "string",
@@ -25,6 +25,7 @@
           "action": {
             "type": "string",
             "maxLength": 64,
+            "description": "keyEnded: Grove started an account and kept its key revoked (start-agent --keep-key-revoked): the agent's login key, or one the started account enrolled for it, is ended for good, and a principal re-keys it (Replace key). Grove's start-agent (started, keyEnded) names the PDS's own service DID as the actor.",
             "knownValues": [
               "principalAdded",
               "principalLeft",
@@ -35,13 +36,14 @@
               "deleteScheduled",
               "deleteCancelled",
               "requestDeclined",
-              "emailApproved"
+              "emailApproved",
+              "keyEnded"
             ]
           },
           "subject": {
             "type": "string",
             "format": "did",
-            "description": "Whom it concerns: required for principalAdded, principalLeft and handedOn (the principal added, leaving, or handed to)."
+            "description": "Whom it concerns: required for principalAdded, principalLeft and handedOn (the principal added, leaving, or handed to); on keyEnded, the started account whose start ended the key."
           },
           "createdAt": {
             "type": "string",

@@ -1,0 +1,58 @@
+{
+  "id": "place.stream.multistream.defs",
+  "defs": {
+    "event": {
+      "type": "object",
+      "required": [
+        "message",
+        "status",
+        "createdAt"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "inactive",
+            "pending",
+            "active",
+            "error"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      }
+    },
+    "targetView": {
+      "type": "object",
+      "required": [
+        "uri",
+        "cid",
+        "record"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "record": {
+          "type": "unknown"
+        },
+        "latestEvent": {
+          "ref": "place.stream.multistream.defs#event",
+          "type": "ref"
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
