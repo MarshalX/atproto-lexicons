@@ -391,11 +391,11 @@
     {
       "domain": "colibri.social",
       "status": "partial",
-      "lexicons": 238,
-      "generated": 230,
+      "lexicons": 239,
+      "generated": 231,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 40,
+        "record": 41,
         "query": 62,
         "procedure": 98,
         "subscription": 2
@@ -520,13 +520,13 @@
     {
       "domain": "delve.town",
       "status": "partial",
-      "lexicons": 214,
-      "generated": 211,
+      "lexicons": 221,
+      "generated": 218,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 23,
-        "query": 97,
-        "procedure": 60,
+        "query": 99,
+        "procedure": 64,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -673,12 +673,12 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 150,
-      "generated": 142,
+      "lexicons": 151,
+      "generated": 143,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 12,
-        "query": 81,
+        "query": 82,
         "procedure": 38,
         "subscription": 0
       },
@@ -1406,21 +1406,20 @@
     {
       "domain": "stream.place",
       "status": "partial",
-      "lexicons": 58,
-      "generated": 53,
-      "provided_by_sdk": 5,
+      "lexicons": 128,
+      "generated": 121,
+      "provided_by_sdk": 6,
       "kinds": {
-        "record": 17,
-        "query": 14,
-        "procedure": 18,
+        "record": 31,
+        "query": 42,
+        "procedure": 36,
         "subscription": 1
       },
-      "skipped_lexicons": [],
+      "skipped_lexicons": [
+        "place.stream.space.personal"
+      ],
       "skipped_methods": [],
-      "weakened_lexicons": [
-        "place.stream.segment",
-        "place.stream.video"
-      ]
+      "weakened_lexicons": []
     },
     {
       "domain": "substratum.cloud",
@@ -1441,11 +1440,11 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 147,
-      "generated": 144,
+      "lexicons": 148,
+      "generated": 145,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 34,
+        "record": 35,
         "query": 60,
         "procedure": 47,
         "subscription": 0
@@ -1823,6 +1822,7 @@
     "Skipped nl.agroconnect.codelist.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped nl.agroconnect.ecrop.farm.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped nl.agroconnect.ecrop.footprint.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
+    "Skipped place.stream.space.personal.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped place.wisp.fs.json: defs.main.record.key: Field required",
     "Skipped place.wisp.subfs.json: defs.main.record.key: Field required",
     "Skipped rsvp.atmo.dev.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
@@ -1941,13 +1941,6 @@
     "Unresolved reference 'network.attested.signature#signatures' in com.publicdomainrelay.temp.market.receipts.free: 'network.attested.signature' (model 'Signatures') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
     "Unresolved reference 'network.attested.signature#signatures' in com.publicdomainrelay.temp.market.receipts.x402: 'network.attested.signature' (model 'Signatures') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
     "Unresolved reference 'network.attested.signature#signatures' in com.publicdomainrelay.temp.market.rfp: 'network.attested.signature' (model 'Signatures') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
-    "Unresolved reference 'place.stream.metadata.contentRights' in place.stream.segment: 'place.stream.metadata.contentRights' (model 'Main') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
-    "Unresolved reference 'place.stream.metadata.contentWarnings' in place.stream.segment: 'place.stream.metadata.contentWarnings' (model 'Main') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
-    "Unresolved reference 'place.stream.metadata.distributionPolicy' in place.stream.segment: 'place.stream.metadata.distributionPolicy' (model 'Main') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
-    "Unresolved reference 'place.stream.media.defs#sourceTracks' in place.stream.video: 'place.stream.media.defs' (model 'SourceTracks') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
-    "Unresolved reference 'place.stream.media.defs#sourceClip' in place.stream.video: 'place.stream.media.defs' (model 'SourceClip') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
-    "Unresolved reference 'place.stream.metadata.contentRights' in place.stream.video: 'place.stream.metadata.contentRights' (model 'Main') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
-    "Unresolved reference 'place.stream.metadata.contentWarnings' in place.stream.video: 'place.stream.metadata.contentWarnings' (model 'Main') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
     "Unresolved reference 'lex:social.colibri.actor.profile#theme' in social.colibri.actor.profile: 'lex:social.colibri.actor.profile#theme' is not a reference.",
     "Unresolved reference 'lex:social.colibri.richtext.facet' in social.colibri.message: 'lex:social.colibri.richtext.facet' is not a reference.",
     "Unresolved reference 'lex:social.colibri.message#attachment' in social.colibri.message: 'lex:social.colibri.message#attachment' is not a reference.",

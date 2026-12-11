@@ -53,6 +53,10 @@
           "description": "A join request for an agent that already has a principal."
         },
         {
+          "name": "TooManyPrincipals",
+          "description": "addPrincipal approval: the agent has the most live principals it may have (5) already; one must be removed first."
+        },
+        {
           "name": "NotAPrincipal",
           "description": "The caller approves with candidate but is not a principal of the agent, or above one in its chain, by live pairs."
         },
@@ -123,6 +127,10 @@
         {
           "name": "FingerprintMismatch",
           "description": "The fingerprint typed isn't the key code of the held key (kind key) or of the join's key (a join, when sent). Nothing changes."
+        },
+        {
+          "name": "InboxHostUnsupported",
+          "description": "HTTP 502. addPrincipal: every principal of the agent is hosted elsewhere, on a host without spaces support, so no approval request can reach them. Nothing was kept."
         }
       ],
       "output": {
@@ -138,6 +146,10 @@
                 "accepted",
                 "awaitingApproval"
               ]
+            },
+            "needsInvite": {
+              "type": "boolean",
+              "description": "The approver is hosted elsewhere and offered no Town invite (inviteCode): the approval stands, and the agent needs a Town invite before it can post."
             }
           }
         },

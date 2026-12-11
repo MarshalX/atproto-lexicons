@@ -629,6 +629,25 @@
           "type": "ref",
           "description": "Options for voice channels."
         },
+        "dateFormat": {
+          "type": "string",
+          "description": "How the app shows numeric dates. auto follows the region. Absent means auto.",
+          "knownValues": [
+            "auto",
+            "iso",
+            "dayFirst",
+            "monthFirst"
+          ]
+        },
+        "timeFormat": {
+          "type": "string",
+          "description": "How the app shows times. auto follows the device and its region. Absent means auto.",
+          "knownValues": [
+            "auto",
+            "12h",
+            "24h"
+          ]
+        },
         "experiments": {
           "type": "array",
           "items": {

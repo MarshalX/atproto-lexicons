@@ -1,0 +1,16 @@
+{
+  "id": "place.stream.space.personal",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "Streamplace private data",
+      "collections": [
+        "place.stream.multistream.target"
+      ],
+      "description": "Private Streamplace records stored on the user's PDS."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

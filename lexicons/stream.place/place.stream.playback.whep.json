@@ -1,0 +1,48 @@
+{
+  "id": "place.stream.playback.whep",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "encoding": "*/*"
+      },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "This user may not play this stream."
+        },
+        {
+          "name": "PlaybackStartedElsewhere",
+          "description": "A pre-live stream plays to one owner session at a time, and a newer one has taken over; mint a new session to play here again."
+        }
+      ],
+      "output": {
+        "encoding": "*/*"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "streamer",
+          "rendition"
+        ],
+        "properties": {
+          "sid": {
+            "type": "string",
+            "description": "The streamer's own playback session (getPlaybackSession), which opens their pre-live stream."
+          },
+          "streamer": {
+            "type": "string",
+            "description": "The DID of the streamer to play."
+          },
+          "rendition": {
+            "type": "string",
+            "description": "The rendition of the stream to play."
+          }
+        }
+      },
+      "description": "Play a stream over WebRTC using WHEP."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

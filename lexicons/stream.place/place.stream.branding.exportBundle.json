@@ -1,0 +1,30 @@
+{
+  "id": "place.stream.branding.exportBundle",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The caller is not an admin."
+        }
+      ],
+      "output": {
+        "encoding": "application/zip"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "broadcaster": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the broadcaster. Defaults to this node's."
+          }
+        }
+      },
+      "description": "Download the node's branding as a bundle: a zip with branding.yaml (every set key; image keys name files in the zip) plus the image files. Re-import it on another node with place.stream.branding.importBundle. Requires admin authorization."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

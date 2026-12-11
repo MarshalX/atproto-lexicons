@@ -1,36 +1,36 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.recommendations",
   "defs": {
     "main": {
-      "description": "A list of recommended streamers, in order of preference",
       "key": "literal:self",
+      "type": "record",
       "record": {
-        "properties": {
-          "createdAt": {
-            "description": "Client-declared timestamp when this list was created.",
-            "format": "datetime",
-            "type": "string"
-          },
-          "streamers": {
-            "description": "Ordered list of recommended streamer DIDs",
-            "items": {
-              "format": "did",
-              "type": "string"
-            },
-            "maxLength": 8,
-            "minLength": 0,
-            "type": "array"
-          }
-        },
+        "type": "object",
         "required": [
           "streamers",
           "createdAt"
         ],
-        "type": "object"
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this list was created."
+          },
+          "streamers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "did"
+            },
+            "maxLength": 8,
+            "minLength": 0,
+            "description": "Ordered list of recommended streamer DIDs"
+          }
+        }
       },
-      "type": "record"
+      "description": "A list of recommended streamers, in order of preference"
     }
   },
-  "id": "place.stream.live.recommendations",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

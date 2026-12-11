@@ -1,0 +1,35 @@
+{
+  "id": "place.stream.multistream.deleteTarget",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "rkey"
+          ],
+          "properties": {
+            "rkey": {
+              "type": "string",
+              "format": "record-key",
+              "description": "The Record Key of the target to delete."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [],
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {}
+        },
+        "encoding": "application/json"
+      },
+      "description": "Delete a target for rebroadcasting a Streamplace stream."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

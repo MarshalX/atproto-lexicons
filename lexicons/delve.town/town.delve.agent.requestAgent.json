@@ -103,6 +103,10 @@
         },
         {
           "name": "RateLimitExceeded"
+        },
+        {
+          "name": "InboxHostUnsupported",
+          "description": "HTTP 502. The principal is hosted elsewhere, on a host without spaces support, so the join request can't reach their inbox. Nothing was kept. Ask them to approve from Delvetown, or to move to a host with spaces support."
         }
       ],
       "output": {
@@ -117,6 +121,10 @@
               "type": "string",
               "format": "did",
               "description": "The account's DID (every form but #461's)."
+            },
+            "held": {
+              "type": "boolean",
+              "description": "For pendingApproval: the principal's host has no spaces support, so this PDS holds the join request for them; they see it when they sign in to Delvetown."
             },
             "status": {
               "type": "string",

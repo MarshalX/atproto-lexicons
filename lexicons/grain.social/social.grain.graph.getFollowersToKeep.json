@@ -1,0 +1,60 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "follower": {
+      "description": "A follower to keep in a private account's space.",
+      "properties": {
+        "did": {
+          "format": "did",
+          "type": "string"
+        }
+      },
+      "required": [
+        "did"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "The viewer's followers its social.grain.actor.private space's member list does not name, each once, ordered by DID: those going private puts in that space, reading and writing, so that the account keeps them. Those Grain shows, neither blocking the viewer, and none the viewer denied or removed since they followed. Answers whether the account is public or private, and before it has a space. Requires auth, as the account followed.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "cursor": {
+              "type": "string"
+            },
+            "items": {
+              "items": {
+                "ref": "#follower",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "maxLength": 512,
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.graph.getFollowersToKeep",
+  "lexicon": 1
+}

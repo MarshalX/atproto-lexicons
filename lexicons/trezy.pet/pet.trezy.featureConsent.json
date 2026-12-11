@@ -1,24 +1,24 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.featureConsent",
   "defs": {
     "main": {
-      "description": "This keeper is happy for their pets to be Pet of the Week on Bluesky, with an @mention. The record existing is the yes; deleting it is the no. ⚠ PUBLIC ON PURPOSE, unlike pet.trezy.preferences: the weekly pick has to read it and cannot read a permissioned space, and agreeing to be posted about in public says nothing private. Not signed: forging your own consent is consenting, and a copy in anybody else's repo is never read.",
       "key": "literal:self",
+      "type": "record",
       "record": {
-        "properties": {
-          "createdAt": {
-            "format": "datetime",
-            "type": "string"
-          }
-        },
+        "type": "object",
         "required": [
           "createdAt"
         ],
-        "type": "object"
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
       },
-      "type": "record"
+      "description": "This keeper is happy for their pets to be Pet of the Week on Bluesky, with an @mention. The record existing is the yes; deleting it is the no. ⚠ PUBLIC ON PURPOSE, unlike pet.trezy.preferences: the weekly pick has to read it and cannot read a permissioned space, and agreeing to be posted about in public says nothing private. Not signed: forging your own consent is consenting, and a copy in anybody else's repo is never read."
     }
   },
-  "id": "pet.trezy.featureConsent",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

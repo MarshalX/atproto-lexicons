@@ -1,0 +1,54 @@
+{
+  "id": "town.delve.group.searchGroups",
+  "defs": {
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "groups"
+          ],
+          "properties": {
+            "cursor": {
+              "type": "string"
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "ref": "town.delve.group.defs#groupView",
+                "type": "ref"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "q"
+        ],
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "limit": {
+            "type": "integer",
+            "default": 25,
+            "maximum": 100,
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Find groups anyone may join or ask to join, by display name or handle (case-insensitive substring). Only groups whose public meta space currently gives an open or approval join policy are returned. Does not require auth."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

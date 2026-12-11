@@ -1,67 +1,67 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.chat.message",
   "defs": {
     "main": {
-      "description": "Record containing a Streamplace chat message.",
       "key": "tid",
+      "type": "record",
       "record": {
-        "properties": {
-          "createdAt": {
-            "description": "Client-declared timestamp when this message was originally created.",
-            "format": "datetime",
-            "type": "string"
-          },
-          "facets": {
-            "description": "Annotations of text (mentions, URLs, etc)",
-            "items": {
-              "ref": "place.stream.richtext.facet",
-              "type": "ref"
-            },
-            "type": "array"
-          },
-          "reply": {
-            "ref": "#replyRef",
-            "type": "ref"
-          },
-          "streamer": {
-            "description": "The DID of the streamer whose chat this is.",
-            "format": "did",
-            "type": "string"
-          },
-          "text": {
-            "description": "The primary message content. May be an empty string, if there are embeds.",
-            "maxGraphemes": 300,
-            "maxLength": 3000,
-            "type": "string"
-          }
-        },
+        "type": "object",
         "required": [
           "text",
           "createdAt",
           "streamer"
         ],
-        "type": "object"
-      },
-      "type": "record"
-    },
-    "replyRef": {
-      "properties": {
-        "parent": {
-          "ref": "com.atproto.repo.strongRef",
-          "type": "ref"
-        },
-        "root": {
-          "ref": "com.atproto.repo.strongRef",
-          "type": "ref"
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 3000,
+            "description": "The primary message content. May be an empty string, if there are embeds.",
+            "maxGraphemes": 300
+          },
+          "reply": {
+            "ref": "#replyRef",
+            "type": "ref"
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "ref": "place.stream.richtext.facet",
+              "type": "ref"
+            },
+            "description": "Annotations of text (mentions, URLs, etc)"
+          },
+          "streamer": {
+            "type": "string",
+            "format": "did",
+            "description": "The DID of the streamer whose chat this is."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared timestamp when this message was originally created."
+          }
         }
       },
+      "description": "Record containing a Streamplace chat message."
+    },
+    "replyRef": {
+      "type": "object",
       "required": [
         "root",
         "parent"
       ],
-      "type": "object"
+      "properties": {
+        "root": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref"
+        },
+        "parent": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref"
+        }
+      }
     }
   },
-  "id": "place.stream.chat.message",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

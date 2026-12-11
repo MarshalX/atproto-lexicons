@@ -1,42 +1,42 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.activity",
   "defs": {
     "main": {
       "key": "tid",
+      "type": "record",
       "record": {
-        "properties": {
-          "createdAt": {
-            "format": "datetime",
-            "type": "string"
-          },
-          "pet": {
-            "format": "at-uri",
-            "type": "string"
-          },
-          "signatures": {
-            "items": {
-              "type": "unknown"
-            },
-            "type": "array"
-          },
-          "type": {
-            "knownValues": [
-              "feed",
-              "pet"
-            ],
-            "type": "string"
-          }
-        },
+        "type": "object",
         "required": [
           "type",
           "pet",
           "createdAt"
         ],
-        "type": "object"
-      },
-      "type": "record"
+        "properties": {
+          "pet": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "type": {
+            "type": "string",
+            "knownValues": [
+              "feed",
+              "pet"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "signatures": {
+            "type": "array",
+            "items": {
+              "type": "unknown"
+            }
+          }
+        }
+      }
     }
   },
-  "id": "pet.trezy.activity",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

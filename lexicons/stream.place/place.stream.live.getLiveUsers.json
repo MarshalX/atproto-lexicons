@@ -1,41 +1,41 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.getLiveUsers",
   "defs": {
     "main": {
-      "description": "Get a list of livestream segments for a user",
+      "type": "query",
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
           "properties": {
             "streams": {
+              "type": "array",
               "items": {
                 "ref": "place.stream.livestream#livestreamView",
                 "type": "ref"
-              },
-              "type": "array"
+              }
             }
-          },
-          "type": "object"
-        }
-      },
-      "parameters": {
-        "properties": {
-          "before": {
-            "format": "datetime",
-            "type": "string"
-          },
-          "limit": {
-            "default": 50,
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer"
           }
         },
-        "type": "params"
+        "encoding": "application/json"
       },
-      "type": "query"
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          },
+          "before": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "Get a list of livestream segments for a user"
     }
   },
-  "id": "place.stream.live.getLiveUsers",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

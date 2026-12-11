@@ -131,6 +131,12 @@
               "type": "ref"
             }
           },
+          "createdWith": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 512,
+            "description": "The app this record was created with, as the app's own https address and nothing after it, such as `https://example.com`. Written once, by the app that creates the record, and carried unchanged by every later save of it, by whichever app. Never copied into another record: a fork or a copy is a record of its own, and names the app that made it. A reader shows it as a fact about where the record began, not as who may open it, since any app may open any patch. Optional permanently: a patch that says nothing says nothing about where it began, which is every patch written before the field existed."
+          },
           "description": {
             "type": "string",
             "maxLength": 30000,

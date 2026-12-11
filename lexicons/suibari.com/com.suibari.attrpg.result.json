@@ -1,0 +1,75 @@
+{
+  "id": "com.suibari.attrpg.result",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "result",
+          "createdAt"
+        ],
+        "properties": {
+          "clear": {
+            "type": "array",
+            "items": {
+              "ref": "#member",
+              "type": "ref"
+            },
+            "maxLength": 8,
+            "description": "生還したときのパーティ（公開キャラだけ）。全滅したときは空"
+          },
+          "intro": {
+            "type": "string",
+            "maxLength": 600,
+            "description": "シナリオの導入の題名（日本語）",
+            "maxGraphemes": 60
+          },
+          "result": {
+            "type": "string",
+            "maxLength": 16,
+            "knownValues": [
+              "clear",
+              "gameover"
+            ]
+          },
+          "introId": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "シナリオの導入のカード ID（例: i01）。表示する言語の題名を引き直すのに使う"
+          },
+          "gameover": {
+            "type": "array",
+            "items": {
+              "ref": "#member",
+              "type": "ref"
+            },
+            "maxLength": 8,
+            "description": "全滅したときのパーティ（公開キャラだけ）。生還したときは空"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "member": {
+      "type": "object",
+      "required": [
+        "uri"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "com.suibari.attrpg.character のレコード"
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "あっとTRPG の冒険の結果。遊んだ人の PDS に 1 冒険 1 件残す。キャラごとの生還・全滅回数は、このレコードからの被リンク数で数える。"
+}

@@ -1,37 +1,37 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.moderation.defs",
   "defs": {
     "permissionView": {
-      "properties": {
-        "author": {
-          "description": "The streamer who granted these permissions",
-          "ref": "app.bsky.actor.defs#profileViewBasic",
-          "type": "ref"
-        },
-        "cid": {
-          "description": "Content identifier of the permission record",
-          "format": "cid",
-          "type": "string"
-        },
-        "record": {
-          "description": "The permission record itself",
-          "type": "unknown"
-        },
-        "uri": {
-          "description": "AT-URI of the permission record",
-          "format": "at-uri",
-          "type": "string"
-        }
-      },
+      "type": "object",
       "required": [
         "uri",
         "cid",
         "author",
         "record"
       ],
-      "type": "object"
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "Content identifier of the permission record"
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the permission record"
+        },
+        "author": {
+          "ref": "app.bsky.actor.defs#profileViewBasic",
+          "type": "ref",
+          "description": "The streamer who granted these permissions"
+        },
+        "record": {
+          "type": "unknown",
+          "description": "The permission record itself"
+        }
+      }
     }
   },
-  "id": "place.stream.moderation.defs",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

@@ -1,38 +1,38 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.featureReply",
   "defs": {
     "main": {
-      "description": "The featured keeper's answer for one week, keyed by that ISO week. Either a note to quote in the post (text, possibly empty) or decline: true for 'not this time'. Written only by pet.trezy.replyToFeature.",
       "key": "any",
+      "type": "record",
       "record": {
+        "type": "object",
+        "required": [
+          "feature",
+          "createdAt"
+        ],
         "properties": {
-          "createdAt": {
-            "format": "datetime",
-            "type": "string"
+          "text": {
+            "type": "string",
+            "maxLength": 1400,
+            "maxGraphemes": 140
           },
           "decline": {
             "type": "boolean"
           },
           "feature": {
-            "description": "The publisher's pet.trezy.feature record this answers.",
+            "type": "string",
             "format": "at-uri",
-            "type": "string"
+            "description": "The publisher's pet.trezy.feature record this answers."
           },
-          "text": {
-            "maxGraphemes": 140,
-            "maxLength": 1400,
-            "type": "string"
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
           }
-        },
-        "required": [
-          "feature",
-          "createdAt"
-        ],
-        "type": "object"
+        }
       },
-      "type": "record"
+      "description": "The featured keeper's answer for one week, keyed by that ISO week. Either a note to quote in the post (text, possibly empty) or decline: true for 'not this time'. Written only by pet.trezy.replyToFeature."
     }
   },
-  "id": "pet.trezy.featureReply",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

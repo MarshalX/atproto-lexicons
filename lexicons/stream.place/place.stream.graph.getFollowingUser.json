@@ -1,42 +1,43 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.graph.getFollowingUser",
   "defs": {
     "main": {
-      "description": "Get whether or not user A is following user B.",
+      "type": "query",
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
             "follow": {
               "ref": "com.atproto.repo.strongRef",
               "type": "ref"
             }
-          },
-          "type": "object"
-        }
-      },
-      "parameters": {
-        "properties": {
-          "subjectDID": {
-            "description": "The DID of the user potentially being followed",
-            "format": "did",
-            "type": "string"
-          },
-          "userDID": {
-            "description": "The DID of the potentially-following user",
-            "format": "did",
-            "type": "string"
           }
         },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
         "required": [
           "userDID",
           "subjectDID"
         ],
-        "type": "params"
+        "properties": {
+          "userDID": {
+            "type": "string",
+            "format": "did",
+            "description": "The DID of the potentially-following user"
+          },
+          "subjectDID": {
+            "type": "string",
+            "format": "did",
+            "description": "The DID of the user potentially being followed"
+          }
+        }
       },
-      "type": "query"
+      "description": "Get whether or not user A is following user B."
     }
   },
-  "id": "place.stream.graph.getFollowingUser",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

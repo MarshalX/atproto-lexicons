@@ -1,55 +1,54 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.moderation.deleteVodGate",
   "defs": {
     "main": {
-      "description": "Delete a gate (unhide VOD comment) on behalf of a streamer. Requires 'vod.comment.hide' permission. Deletes a place.stream.vod.gate record from the streamer's repository.",
-      "errors": [
-        {
-          "description": "The request lacks valid authentication credentials.",
-          "name": "Unauthorized"
-        },
-        {
-          "description": "The caller does not have permission to unhide VOD comments for this streamer.",
-          "name": "Forbidden"
-        },
-        {
-          "description": "The streamer's OAuth session could not be found or is invalid.",
-          "name": "SessionNotFound"
-        }
-      ],
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "gateUri": {
-              "description": "The AT-URI of the gate record to delete.",
-              "format": "at-uri",
-              "type": "string"
-            },
-            "streamer": {
-              "description": "The DID of the streamer.",
-              "format": "did",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "streamer",
             "gateUri"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "gateUri": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "The AT-URI of the gate record to delete."
+            },
+            "streamer": {
+              "type": "string",
+              "format": "did",
+              "description": "The DID of the streamer."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The request lacks valid authentication credentials."
+        },
+        {
+          "name": "Forbidden",
+          "description": "The caller does not have permission to unhide VOD comments for this streamer."
+        },
+        {
+          "name": "SessionNotFound",
+          "description": "The streamer's OAuth session could not be found or is invalid."
+        }
+      ],
       "output": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {},
-          "type": "object"
-        }
+          "type": "object",
+          "properties": {}
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Delete a gate (unhide VOD comment) on behalf of a streamer. Requires 'vod.comment.hide' permission. Deletes a place.stream.vod.gate record from the streamer's repository."
     }
   },
-  "id": "place.stream.moderation.deleteVodGate",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

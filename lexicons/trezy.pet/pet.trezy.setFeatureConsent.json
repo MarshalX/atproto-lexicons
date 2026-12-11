@@ -1,49 +1,49 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.setFeatureConsent",
   "defs": {
     "main": {
-      "description": "Say yes or no to the caller's pets being Pet of the Week. Yes writes pet.trezy.featureConsent/self into the caller's repo; no deletes it. Idempotent both ways.",
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [
+            "consenting"
+          ],
           "properties": {
             "consenting": {
               "type": "boolean"
             }
-          },
-          "required": [
-            "consenting"
-          ],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
-            "consenting": {
-              "description": "The answer now on record. Present only on success.",
-              "type": "boolean"
-            },
             "error": {
+              "type": "string",
               "knownValues": [
                 "not-authenticated",
                 "invalid-input",
                 "save-failed"
-              ],
-              "type": "string"
+              ]
             },
             "message": {
               "type": "string"
+            },
+            "consenting": {
+              "type": "boolean",
+              "description": "The answer now on record. Present only on success."
             }
-          },
-          "required": [],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
-      "type": "procedure"
+      "description": "Say yes or no to the caller's pets being Pet of the Week. Yes writes pet.trezy.featureConsent/self into the caller's repo; no deletes it. Idempotent both ways."
     }
   },
-  "id": "pet.trezy.setFeatureConsent",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

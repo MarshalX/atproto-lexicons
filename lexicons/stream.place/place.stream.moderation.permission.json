@@ -1,28 +1,29 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.moderation.permission",
   "defs": {
     "main": {
-      "description": "Record granting moderation permissions to a user for this streamer's content.",
       "key": "tid",
+      "type": "record",
       "record": {
+        "type": "object",
+        "required": [
+          "moderator",
+          "permissions",
+          "createdAt"
+        ],
         "properties": {
           "createdAt": {
-            "description": "Client-declared timestamp when this moderator was added.",
+            "type": "string",
             "format": "datetime",
-            "type": "string"
-          },
-          "expirationTime": {
-            "description": "Optional expiration time for this delegation. If set, the delegation is invalid after this time.",
-            "format": "datetime",
-            "type": "string"
+            "description": "Client-declared timestamp when this moderator was added."
           },
           "moderator": {
-            "description": "The DID of the user granted moderator permissions.",
+            "type": "string",
             "format": "did",
-            "type": "string"
+            "description": "The DID of the user granted moderator permissions."
           },
           "permissions": {
-            "description": "Array of permissions granted to this moderator. 'ban' covers blocks/bans (with optional expiration), 'hide' covers message gates, 'livestream.manage' allows updating livestream metadata.",
+            "type": "array",
             "items": {
               "enum": [
                 "ban",
@@ -33,19 +34,18 @@
               ],
               "type": "string"
             },
-            "type": "array"
+            "description": "Array of permissions granted to this moderator. 'ban' covers blocks/bans (with optional expiration), 'hide' covers message gates, 'livestream.manage' allows updating livestream metadata."
+          },
+          "expirationTime": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Optional expiration time for this delegation. If set, the delegation is invalid after this time."
           }
-        },
-        "required": [
-          "moderator",
-          "permissions",
-          "createdAt"
-        ],
-        "type": "object"
+        }
       },
-      "type": "record"
+      "description": "Record granting moderation permissions to a user for this streamer's content."
     }
   },
-  "id": "place.stream.moderation.permission",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

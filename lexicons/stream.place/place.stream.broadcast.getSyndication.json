@@ -1,41 +1,41 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.broadcast.getSyndication",
   "defs": {
     "main": {
-      "description": "Get whether this node syncs an account. Requires admin authorization.",
+      "type": "query",
       "errors": [
         {
-          "description": "The authenticated DID is not an admin of this node",
-          "name": "Unauthorized"
+          "name": "Unauthorized",
+          "description": "The authenticated DID is not an admin of this node"
         },
         {
-          "description": "The account could not be resolved",
-          "name": "RepoNotFound"
+          "name": "RepoNotFound",
+          "description": "The account could not be resolved"
         }
       ],
       "output": {
-        "encoding": "application/json",
         "schema": {
           "ref": "place.stream.broadcast.defs#syndicationState",
           "type": "ref"
-        }
+        },
+        "encoding": "application/json"
       },
       "parameters": {
-        "properties": {
-          "repo": {
-            "description": "Handle or DID of the account.",
-            "format": "at-identifier",
-            "type": "string"
-          }
-        },
+        "type": "params",
         "required": [
           "repo"
         ],
-        "type": "params"
+        "properties": {
+          "repo": {
+            "type": "string",
+            "format": "at-identifier",
+            "description": "Handle or DID of the account."
+          }
+        }
       },
-      "type": "query"
+      "description": "Get whether this node syncs an account. Requires admin authorization."
     }
   },
-  "id": "place.stream.broadcast.getSyndication",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

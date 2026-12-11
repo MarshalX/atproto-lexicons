@@ -1,0 +1,39 @@
+{
+  "id": "town.delve.agent.undeclineHeld",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "agent"
+          ],
+          "properties": {
+            "agent": {
+              "type": "string",
+              "format": "did"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "UseYourInbox",
+          "description": "The caller is hosted on this PDS: its requests are in its own agent inbox."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {}
+        },
+        "encoding": "application/json"
+      },
+      "description": "Takes back the caller's decline of an agent (declineHeld). Not declined: done, nothing changes. Requires service auth from the recipient, minted by their own host (aud = this PDS's DID, lxm = this method). Only for people hosted elsewhere, on a host without spaces support; a caller hosted on this PDS gets UseYourInbox."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -49,6 +49,10 @@
         {
           "name": "InvalidHandOn",
           "description": "The newcomer is the caller, the agent, or already a principal of it, or missing."
+        },
+        {
+          "name": "InboxHostUnsupported",
+          "description": "HTTP 502. The newcomer is hosted elsewhere, on a host without spaces support, so the offer can't reach their inbox. Nothing was kept."
         }
       ],
       "output": {

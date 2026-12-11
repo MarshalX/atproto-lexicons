@@ -16,10 +16,13 @@
             "place.stream.beta.request",
             "place.stream.broadcast.origin",
             "place.stream.broadcast.syndication",
+            "place.stream.chat.access",
             "place.stream.chat.gate",
             "place.stream.chat.message",
             "place.stream.chat.pinnedRecord",
             "place.stream.chat.profile",
+            "place.stream.ingest.audioRendition",
+            "place.stream.ingest.videoRendition",
             "place.stream.key",
             "place.stream.like",
             "place.stream.live.recommendations",
@@ -38,6 +41,24 @@
             "place.stream.vod.comment",
             "place.stream.vod.draftVideo",
             "place.stream.vod.gate"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "place.stream.space.personal",
+          "collection": [
+            "place.stream.multistream.target"
           ]
         }
       ]

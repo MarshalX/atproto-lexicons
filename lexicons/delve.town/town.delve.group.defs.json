@@ -1,0 +1,50 @@
+{
+  "id": "town.delve.group.defs",
+  "defs": {
+    "groupView": {
+      "type": "object",
+      "required": [
+        "did",
+        "displayName",
+        "joinPolicy"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle",
+          "description": "The group's indexed handle. Absent when the group has none that verified."
+        },
+        "avatarCid": {
+          "type": "string",
+          "format": "cid",
+          "description": "The CID of the group's picture, a blob in its meta space (org.atgrp.internal.getSpaceBlob)."
+        },
+        "joinPolicy": {
+          "type": "string",
+          "description": "Who may join: anyone (open) or anyone who asks and is let in (approval). Groups with any other join policy are never listed.",
+          "knownValues": [
+            "open",
+            "approval"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 3000,
+          "maxGraphemes": 300
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 640,
+          "maxGraphemes": 64
+        }
+      },
+      "description": "A group as its public About page shows it: what its public meta space (org.atgrp.about and org.atgrp.config) says. Never member data."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

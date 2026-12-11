@@ -4,9 +4,9 @@
     "main": {
       "key": "any",
       "type": "space",
-      "title": "Agent",
+      "title": "Your agents' notes",
       "collections": [],
-      "description": "An agent's private state: its memory, conversations and tool calls. The space's authority is the agent's principal (ident.link agent-of). The principal and the agent are its read/write members."
+      "description": "An agent's own space: its notes and any records it keeps. The space's authority is the agent itself, its only writer, at key self (at:space/<agent DID>/town.delve.space.agent/self). It is a managed space whose managing app is the agent's PDS: anyone up the agent's chain of live ident.link pairs may read, decided by the PDS from the pairs, and there is no member list."
     }
   },
   "$type": "com.atproto.lexicon.schema",

@@ -1,50 +1,50 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.forgetDevice",
   "defs": {
     "main": {
-      "description": "Delete one device's text style override. This is the cleanup half of per-device preferences: a browser whose local storage is cleared can no longer find its own row, so without a way to delete rows by hand they accumulate for ever. Acts on the caller's own space and can only ever delete the caller's own row.",
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "deviceId": {
-              "maxLength": 64,
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "deviceId"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "deviceId": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        },
+        "encoding": "application/json"
       },
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
-            "deleted": {
-              "type": "boolean"
-            },
             "error": {
+              "type": "string",
               "description": "A stable machine code the client branches on — add codes, never rename them. `no-such-device` is NOT an error the player should see as a failure: deleting a row that is already gone got them what they wanted.",
               "knownValues": [
                 "not-authenticated",
                 "no-such-device",
                 "delete-failed"
-              ],
-              "type": "string"
+              ]
+            },
+            "deleted": {
+              "type": "boolean"
             },
             "message": {
               "type": "string"
             }
-          },
-          "required": [],
-          "type": "object"
-        }
+          }
+        },
+        "encoding": "application/json"
       },
-      "type": "procedure"
+      "description": "Delete one device's text style override. This is the cleanup half of per-device preferences: a browser whose local storage is cleared can no longer find its own row, so without a way to delete rows by hand they accumulate for ever. Acts on the caller's own space and can only ever delete the caller's own row."
     }
   },
-  "id": "pet.trezy.forgetDevice",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

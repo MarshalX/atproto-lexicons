@@ -1,38 +1,38 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.pet",
   "defs": {
     "main": {
       "key": "tid",
+      "type": "record",
       "record": {
-        "properties": {
-          "createdAt": {
-            "format": "datetime",
-            "type": "string"
-          },
-          "name": {
-            "maxLength": 64,
-            "type": "string"
-          },
-          "signatures": {
-            "items": {
-              "type": "unknown"
-            },
-            "type": "array"
-          },
-          "species": {
-            "type": "string"
-          }
-        },
+        "type": "object",
         "required": [
           "species",
           "name",
           "createdAt"
         ],
-        "type": "object"
-      },
-      "type": "record"
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "species": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "signatures": {
+            "type": "array",
+            "items": {
+              "type": "unknown"
+            }
+          }
+        }
+      }
     }
   },
-  "id": "pet.trezy.pet",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

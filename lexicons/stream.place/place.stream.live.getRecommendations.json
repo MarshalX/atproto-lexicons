@@ -1,73 +1,73 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.getRecommendations",
   "defs": {
-    "livestreamRecommendation": {
-      "properties": {
-        "did": {
-          "description": "The DID of the recommended streamer",
-          "format": "did",
-          "type": "string"
-        },
-        "source": {
-          "description": "Source of the recommendation",
-          "enum": [
-            "streamer",
-            "follows",
-            "host"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "did",
-        "source"
-      ],
-      "type": "object"
-    },
     "main": {
-      "description": "Get the list of streamers recommended by a user",
+      "type": "query",
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [
+            "recommendations"
+          ],
           "properties": {
+            "userDID": {
+              "type": "string",
+              "format": "did",
+              "description": "The user DID this recommendation is for"
+            },
             "recommendations": {
-              "description": "Ordered list of recommendations",
+              "type": "array",
               "items": {
                 "refs": [
                   "#livestreamRecommendation"
                 ],
                 "type": "union"
               },
-              "type": "array"
-            },
-            "userDID": {
-              "description": "The user DID this recommendation is for",
-              "format": "did",
-              "type": "string"
+              "description": "Ordered list of recommendations"
             }
-          },
-          "required": [
-            "recommendations"
-          ],
-          "type": "object"
-        }
-      },
-      "parameters": {
-        "properties": {
-          "userDID": {
-            "description": "The DID of the user whose recommendations to fetch",
-            "format": "did",
-            "type": "string"
           }
         },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
         "required": [
           "userDID"
         ],
-        "type": "params"
+        "properties": {
+          "userDID": {
+            "type": "string",
+            "format": "did",
+            "description": "The DID of the user whose recommendations to fetch"
+          }
+        }
       },
-      "type": "query"
+      "description": "Get the list of streamers recommended by a user"
+    },
+    "livestreamRecommendation": {
+      "type": "object",
+      "required": [
+        "did",
+        "source"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did",
+          "description": "The DID of the recommended streamer"
+        },
+        "source": {
+          "enum": [
+            "streamer",
+            "follows",
+            "host"
+          ],
+          "type": "string",
+          "description": "Source of the recommendation"
+        }
+      }
     }
   },
-  "id": "place.stream.live.getRecommendations",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

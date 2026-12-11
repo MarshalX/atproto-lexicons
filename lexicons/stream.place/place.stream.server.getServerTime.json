@@ -1,31 +1,31 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.server.getServerTime",
   "defs": {
     "main": {
-      "description": "Get the current server time for client clock synchronization",
+      "type": "query",
       "output": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "serverTime": {
-              "description": "Current server time in RFC3339 format",
-              "format": "datetime",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "serverTime"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "serverTime": {
+              "type": "string",
+              "format": "datetime",
+              "description": "Current server time in RFC3339 format"
+            }
+          }
+        },
+        "encoding": "application/json"
       },
       "parameters": {
-        "properties": {},
-        "type": "params"
+        "type": "params",
+        "properties": {}
       },
-      "type": "query"
+      "description": "Get the current server time for client clock synchronization"
     }
   },
-  "id": "place.stream.server.getServerTime",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

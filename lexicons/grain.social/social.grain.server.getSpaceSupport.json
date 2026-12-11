@@ -23,6 +23,15 @@
               "format": "did",
               "type": "string"
             },
+            "moderators": {
+              "description": "Grain's moderation account, as moderation names it, as a list a job's step pages (the goPrivate job's first step names each a member writing and not reading). Empty where none is configured.",
+              "items": {
+                "ref": "#moderator",
+                "type": "ref"
+              },
+              "maxLength": 1,
+              "type": "array"
+            },
             "pds": {
               "description": "The PDS endpoint that was probed.",
               "type": "string"
@@ -53,6 +62,19 @@
         "type": "params"
       },
       "type": "query"
+    },
+    "moderator": {
+      "description": "An account that moderates Grain.",
+      "properties": {
+        "did": {
+          "format": "did",
+          "type": "string"
+        }
+      },
+      "required": [
+        "did"
+      ],
+      "type": "object"
     }
   },
   "id": "social.grain.server.getSpaceSupport",

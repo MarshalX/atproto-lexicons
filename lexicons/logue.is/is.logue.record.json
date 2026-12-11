@@ -15,6 +15,11 @@
             "format": "at-uri",
             "required": true,
             "description": "Weak reference to a `site.standard.document` compatible record."
+          },
+          "releaseVersion": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "Strong reference to the `software.release.version` this record announces. It should belong to the logue's `releaseProject`. A version can also name its record from the other side, with its `changelog` set to this record's at-uri, its `site.standard.document` at-uri or its URL; when both sides are set, this field wins."
           }
         }
       }

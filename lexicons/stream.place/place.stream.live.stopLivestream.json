@@ -1,41 +1,41 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "place.stream.live.stopLivestream",
   "defs": {
     "main": {
-      "description": "Stop your current livestream, updating your current place.stream.livestream record and ceasing the flow of video.",
+      "type": "procedure",
       "input": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {},
-          "type": "object"
-        }
+          "type": "object",
+          "required": [],
+          "properties": {}
+        },
+        "encoding": "application/json"
       },
       "output": {
-        "encoding": "application/json",
         "schema": {
-          "properties": {
-            "cid": {
-              "description": "The new CID of the stopped livestream record.",
-              "format": "cid",
-              "type": "string"
-            },
-            "uri": {
-              "description": "The URI of the stopped livestream record.",
-              "format": "uri",
-              "type": "string"
-            }
-          },
+          "type": "object",
           "required": [
             "uri",
             "cid"
           ],
-          "type": "object"
-        }
+          "properties": {
+            "cid": {
+              "type": "string",
+              "format": "cid",
+              "description": "The new CID of the stopped livestream record."
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "description": "The URI of the stopped livestream record."
+            }
+          }
+        },
+        "encoding": "application/json"
       },
-      "parameters": null,
-      "type": "procedure"
+      "description": "Stop your current livestream, updating your current place.stream.livestream record and ceasing the flow of video."
     }
   },
-  "id": "place.stream.live.stopLivestream",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

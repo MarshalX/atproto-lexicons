@@ -1,60 +1,60 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "pet.trezy.getPet",
   "defs": {
     "main": {
+      "type": "query",
       "output": {
-        "encoding": "application/json",
         "schema": {
+          "type": "object",
+          "required": [],
           "properties": {
-            "createdAt": {
-              "format": "datetime",
+            "uri": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "name": {
               "type": "string"
             },
             "error": {
+              "type": "string",
               "description": "Present instead of a pet. `not found` is the ORIGINAL spelling, with a space, and it stays that way: PetPage branches on it and renaming it would break the public profile page for no gain.",
               "knownValues": [
                 "not found",
                 "bad-request"
-              ],
-              "type": "string"
+              ]
             },
             "message": {
-              "type": "string"
-            },
-            "name": {
               "type": "string"
             },
             "species": {
               "type": "string"
             },
-            "uri": {
-              "format": "at-uri",
-              "type": "string"
+            "createdAt": {
+              "type": "string",
+              "format": "datetime"
             }
-          },
-          "required": [],
-          "type": "object"
-        }
-      },
-      "parameters": {
-        "properties": {
-          "aturi": {
-            "description": "Hydrate ONE pet by its at-uri, as listed by pet.trezy.getPets. This is the mode the roster uses: the list call returns identifiers and each is fetched here, which keeps a large collection off the wire. Takes precedence over `did`.",
-            "format": "at-uri",
-            "type": "string"
-          },
-          "did": {
-            "description": "Whose newest pet to return. Ignored when `aturi` is given. One of the two is required — sending neither refuses, because defaulting to anything here would answer about somebody.",
-            "format": "did",
-            "type": "string"
           }
         },
-        "required": [],
-        "type": "params"
+        "encoding": "application/json"
       },
-      "type": "query"
+      "parameters": {
+        "type": "params",
+        "required": [],
+        "properties": {
+          "did": {
+            "type": "string",
+            "format": "did",
+            "description": "Whose newest pet to return. Ignored when `aturi` is given. One of the two is required — sending neither refuses, because defaulting to anything here would answer about somebody."
+          },
+          "aturi": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Hydrate ONE pet by its at-uri, as listed by pet.trezy.getPets. This is the mode the roster uses: the list call returns identifiers and each is fetched here, which keeps a large collection off the wire. Takes precedence over `did`."
+          }
+        }
+      }
     }
   },
-  "id": "pet.trezy.getPet",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }
