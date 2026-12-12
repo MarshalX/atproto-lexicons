@@ -29,7 +29,9 @@
               "app.gainforest.evaluator.defs#measurementResult",
               "app.gainforest.evaluator.defs#bioacousticsResult",
               "app.gainforest.evaluator.defs#deforestationResult",
-              "app.gainforest.evaluator.defs#carbonEstimationResult"
+              "app.gainforest.evaluator.defs#carbonEstimationResult",
+              "app.gainforest.evaluator.defs#audioQualityResult",
+              "app.gainforest.evaluator.defs#imageQualityResult"
             ],
             "type": "union",
             "description": "The typed evaluation result. The $type field determines which result schema is used."
@@ -63,6 +65,11 @@
             "type": "string",
             "format": "at-uri",
             "description": "AT-URI of a previous evaluation record that this one supersedes (e.g., model re-run with improved version)."
+          },
+          "uploadedBy": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the signed-in account that created this record, stamped at write time by the GainForest app."
           },
           "evaluationType": {
             "type": "string",

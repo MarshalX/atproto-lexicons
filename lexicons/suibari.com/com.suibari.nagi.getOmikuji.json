@@ -44,6 +44,10 @@
             "commentJa": {
               "type": "string"
             },
+            "unavailable": {
+              "type": "boolean",
+              "description": "結んだ人のアカウントが使えない（PDS の停止など）おみくじ。このときほかの項目は付かない。"
+            },
             "commentStatus": {
               "type": "string",
               "knownValues": [
@@ -71,7 +75,7 @@
           }
         }
       },
-      "description": "結ばれたおみくじ1枚（1人1年1枚）。シェアのリンク先と OGP 画像も読む。レコードを消したおみくじは NotFound。ミュートした相手のものは muted だけを返す。"
+      "description": "結ばれたおみくじ1枚（1人1年1枚）。シェアのリンク先と OGP 画像も読む。レコードを消したおみくじは NotFound。ミュートした相手のものは muted だけを、結んだ人のアカウントが使えないものは unavailable だけを返す。"
     }
   },
   "$type": "com.atproto.lexicon.schema",

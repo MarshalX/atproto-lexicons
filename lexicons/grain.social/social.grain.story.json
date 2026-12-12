@@ -34,7 +34,7 @@
       "type": "object"
     },
     "link": {
-      "description": "A place on a story's photo that opens an account, a gallery or a place: exactly one of did, uri and place.",
+      "description": "A place on a story's photo that opens an account, a gallery, a place or a hashtag: exactly one of did, uri, place and tag.",
       "properties": {
         "box": {
           "ref": "#box",
@@ -48,6 +48,12 @@
         "place": {
           "ref": "community.lexicon.location.hthree",
           "type": "ref"
+        },
+        "tag": {
+          "description": "The hashtag shown there, without its #.",
+          "maxGraphemes": 64,
+          "maxLength": 640,
+          "type": "string"
         },
         "uri": {
           "description": "The gallery shown there, by its AT URI.",
@@ -91,7 +97,7 @@
             "type": "union"
           },
           "links": {
-            "description": "The places on the photo that open something when tapped: a mention of an account, a gallery, or a place, each where its sticker was drawn.",
+            "description": "The places on the photo that open something when tapped: a mention of an account, a gallery, a place, or a hashtag, each where its sticker was drawn.",
             "items": {
               "ref": "#link",
               "type": "ref"

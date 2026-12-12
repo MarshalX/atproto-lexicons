@@ -26,6 +26,14 @@
             "description": "シナリオの導入の題名（日本語）",
             "maxGraphemes": 60
           },
+          "world": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "遊んだカードの世界（舞台）の ID。introId はこの世界の中の ID。なければ horror",
+            "knownValues": [
+              "horror"
+            ]
+          },
           "result": {
             "type": "string",
             "maxLength": 16,

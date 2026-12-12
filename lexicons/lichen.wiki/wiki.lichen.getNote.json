@@ -90,7 +90,7 @@
           }
         }
       },
-      "description": "Get a note's current content and the head revision to write against. Public wikis only. A deleted note answers NoteDeleted."
+      "description": "Get a note's current content and the head revision to write against. A note in a private wiki needs a service-auth token from a DID that may read the wiki. A deleted note answers NoteDeleted."
     }
   },
   "$type": "com.atproto.lexicon.schema",

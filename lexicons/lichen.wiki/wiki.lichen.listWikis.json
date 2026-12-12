@@ -33,7 +33,7 @@
           }
         }
       },
-      "description": "List the public wikis a DID owns or belongs to. Returns them all in one response."
+      "description": "List the wikis a DID owns or belongs to: the public ones, and with a service-auth token the private ones its issuer may read. Returns them all in one response."
     },
     "wikiView": {
       "type": "object",

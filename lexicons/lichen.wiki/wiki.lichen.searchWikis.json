@@ -44,7 +44,7 @@
           }
         }
       },
-      "description": "Search the public wikis this appview lists by name, slug, owner handle and description, best matches first. With no query, lists them most recently updated first."
+      "description": "Search the public wikis this appview lists, and with a service-auth token the private ones its issuer may read, by name, slug, owner handle and description, best matches first. With no query, lists them most recently updated first."
     },
     "wikiView": {
       "type": "object",

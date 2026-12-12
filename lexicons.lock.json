@@ -822,11 +822,11 @@
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.directory.getListing": {
-        "cid": "bafyreidupbm2bhdfwkpk6f7tarsiwwuol4kr2ttsgd3k3qnxj4p4dguzrm",
+        "cid": "bafyreic7c5doi6yjcvclyjdqi7qvju4rzkubzopctaurvqykk6py4twnva",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.directory.searchListings": {
-        "cid": "bafyreifvrugc44bjwd45ijk3h3ubvtghlpncr4hvazfqhtsjdh2pwnmcna",
+        "cid": "bafyreifynzv2uycuipqlf656ev3vom7adgv5anqaztuqgvb4b5u7bblmsq",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.listing.detail": {
@@ -834,11 +834,11 @@
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.listing.favorite": {
-        "cid": "bafyreichskcnzpjkpstcfab3tplxzhzqglyvjmpy3km6noaybn42hohnle",
+        "cid": "bafyreiblnsxtkzbmnyztywceghw2723z7uo2uaupqk2gnawouxtx574uxq",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.listing.review": {
-        "cid": "bafyreiecwc2bhj3mcdd5xjq3uabwzauymbwf6jzk4frmty3r76rq4vqdkq",
+        "cid": "bafyreifzpca7p6ttzfohkfgwh3r25hl4avyc24l52kzxugeza3shpjbwyy",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.listing.reviewReply": {
@@ -854,7 +854,7 @@
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.reviews.listForListing": {
-        "cid": "bafyreibhosctwr2nrwpr6jmxgxtjtir2kyg4ec6zeoxsbt25oy3fm2w26e",
+        "cid": "bafyreidfuh5qrumautede5uvdwqako6tzfwuazzzkxkz3oykvjbwnepfdq",
         "did": "did:plc:dvy6bdnofdfc4php4s5b457d"
       },
       "fyi.atstore.server.describe": {
@@ -1404,7 +1404,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.defs": {
-        "cid": "bafyreids7rs5iavoxcpfhilsbtcijvmooasqif3bylxix7itjdwkx7s5fe",
+        "cid": "bafyreietgt6tpc2gop3embv5bamv46tuaocldoytmwjmulpn6dnacdg2ou",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.actor.deleteAccount": {
@@ -1748,7 +1748,7 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.getHostAuthorization": {
-        "cid": "bafyreihv5qseagz5vgdsvqbwgtsbbuilvegphgithhhtsc3jgecbrwqpna",
+        "cid": "bafyreicacn3j4q7tv54k4i53h6enff3rlir77nr356tiys72dp7ndkueky",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.community.getHosting": {
@@ -4096,11 +4096,11 @@
         "did": "did:plc:qoti4acfmc5wg6zzmtix6hse"
       },
       "app.gainforest.evaluator.defs": {
-        "cid": "bafyreiclqw3gdbs5266muysvebeuch6c5yccxvbddxvpnuwvjtyjif536e",
+        "cid": "bafyreih5acrd45im22i3xzscx6i5wefjy2syjj55wg2uszrlooy4l6fgo4",
         "did": "did:plc:qoti4acfmc5wg6zzmtix6hse"
       },
       "app.gainforest.evaluator.evaluation": {
-        "cid": "bafyreigp7c65blcad3fhxk5opykzei2d3yfcen3pntyn4unmmru7gen4ti",
+        "cid": "bafyreiae3aup4jjudodes7m6bfkzqdygd6zagqtsxgem7kl4tvqkueom4a",
         "did": "did:plc:qoti4acfmc5wg6zzmtix6hse"
       },
       "app.gainforest.evaluator.service": {
@@ -5126,11 +5126,11 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.story": {
-        "cid": "bafyreid4dbxr4md5vbc3sxey54c2lqhrsotiyfjnm6muxrgzlcrjfzshpa",
+        "cid": "bafyreifyqfolldi7bjo63myohdqfanmqg6mxyd2p24n72rvhmbdgvx5ixa",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.story.defs": {
-        "cid": "bafyreibrwpflmnsyurabon5e4oianwgsogkjgpbtnldswfnjd6snzm5ldm",
+        "cid": "bafyreiaxldi463qrlaazzandkmqjr5bkle4vuhywdj346nfbjplr62jwhm",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.story.getArchive": {
@@ -6494,19 +6494,19 @@
     },
     "lichen.wiki": {
       "wiki.lichen.getNote": {
-        "cid": "bafyreictps642ok4y5r5kpox34ojrb5s2ixf5ycsih2m5nx4g6f5ubkwoq",
+        "cid": "bafyreih7hbqmfdbopvhuvwncnsuevzud5227y2xtn66cxuwwqstejgutey",
         "did": "did:plc:xfs42pjf3n7imvgrdrp7xvez"
       },
       "wiki.lichen.getWiki": {
-        "cid": "bafyreid3n3srwougvp7pfwqtsaembryfhox3jzeirqli53uuvfq2bauf4e",
+        "cid": "bafyreidcdfaj7lgneqe67alqinekzjgk5mdjvdwfwkvru36pbye5nkf4yy",
         "did": "did:plc:xfs42pjf3n7imvgrdrp7xvez"
       },
       "wiki.lichen.listNotes": {
-        "cid": "bafyreihqmh3uaqxhxausjzlzzedhmqucndkqwgv3utzjraunzv4qrmaryq",
+        "cid": "bafyreibdjmemp72itxdyaksxeaqpjum5ldxhbftffjs5irhmxkhmi6qzpe",
         "did": "did:plc:xfs42pjf3n7imvgrdrp7xvez"
       },
       "wiki.lichen.listWikis": {
-        "cid": "bafyreifkziu7bq6mp52pldihsytdjqbuyzswu7rxnozlvwozmxgcahcasq",
+        "cid": "bafyreiah2f2s4cxkgkgryimp5vcy7drophjmrjartlrjdeveupsi27ttwu",
         "did": "did:plc:xfs42pjf3n7imvgrdrp7xvez"
       },
       "wiki.lichen.membership": {
@@ -6530,7 +6530,7 @@
         "did": "did:plc:xfs42pjf3n7imvgrdrp7xvez"
       },
       "wiki.lichen.searchWikis": {
-        "cid": "bafyreigmddjwqt5kew63qzlmxzy3y6fzo3i2ovrel6qdft42rm5yzupeka",
+        "cid": "bafyreifx6p6xwbp5fw4rxiupprzrnb7mxdya5e2wtn6rp3vaieam625reu",
         "did": "did:plc:xfs42pjf3n7imvgrdrp7xvez"
       },
       "wiki.lichen.space": {
@@ -9785,11 +9785,11 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.attrpg.character": {
-        "cid": "bafyreidnrbakt47n2oafqot4hk4cxuz2d5kogc5qmcdfydjgqqv4mqd4ei",
+        "cid": "bafyreigcdngrm5jbtlvys2qnjq445th6pgvmfcrdxs6a7enxz6q4wdtfcm",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.attrpg.result": {
-        "cid": "bafyreifb2cphxdfn24vz5ab7u26af6yb4wkl2rjvrwpoqhr5wv5crxwn4i",
+        "cid": "bafyreidufjveg6otxdlnzeg7vahqq6bmhrcmv4m46jkhsbgpchvoqyr36i",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.attrpg.space": {
@@ -9933,7 +9933,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getAdventCalendar": {
-        "cid": "bafyreifva53fzg5a2fkvh3cibbqpabquowakl2bnfyc45scgxidgq7skbu",
+        "cid": "bafyreifmuw32niu6kf3wqlns33z62shjg3zy7rgrr7ylba4u4aabq2ai3y",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getAffirmation": {
@@ -10053,11 +10053,11 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getOmikuji": {
-        "cid": "bafyreicps2helrlyjwpzrzuvik3iyvvpdfrnot2j32d2oihxscstow7yxq",
+        "cid": "bafyreifqc6y5wez62na5c24to3eeipiwhozjihlay43gmoz6phxjyhtsfi",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getOmikujiBoard": {
-        "cid": "bafyreiahfgryrlc3idvai66dnsh6t5mdye3uqg6yrsucq5fif6whioyajq",
+        "cid": "bafyreidsysjhr6odfctcamxzjizhtvopnpkzlveba3rxectcl5dqu6cqwe",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getOperatorHiddenEmojis": {
@@ -11742,9 +11742,7 @@
       }
     }
   },
-  "unreachable": [
-    "podping.at"
-  ],
+  "unreachable": [],
   "unresolved": [
     "app.rocksky.mirror.defs",
     "app.rocksky.song.defs.songViewBasic",
@@ -11766,7 +11764,7 @@
     "atni.me": "2026-11-15",
     "atpcraft.at": "2026-11-13",
     "atpota.to": "2026-12-03",
-    "atstore.fyi": "2026-12-10",
+    "atstore.fyi": "2026-12-12",
     "blacksky.community": "2026-12-09",
     "blampow.app": "2026-11-13",
     "bluefeed.app": "2026-11-13",
@@ -11775,7 +11773,7 @@
     "certified.app": "2026-11-13",
     "chavatar.app": "2026-11-13",
     "cocore.dev": "2026-11-13",
-    "colibri.social": "2026-12-11",
+    "colibri.social": "2026-12-12",
     "cosmik.network": "2026-11-13",
     "coves.social": "2026-12-10",
     "craftsky.social": "2026-11-13",
@@ -11787,10 +11785,10 @@
     "fedproxy.com": "2026-11-13",
     "fisl.dev": "2026-11-13",
     "flashes.blue": "2026-11-13",
-    "gainforest.app": "2026-11-13",
+    "gainforest.app": "2026-12-12",
     "gamesgamesgamesgames.games": "2026-12-09",
     "gamethesky.com": "2026-11-13",
-    "grain.social": "2026-12-11",
+    "grain.social": "2026-12-12",
     "hypercerts.org": "2026-11-17",
     "jgs.me": "2026-11-13",
     "keytrace.dev": "2026-12-09",
@@ -11798,7 +11796,7 @@
     "knotless.dev": "2026-12-04",
     "leaflet.pub": "2026-11-25",
     "lexicon.community": "2026-12-09",
-    "lichen.wiki": "2026-12-07",
+    "lichen.wiki": "2026-12-12",
     "linkedclaims.com": "2026-11-13",
     "logue.is": "2026-12-11",
     "margin.at": "2026-11-13",
@@ -11834,7 +11832,7 @@
     "standard.site": "2026-11-13",
     "stream.place": "2026-12-11",
     "substratum.cloud": "2026-12-08",
-    "suibari.com": "2026-12-11",
+    "suibari.com": "2026-12-12",
     "sylvanus.garden": "2026-11-13",
     "syui.ai": "2026-11-13",
     "tangled.org": "2026-11-13",
