@@ -57,7 +57,7 @@
           }
         }
       },
-      "description": "List a public wiki's notes, each with its head revision. Compare latestRevisionUri with what you hold, then call getNote for the notes that changed."
+      "description": "List a wiki's notes, each with its head revision. A private wiki needs a service-auth token from a DID that may read it. Compare latestRevisionUri with what you hold, then call getNote for the notes that changed."
     },
     "noteView": {
       "type": "object",

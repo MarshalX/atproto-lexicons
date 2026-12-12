@@ -22,9 +22,10 @@
           "properties": {
             "status": {
               "type": "string",
-              "description": "pending until the user finishes signing in, then done or failed.",
+              "description": "pending until the user finishes signing in, signedIn while the AppView sets up the community, then done or failed.",
               "knownValues": [
                 "pending",
+                "signedIn",
                 "done",
                 "failed"
               ]

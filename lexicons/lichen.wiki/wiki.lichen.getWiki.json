@@ -40,7 +40,7 @@
             "viewer": {
               "ref": "#viewerState",
               "type": "ref",
-              "description": "Present only when the viewer parameter was supplied."
+              "description": "Present when the viewer parameter was supplied or the call carried a service-auth token."
             },
             "homeSlug": {
               "type": "string",
@@ -101,7 +101,7 @@
           }
         }
       },
-      "description": "Get a wiki. Pass viewer to also get what that DID can do with it. Public wikis only. Takes a DID, so resolve a handle to one first with com.atproto.identity.resolveHandle."
+      "description": "Get a wiki. Pass viewer to also get what that DID can do with it; with a service-auth token and no viewer, it is the token's issuer. A private wiki needs a service-auth token from a DID that may read it. Takes a DID, so resolve a handle to one first with com.atproto.identity.resolveHandle."
     },
     "viewerState": {
       "type": "object",
