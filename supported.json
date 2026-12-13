@@ -623,11 +623,11 @@
     {
       "domain": "gainforest.app",
       "status": "full",
-      "lexicons": 35,
-      "generated": 35,
+      "lexicons": 38,
+      "generated": 38,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 31,
+        "record": 33,
         "query": 1,
         "procedure": 0,
         "subscription": 0

@@ -33,6 +33,15 @@
             ],
             "type": "union"
           },
+          "langs": {
+            "description": "The languages the title and description are written in, the main one first, as app.bsky.feed.post's langs.",
+            "items": {
+              "format": "language",
+              "type": "string"
+            },
+            "maxLength": 3,
+            "type": "array"
+          },
           "location": {
             "ref": "community.lexicon.location.hthree",
             "type": "ref"

@@ -1,6 +1,6 @@
 # Supported services
 
-2805 of 2883 lexicons are packaged. Another 17 ship with the SDK itself.
+2808 of 2886 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -44,7 +44,7 @@
 | `fedproxy.com` | Partial | 5 of 5 | 3 | 0 | 1 |  | 2 |
 | `fisl.dev` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `flashes.blue` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
-| `gainforest.app` | Full | 35 of 35 | 31 | 1 | 0 |  |  |
+| `gainforest.app` | Full | 38 of 38 | 33 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `grain.social` | Partial | 148 of 151 | 12 | 82 | 38 | 3 |  |
