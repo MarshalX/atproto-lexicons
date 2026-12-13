@@ -4123,8 +4123,20 @@
         "cid": "bafyreihq4dwq6jphyqcaj7seupr65irj2mxh3itxcunzsn7t4vn55dgffm",
         "did": "did:plc:qoti4acfmc5wg6zzmtix6hse"
       },
+      "app.gainforest.funding.call": {
+        "cid": "bafyreigblqvfhee2glno72k5nyzmic4nnmf42s4xixqlmgtyfj4q26x3su",
+        "did": "did:plc:qoti4acfmc5wg6zzmtix6hse"
+      },
       "app.gainforest.funding.config": {
         "cid": "bafyreifd5fbr5pyqhahdn4vmj274rmikd4jbds7t3e3dgix64fk7g4cksy",
+        "did": "did:plc:qoti4acfmc5wg6zzmtix6hse"
+      },
+      "app.gainforest.funding.defs": {
+        "cid": "bafyreibbu3tz3obzs3esdlc2pqpod5wirhperp3ahc5bmprxk3utmnaz4q",
+        "did": "did:plc:qoti4acfmc5wg6zzmtix6hse"
+      },
+      "app.gainforest.funding.program": {
+        "cid": "bafyreifdogbaafy5ehi2qba2khhtyialrv4ultgzwayxfxcp36qdqvkoli",
         "did": "did:plc:qoti4acfmc5wg6zzmtix6hse"
       },
       "app.gainforest.gbif.dataset": {
@@ -4866,7 +4878,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.gallery": {
-        "cid": "bafyreieij4ojteibbp6huxm4zdltdzeerfk46kyywu7zf4mlff5rkvfm7a",
+        "cid": "bafyreiaaglh7kwmejhmswqiekjl5ixw7wixf6grhvskfzeqoi3lnxm3niy",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.gallery.defs": {
@@ -11785,10 +11797,10 @@
     "fedproxy.com": "2026-11-13",
     "fisl.dev": "2026-11-13",
     "flashes.blue": "2026-11-13",
-    "gainforest.app": "2026-12-12",
+    "gainforest.app": "2026-12-13",
     "gamesgamesgamesgames.games": "2026-12-09",
     "gamethesky.com": "2026-11-13",
-    "grain.social": "2026-12-12",
+    "grain.social": "2026-12-13",
     "hypercerts.org": "2026-11-17",
     "jgs.me": "2026-11-13",
     "keytrace.dev": "2026-12-09",
