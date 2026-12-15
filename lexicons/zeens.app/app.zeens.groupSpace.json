@@ -1,0 +1,25 @@
+{
+  "id": "app.zeens.groupSpace",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "Group content",
+      "collections": [
+        "app.zeens.discussion",
+        "app.zeens.discussionReply",
+        "app.zeens.discussionLike",
+        "app.zeens.collectionItem",
+        "app.zeens.event",
+        "app.zeens.rsvp",
+        "app.zeens.eventComment",
+        "app.zeens.eventPhoto",
+        "com.atproto.label.record",
+        "com.atproto.space.policy"
+      ],
+      "description": "A Zeens group's members-only content: the discussions, replies and likes of a group that admits by approval or invite, the photos its members post to its feed (an app.zeens.collectionItem naming the group's feed; the photo itself stays a public post), and its private events (the group's own app.zeens.event records) with its members' RSVPs, comments and photo tags on them. The group is its authority and its key is self. Each member's records stay in their own repo, on their own PDS; the space says who may read them, which is the group's members."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

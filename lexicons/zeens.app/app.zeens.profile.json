@@ -14,10 +14,6 @@
             "description": "Zeens-specific bio. Replaces the Bluesky description on Zeens profile pages. Independent from app.bsky.actor.profile.description.",
             "maxGraphemes": 256
           },
-          "$type": {
-            "type": "string",
-            "const": "app.zeens.profile"
-          },
           "socials": {
             "type": "array",
             "items": {
@@ -41,6 +37,15 @@
             },
             "maxLength": 6,
             "description": "The member's own posts pinned to the top of their Posts tab, in display order (first = top). Each is an app.bsky.feed.post at-uri in the member's own repo; readers ignore any other. Capped at 6."
+          },
+          "topCollections": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "maxLength": 6,
+            "description": "The member's own collections pinned to the top of their Collections tab, in display order (first = top). The rest follow, the one a photo was most recently added to first. Each is an app.zeens.collection at-uri in the member's own repo; readers ignore any other. Capped at 6. Distinct from pinnedCollections, which are shown as profile tabs."
           },
           "highlightedPhotos": {
             "type": "array",

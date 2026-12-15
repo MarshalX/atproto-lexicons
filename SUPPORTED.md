@@ -1,11 +1,11 @@
 # Supported services
 
-2808 of 2886 lexicons are packaged. Another 17 ship with the SDK itself.
+2821 of 2900 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
-| Full | 68 | Every lexicon is generated as published. |
-| Partial | 31 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
+| Full | 67 | Every lexicon is generated as published. |
+| Partial | 32 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
 | Not supported | 1 | Nothing could be generated. |
 
 | Service | Status | Lexicons | Records | Queries | Procedures | Skipped | Untyped refs in |
@@ -23,7 +23,7 @@
 | `atni.me` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
 | `atpcraft.at` | Partial | 5 of 5 | 4 | 0 | 0 |  | 1 |
 | `atpota.to` | Full | 8 of 8 | 7 | 0 | 0 |  |  |
-| `atstore.fyi` | Full | 12 of 12 | 6 | 4 | 0 |  |  |
+| `atstore.fyi` | Full | 14 of 14 | 6 | 5 | 0 |  |  |
 | `blacksky.community` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
 | `blampow.app` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `bluefeed.app` | Not supported | 0 of 1 | 1 | 0 | 0 | 1 |  |
@@ -53,7 +53,7 @@
 | `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |
 | `kipclip.com` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `knotless.dev` | Partial | 190 of 192 | 32 | 67 | 88 | 2 |  |
-| `leaflet.pub` | Full | 53 of 53 | 15 | 0 | 0 |  |  |
+| `leaflet.pub` | Full | 54 of 54 | 15 | 0 | 0 |  |  |
 | `lexicon.community` | Partial | 27 of 28 | 12 | 4 | 2 | 1 |  |
 | `lichen.wiki` | Partial | 11 of 12 | 5 | 5 | 0 | 1 |  |
 | `linkedclaims.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
@@ -77,7 +77,7 @@
 | `publicdomainrelay.com` | Partial | 38 of 38 | 25 | 1 | 11 |  | 11 |
 | `pythonplayer123.dev` | Full | 5 of 5 | 5 | 0 | 0 |  |  |
 | `rcape.org` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
-| `release.software` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
+| `release.software` | Full | 13 of 13 | 6 | 0 | 0 |  |  |
 | `rocksky.app` | Partial | 83 of 83 | 15 | 40 | 15 | 2 | 6 |
 | `rpg.actor` | Full | 5 of 5 | 4 | 0 | 0 |  |  |
 | `sensorthings.dev` | Full | 11 of 11 | 10 | 0 | 0 |  |  |
@@ -91,7 +91,7 @@
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 127 of 128 | 31 | 42 | 36 | 1 |  |
 | `substratum.cloud` | Full | 19 of 19 | 1 | 1 | 0 |  |  |
-| `suibari.com` | Partial | 145 of 148 | 35 | 60 | 47 | 3 |  |
+| `suibari.com` | Partial | 146 of 149 | 35 | 61 | 47 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |
@@ -107,7 +107,7 @@
 | `wisp.place` | Partial | 5 of 7 | 3 | 0 | 0 | 2 |  |
 | `witchsky.app` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
 | `xptracker.app` | Full | 2 of 2 | 1 | 0 | 0 |  |  |
-| `zeens.app` | Full | 67 of 67 | 24 | 42 | 0 |  |  |
+| `zeens.app` | Partial | 69 of 70 | 24 | 44 | 0 | 1 |  |
 | `zelk.space` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
 | `zzstoatzz.io` | Full | 9 of 9 | 8 | 1 | 0 |  |  |
 

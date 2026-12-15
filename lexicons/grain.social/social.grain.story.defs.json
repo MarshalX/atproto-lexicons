@@ -155,6 +155,11 @@
           "format": "at-uri",
           "type": "string"
         },
+        "video": {
+          "description": "The story's clip, from the moment it is posted: absent for a story that is a photo, which is then its picture alone, and for a clip past what the server plays (longer than 20 seconds or larger than 30 MB, as its record says).",
+          "ref": "#videoView",
+          "type": "ref"
+        },
         "viewer": {
           "ref": "#viewerState",
           "type": "ref"
@@ -168,6 +173,38 @@
         "fullsize",
         "aspectRatio",
         "createdAt"
+      ],
+      "type": "object"
+    },
+    "videoView": {
+      "description": "A story's clip, as a client plays it: at first the clip itself (file alone), and once it is transcoded, its HLS playlist (playlist), with an MP4 of it as file once one is made. A client plays playlist where there is one, else file. Its URLs are signed for an hour or two: read the story again for new ones.",
+      "properties": {
+        "duration": {
+          "description": "Its length, in milliseconds.",
+          "type": "integer"
+        },
+        "file": {
+          "description": "The clip as one file, played as it downloads and seekable with HTTP range requests: until it is transcoded, the clip as its author recorded it (MP4 or WebM); after, an MP4 of it, for a player with no HLS, absent until one is made.",
+          "format": "uri",
+          "type": "string"
+        },
+        "muted": {
+          "description": "Whether it has no sound.",
+          "type": "boolean"
+        },
+        "overlay": {
+          "description": "Its text and stickers on a transparent image of its frame, to draw over it.",
+          "format": "uri",
+          "type": "string"
+        },
+        "playlist": {
+          "description": "Its HLS playlist, once it is transcoded: absent until then.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "duration"
       ],
       "type": "object"
     },

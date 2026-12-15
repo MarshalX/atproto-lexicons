@@ -47,12 +47,6 @@
               },
               "description": "週ごとの気分。本人にだけ返す。"
             },
-            "words": {
-              "type": "array",
-              "items": {
-                "type": "unknown"
-              }
-            },
             "emojis": {
               "type": "array",
               "items": {
@@ -80,12 +74,23 @@
                 "empty"
               ]
             },
+            "botActor": {
+              "type": "unknown",
+              "description": "流行語大賞の一言に添える botたん（名前・アバター）。buzzwords があるときだけ返す。"
+            },
             "weekdays": {
               "type": "array",
               "items": {
                 "type": "unknown"
               },
               "description": "月〜日の投稿数。本人にだけ返す。"
+            },
+            "buzzwords": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              },
+              "description": "全肯定流行語大賞（言葉と botたんの一言）。先頭が大賞、続く最大2語がノミネート。回数は含めない。"
             },
             "reviewLang": {
               "type": "string"
@@ -110,7 +115,7 @@
           }
         }
       },
-      "description": "ふりかえり（年末の1年のまとめ）。本人には週ごとの気分・時間帯ごとの投稿数・言葉と絵文字の回数・よく関わった人を含めて返す。本人以外には、本人がシェアしている間だけ、気分と時間帯とよく関わった人を除き、言葉と絵文字は大きさの段階（weight）だけで返す。シェアしていなければ NotFound。"
+      "description": "ふりかえり（年末の1年のまとめ）。本人には週ごとの気分・時間帯ごとの投稿数・絵文字の回数・よく関わった人を含めて返す。本人以外には、本人がシェアしている間だけ、気分と時間帯とよく関わった人を除き、絵文字は大きさの段階（weight）だけで返す。全肯定流行語大賞は本人にも本人以外にも同じものを回数なしで返す。シェアしていなければ NotFound。"
     }
   },
   "$type": "com.atproto.lexicon.schema",

@@ -231,12 +231,12 @@
     {
       "domain": "atstore.fyi",
       "status": "full",
-      "lexicons": 12,
-      "generated": 12,
+      "lexicons": 14,
+      "generated": 14,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 6,
-        "query": 4,
+        "query": 5,
         "procedure": 0,
         "subscription": 0
       },
@@ -776,8 +776,8 @@
     {
       "domain": "leaflet.pub",
       "status": "full",
-      "lexicons": 53,
-      "generated": 53,
+      "lexicons": 54,
+      "generated": 54,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 15,
@@ -1200,11 +1200,11 @@
     {
       "domain": "release.software",
       "status": "full",
-      "lexicons": 6,
-      "generated": 6,
+      "lexicons": 13,
+      "generated": 13,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 4,
+        "record": 6,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -1440,12 +1440,12 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 148,
-      "generated": 145,
+      "lexicons": 149,
+      "generated": 146,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 35,
-        "query": 60,
+        "query": 61,
         "procedure": 47,
         "subscription": 0
       },
@@ -1742,17 +1742,19 @@
     },
     {
       "domain": "zeens.app",
-      "status": "full",
-      "lexicons": 67,
-      "generated": 67,
+      "status": "partial",
+      "lexicons": 70,
+      "generated": 69,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 24,
-        "query": 42,
+        "query": 44,
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [],
+      "skipped_lexicons": [
+        "app.zeens.groupSpace"
+      ],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1794,6 +1796,7 @@
     "Skipped app.offprint.actor.profile.json: defs.main.record.key: Value error, Record key must be 'any', 'nsid', 'tid' or 'literal:<record key>'",
     "Skipped app.offprint.block.horizontalRule.json: defs.main.object.properties: Input should be a valid dictionary",
     "Skipped app.offprint.richtext.facet.json: defs.bold.object.properties: Input should be a valid dictionary; defs.code.object.properties: Input should be a valid dictionary; defs.italic.object.properties: Input should be a valid dictionary; defs.underline.object.properties: Input should be a valid dictionary; defs.strikethrough.object.properties: Input should be a valid dictionary",
+    "Skipped app.zeens.groupSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped at.atmosynth.band.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped at.atmosynth.sketchbook.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped at.marque.portfolio.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",

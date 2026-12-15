@@ -2,14 +2,25 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "detail": "Create, update, and delete all software.release records.",
+      "detail": "Manage projects, manifests, versions, channels, and bulletins, and publish immutable bulletin events.",
       "permissions": [
         {
           "collection": [
             "software.release.project",
             "software.release.manifest",
             "software.release.version",
-            "software.release.channel"
+            "software.release.channel",
+            "software.release.bulletin"
+          ],
+          "resource": "repo",
+          "type": "permission"
+        },
+        {
+          "action": [
+            "create"
+          ],
+          "collection": [
+            "software.release.bulletin.event"
           ],
           "resource": "repo",
           "type": "permission"

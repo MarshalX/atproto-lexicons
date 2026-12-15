@@ -1,0 +1,75 @@
+{
+  "id": "com.suibari.nagi.getAdventPresent",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "NotFound"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "year",
+            "actor"
+          ],
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "actor": {
+              "type": "unknown",
+              "description": "受け取った人（ActorView）。"
+            },
+            "message": {
+              "ref": "#message",
+              "type": "ref"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 64
+          }
+        }
+      },
+      "description": "アドカレのプレゼントカード（12月に投稿かリアクションをしたが、その年のカードに選ばれなかった人へ 12/25 に渡すカード）。公開 URL とその OGP 画像のために未認証で読める。値が無い・カードに選ばれた人・アカウントが使えない・12/25 0:00 より前のときは NotFound。受け取った人と、botたんが書いた個別の文面（message、公開投稿のある人だけ）を返す。message が無ければクライアントが定型文を出す。"
+    },
+    "message": {
+      "type": "object",
+      "required": [
+        "titleJa",
+        "titleEn",
+        "commentJa",
+        "commentEn"
+      ],
+      "properties": {
+        "titleEn": {
+          "type": "string"
+        },
+        "titleJa": {
+          "type": "string"
+        },
+        "commentEn": {
+          "type": "string"
+        },
+        "commentJa": {
+          "type": "string"
+        }
+      },
+      "description": "botたんが受け取った人の12月の公開投稿から書いた、プレゼントカードの個別の見出しと一言。公開投稿の無い人・書けなかった人には付かず、クライアントは定型文を出す。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

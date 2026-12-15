@@ -16,6 +16,11 @@
             "format": "at-uri",
             "description": "The group's photo feed: an app.zeens.collection (community: true) in this repo."
           },
+          "site": {
+            "ref": "#site",
+            "type": "ref",
+            "description": "The group's website, at the domain of its handle. Only a group whose handle is a domain of its own has one, and only while `enabled`. Zeens' own: no org.atgrp lexicon describes a site."
+          },
           "cover": {
             "type": "blob",
             "accept": [
@@ -113,6 +118,52 @@
         }
       },
       "description": "One rule, as org.atgrp.rule holds it."
+    },
+    "site": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "The site is on, at the domain of the group's handle."
+        },
+        "palette": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "A Studio palette id. Unknown ids render the design's default."
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "A short line above the group's name on the home page.",
+          "maxGraphemes": 100
+        },
+        "template": {
+          "type": "string",
+          "description": "The design. Unknown values render Studio.",
+          "knownValues": [
+            "studio",
+            "exhibit",
+            "index"
+          ]
+        },
+        "appearance": {
+          "type": "string",
+          "knownValues": [
+            "auto",
+            "light",
+            "dark"
+          ]
+        },
+        "typography": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Heading face id. Unknown ids render Inter."
+        }
+      },
+      "description": "How the group's website looks. The designs and palettes are those of app.zeens.portfolio's Studio, Exhibit and Index."
     }
   },
   "$type": "com.atproto.lexicon.schema",
