@@ -2,7 +2,7 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "An immutable record that lists the artifacts for a software release. Artifact digests, sizes, and locations are fixed when the manifest is created. Publishers MUST create a new manifest rather than edit an existing one. An update to an existing manifest is a possible sign of compromise. The manifest MUST be published in the same repository as the project it references.",
+      "description": "An immutable record that lists the artifacts for a software release. Artifact digests, sizes, and locations are fixed when the manifest is created. Publishers MUST create a new manifest rather than edit an existing one. Adoption, lifecycle, availability, security, and quality changes use software.release.bulletin and software.release.bulletin.event records; channel selection changes use software.release.channel moves. An update to an existing manifest is a possible sign of compromise. The manifest MUST be published in the same repository as the project it references.",
       "key": "tid",
       "record": {
         "properties": {

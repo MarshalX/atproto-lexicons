@@ -311,6 +311,27 @@
       },
       "description": "A person credited on a work or edition. The role and display name are always present. The profile reference is optional, carrying the AT-URI of that person's contributor profile when one exists and is known."
     },
+    "catalogSnapshotSeries": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Plain-text name of the series.",
+          "maxGraphemes": 500
+        },
+        "volume": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Plain-text volume designation of the edition within the series, as recorded in the catalog (for example '3' or '3.5'). Not necessarily a number.",
+          "maxGraphemes": 64
+        }
+      },
+      "description": "Series membership of an edition, nested inside #catalogSnapshotEdition."
+    },
     "catalogSnapshotEdition": {
       "type": "object",
       "properties": {
@@ -323,6 +344,11 @@
           "ref": "#editionFormat",
           "type": "ref",
           "description": "Physical or media format of the specific edition, if known."
+        },
+        "series": {
+          "ref": "#catalogSnapshotSeries",
+          "type": "ref",
+          "description": "Series the specific edition belongs to, present only when it has one."
         },
         "language": {
           "type": "string",

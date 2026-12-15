@@ -1,0 +1,28 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "withdrawn": {
+      "description": "Retracts the named event's claim. Consumers MUST stop treating that claim as current and retain the records and their links for audit. The target may itself be a correction or withdrawal. Withdrawing it MUST NOT reinstate any earlier claim, even when withdrawing a withdrawal. If the target is listed in the current bulletin, the publisher MUST remove it from all groups in the same commit as the withdrawal; the withdrawal need not be listed. This does not withdraw the version.",
+      "properties": {
+        "reason": {
+          "description": "Optional explanation of why the target is invalid.",
+          "maxGraphemes": 300,
+          "maxLength": 3000,
+          "type": "string"
+        },
+        "target": {
+          "description": "Strong reference to the software.release.bulletin.event being withdrawn. It MUST be same-DID and concern the same exact version strongRef.",
+          "ref": "com.atproto.repo.strongRef#main",
+          "type": "ref"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Meta-event variant definitions for software.release.bulletin.event records. This is a definition namespace, not a record collection.",
+  "id": "software.release.bulletin.event.meta",
+  "lexicon": 1
+}

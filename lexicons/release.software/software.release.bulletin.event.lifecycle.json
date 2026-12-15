@@ -1,0 +1,64 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "endOfDevelopment": {
+      "description": "The publisher ceases substantial modifications and feature development for this version; this does not claim that bug fixes, security fixes, support, or distribution have ended.",
+      "properties": {
+        "effective": {
+          "description": "When feature development ends.",
+          "format": "datetime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "effective"
+      ],
+      "type": "object"
+    },
+    "endOfDistribution": {
+      "description": "The publisher ceases distribution of this version through distribution channels it controls. It makes no claim about third-party copies.",
+      "properties": {
+        "effective": {
+          "description": "When publisher-controlled distribution ends.",
+          "format": "datetime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "effective"
+      ],
+      "type": "object"
+    },
+    "endOfLife": {
+      "description": "The publisher formally ceases all work for this version, including development, fixes, support, documentation, maintenance, and distribution; the version is retired.",
+      "properties": {
+        "effective": {
+          "description": "When the version reaches end of life.",
+          "format": "datetime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "effective"
+      ],
+      "type": "object"
+    },
+    "endOfSupport": {
+      "description": "The publisher ceases providing bug fixes and security fixes for this version. This does not by itself state that distribution has ended.",
+      "properties": {
+        "effective": {
+          "description": "When support ends.",
+          "format": "datetime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "effective"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Lifecycle event variant definitions for software.release.bulletin.event records. This is a definition namespace, not a record collection.",
+  "id": "software.release.bulletin.event.lifecycle",
+  "lexicon": 1
+}

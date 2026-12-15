@@ -17,6 +17,37 @@
       },
       "type": "object"
     },
+    "contentFiltersPref": {
+      "description": "What the viewer sees of galleries and stories labelled, by grain's moderators or their authors. Adult content (porn, sexual, graphic-media) is hidden while adultContent is off, whatever its setting; it is off for anyone signed out. A label left out takes its default: porn hide, sexual warn, graphicMedia warn, nudity warn.",
+      "properties": {
+        "adultContent": {
+          "default": false,
+          "description": "Whether the viewer, 18 or older, chose to see adult content as the settings below say.",
+          "type": "boolean"
+        },
+        "graphicMedia": {
+          "description": "Violence, blood or injury (the graphic-media label, and gore, its older name).",
+          "ref": "#labelVisibility",
+          "type": "ref"
+        },
+        "nudity": {
+          "description": "Artistic or non-erotic nudity (the nudity label). Not adult content: it applies with adultContent off too.",
+          "ref": "#labelVisibility",
+          "type": "ref"
+        },
+        "porn": {
+          "description": "Sexual activity or erotic nudity (the porn label).",
+          "ref": "#labelVisibility",
+          "type": "ref"
+        },
+        "sexual": {
+          "description": "Suggestive pictures meant for adults (the sexual label).",
+          "ref": "#labelVisibility",
+          "type": "ref"
+        }
+      },
+      "type": "object"
+    },
     "dismissedInvite": {
       "properties": {
         "group": {
@@ -78,6 +109,16 @@
         "items"
       ],
       "type": "object"
+    },
+    "labelVisibility": {
+      "description": "What a label does for the viewer: ignore, shown as if unlabelled; warn, covered until the viewer chooses to see it; hide, left out of feeds and lists, and covered where opened.",
+      "knownValues": [
+        "ignore",
+        "warn",
+        "hide"
+      ],
+      "maxLength": 16,
+      "type": "string"
     },
     "messageMe": {
       "properties": {
@@ -222,7 +263,8 @@
           "#notificationsPref",
           "#dismissedInvitesPref",
           "#dismissedNoticesPref",
-          "#chatPref"
+          "#chatPref",
+          "#contentFiltersPref"
         ],
         "type": "union"
       },

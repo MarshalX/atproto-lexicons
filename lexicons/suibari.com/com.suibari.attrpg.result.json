@@ -79,5 +79,5 @@
   },
   "$type": "com.atproto.lexicon.schema",
   "lexicon": 1,
-  "description": "あっとTRPG の冒険の結果。遊んだ人の PDS に 1 冒険 1 件残す。キャラごとの生還・全滅回数は、このレコードからの被リンク数で数える。"
+  "description": "あっとTRPG の冒険の結果。遊んだ人の PDS に 1 冒険 1 件残す。公開キャラがいない冒険も、シナリオブックのために残す（clear・gameover は空）。キャラごとの生還・全滅回数は、このレコードからの被リンク数で数える。"
 }

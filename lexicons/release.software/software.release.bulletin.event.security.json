@@ -1,0 +1,149 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "artifactCompromised": {
+      "description": "A specific declared artifact is known or reasonably believed to contain unauthorized or malicious content despite retaining its declared identity.",
+      "properties": {
+        "artifact": {
+          "description": "CID of the affected artifact bytes as declared by the manifest.",
+          "format": "cid",
+          "type": "string"
+        },
+        "description": {
+          "description": "State the basis and scope of the artifact compromise determination. MUST NOT be whitespace-only.",
+          "maxGraphemes": 300,
+          "maxLength": 3000,
+          "minGraphemes": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact",
+        "description"
+      ],
+      "type": "object"
+    },
+    "compromised": {
+      "description": "The version as a whole is known or reasonably believed to have been produced, published, or distributed under unauthorized control.",
+      "properties": {
+        "description": {
+          "description": "State the basis and scope of the compromise determination. MUST NOT be whitespace-only.",
+          "maxGraphemes": 300,
+          "maxLength": 3000,
+          "minGraphemes": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "type": "object"
+    },
+    "credentialCompromise": {
+      "description": "A credential used to build, sign, publish, or distribute this version is known or reasonably believed to have been compromised.",
+      "properties": {
+        "description": {
+          "description": "Describe the affected credential class and impact. MUST NOT be whitespace-only or include secrets.",
+          "maxGraphemes": 300,
+          "maxLength": 3000,
+          "minGraphemes": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "type": "object"
+    },
+    "integrityFailure": {
+      "description": "Bytes obtained for a declared artifact failed verification against the manifest's expected CID or size. This reports a verification failure and does not redefine the artifact.",
+      "properties": {
+        "artifact": {
+          "description": "Expected CID of the artifact as declared by the manifest.",
+          "format": "cid",
+          "type": "string"
+        },
+        "description": {
+          "description": "Identify the failed check and affected location. MUST NOT be whitespace-only.",
+          "maxGraphemes": 300,
+          "maxLength": 3000,
+          "minGraphemes": 1,
+          "type": "string"
+        },
+        "observedCid": {
+          "description": "CID of the bytes actually obtained, when complete bytes were available to hash.",
+          "format": "cid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact",
+        "description"
+      ],
+      "type": "object"
+    },
+    "vulnerability": {
+      "description": "This version is affected by one identified security vulnerability. Publish a separate event for each distinct vulnerability. No generic effective time is defined: identifier authorities describe vulnerability timelines, while createdAt only records publication of this event.",
+      "properties": {
+        "identifiers": {
+          "description": "Public identifiers for the same vulnerability. Multiple entries assert aliases, not separate issues. Entries MUST be unique by scheme and identifier and use the assigning authority's canonical spelling.",
+          "items": {
+            "ref": "#vulnerabilityIdentifier",
+            "type": "ref"
+          },
+          "minLength": 1,
+          "type": "array"
+        },
+        "references": {
+          "description": "Optional supporting or authoritative URIs for this vulnerability. Entries MUST be unique; consumers MUST treat their contents as external information rather than part of this immutable event.",
+          "items": {
+            "format": "uri",
+            "type": "string"
+          },
+          "maxLength": 20,
+          "type": "array"
+        },
+        "summary": {
+          "description": "Optional concise human-readable description of the vulnerability's relevance or impact on this version. It does not replace the authoritative identifier records.",
+          "maxGraphemes": 300,
+          "maxLength": 3000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifiers"
+      ],
+      "type": "object"
+    },
+    "vulnerabilityIdentifier": {
+      "description": "A vulnerability identifier qualified by its naming scheme. The scheme vocabulary is open so identifiers from additional authorities can be represented without a Lexicon revision.",
+      "properties": {
+        "identifier": {
+          "description": "Identifier in the scheme's canonical spelling, without adding or removing a scheme prefix defined by that authority. Consumers MUST compare it according to the named scheme rather than assuming universal case or normalization rules.",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "scheme": {
+          "description": "Lowercase identifier scheme or assigning authority. cve denotes CVE IDs, ghsa denotes GitHub Security Advisory IDs, and osv denotes OSV IDs. Known values are not exhaustive; consumers MUST preserve unknown schemes and MUST NOT reinterpret them as a known scheme.",
+          "knownValues": [
+            "cve",
+            "ghsa",
+            "osv"
+          ],
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "scheme",
+        "identifier"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Security event variant definitions for software.release.bulletin.event records. This is a definition namespace, not a record collection.",
+  "id": "software.release.bulletin.event.security",
+  "lexicon": 1
+}

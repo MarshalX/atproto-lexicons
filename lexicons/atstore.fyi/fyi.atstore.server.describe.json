@@ -16,6 +16,11 @@
             "methods"
           ],
           "properties": {
+            "did": {
+              "type": "string",
+              "format": "did",
+              "description": "Service DID. Use it as the aud of service-auth tokens, or with serviceId as the atproto-proxy target (did#atstore_appview)."
+            },
             "methods": {
               "type": "array",
               "items": {
@@ -27,6 +32,11 @@
               "type": "string",
               "maxLength": 256
             },
+            "serviceId": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "Fragment of the service entry in the DID document (#atstore_appview)."
+            },
             "publicReads": {
               "type": "boolean"
             },
@@ -37,6 +47,17 @@
               "type": "integer"
             },
             "defaultListingLimit": {
+              "type": "integer"
+            },
+            "authenticatedMethods": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "description": "Methods that act for an account and need service auth."
+            },
+            "maxNotificationLimit": {
               "type": "integer"
             },
             "reviewsWrittenOnAuthorRepo": {
