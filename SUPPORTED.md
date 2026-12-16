@@ -1,6 +1,6 @@
 # Supported services
 
-2821 of 2900 lexicons are packaged. Another 17 ship with the SDK itself.
+2824 of 2903 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -47,14 +47,14 @@
 | `gainforest.app` | Full | 38 of 38 | 33 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 148 of 151 | 12 | 82 | 38 | 3 |  |
+| `grain.social` | Partial | 149 of 152 | 12 | 83 | 38 | 3 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |
 | `kipclip.com` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `knotless.dev` | Partial | 190 of 192 | 32 | 67 | 88 | 2 |  |
 | `leaflet.pub` | Full | 54 of 54 | 15 | 0 | 0 |  |  |
-| `lexicon.community` | Partial | 27 of 28 | 12 | 4 | 2 | 1 |  |
+| `lexicon.community` | Partial | 28 of 29 | 12 | 4 | 2 | 1 |  |
 | `lichen.wiki` | Partial | 11 of 12 | 5 | 5 | 0 | 1 |  |
 | `linkedclaims.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `logue.is` | Full | 19 of 19 | 2 | 0 | 0 |  |  |
@@ -107,7 +107,7 @@
 | `wisp.place` | Partial | 5 of 7 | 3 | 0 | 0 | 2 |  |
 | `witchsky.app` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
 | `xptracker.app` | Full | 2 of 2 | 1 | 0 | 0 |  |  |
-| `zeens.app` | Partial | 69 of 70 | 24 | 44 | 0 | 1 |  |
+| `zeens.app` | Partial | 70 of 71 | 24 | 44 | 0 | 1 |  |
 | `zelk.space` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
 | `zzstoatzz.io` | Full | 9 of 9 | 8 | 1 | 0 |  |  |
 

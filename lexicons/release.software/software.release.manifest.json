@@ -1,35 +1,35 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "software.release.manifest",
   "defs": {
     "main": {
-      "description": "An immutable record that lists the artifacts for a software release. Artifact digests, sizes, and locations are fixed when the manifest is created. Publishers MUST create a new manifest rather than edit an existing one. Adoption, lifecycle, availability, security, and quality changes use software.release.bulletin and software.release.bulletin.event records; channel selection changes use software.release.channel moves. An update to an existing manifest is a possible sign of compromise. The manifest MUST be published in the same repository as the project it references.",
       "key": "tid",
+      "type": "record",
       "record": {
-        "properties": {
-          "artifacts": {
-            "description": "Typed release artifact fragments. Distribution and integrity rules are specified by each artifact's schema.",
-            "items": {
-              "closed": false,
-              "refs": [],
-              "type": "union"
-            },
-            "type": "array"
-          },
-          "project": {
-            "description": "The software.release.project this release belongs to. Must be same-DID.",
-            "format": "at-uri",
-            "type": "string"
-          }
-        },
+        "type": "object",
         "required": [
           "project",
           "artifacts"
         ],
-        "type": "object"
+        "properties": {
+          "project": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The software.release.project this release belongs to. Must be same-DID."
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "refs": [],
+              "type": "union",
+              "closed": false
+            },
+            "description": "Typed release artifact fragments. Distribution and integrity rules are specified by each artifact's schema."
+          }
+        }
       },
-      "type": "record"
+      "description": "An immutable record that lists the artifacts for a software release. Artifact digests, sizes, and locations are fixed when the manifest is created. Publishers MUST create a new manifest rather than edit an existing one. Adoption, lifecycle, availability, security, and quality changes use software.release.bulletin and software.release.bulletin.event records; channel selection changes use software.release.channel moves. An update to an existing manifest is a possible sign of compromise. The manifest MUST be published in the same repository as the project it references."
     }
   },
-  "id": "software.release.manifest",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

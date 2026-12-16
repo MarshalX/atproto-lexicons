@@ -1,6 +1,85 @@
 {
   "$type": "com.atproto.lexicon.schema",
   "defs": {
+    "automaticAction": {
+      "description": "Something grain did of its own: a label its labeler gave automatically, in public or in a private account's space, or the hold of a known-CSAM match.",
+      "properties": {
+        "childSafety": {
+          "description": "Whether its account has a child-safety report or label, which only a person handles.",
+          "type": "boolean"
+        },
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "decidedAt": {
+          "description": "When a person negated or confirmed it.",
+          "format": "datetime",
+          "type": "string"
+        },
+        "id": {
+          "description": "The action's key, unique among actions: label:<n>, private:<n> or hold:<n>.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "What took it: a classifier's score, a threshold of reports from established accounts, an account's records labelled often, a bridged account's post, or a known-CSAM match.",
+          "knownValues": [
+            "classifier",
+            "reportThreshold",
+            "repeatOffender",
+            "bridged",
+            "csamHold"
+          ],
+          "type": "string"
+        },
+        "private": {
+          "description": "Whether it labels a record in a private account's space, which grain keeps to itself and serves no one.",
+          "type": "boolean"
+        },
+        "reason": {
+          "description": "Why: the classifier and its score, the reports or labels counted, or what the CSAM service said.",
+          "type": "string"
+        },
+        "report": {
+          "description": "The open report on its subject, which resolving confirms it by; a hold's own report.",
+          "type": "integer"
+        },
+        "state": {
+          "description": "standing: it holds, waiting on a person; negated: a person took it back (a hold: dismissed); confirmed: a person gave it as their own (a hold: resolved).",
+          "knownValues": [
+            "standing",
+            "negated",
+            "confirmed"
+          ],
+          "type": "string"
+        },
+        "subject": {
+          "description": "An account's bare DID, a record's at:// URI, or a record's at:space/ URI in a private account's space.",
+          "format": "uri",
+          "type": "string"
+        },
+        "subjectDid": {
+          "description": "The account the subject is, or whose record or space it is.",
+          "format": "did",
+          "type": "string"
+        },
+        "val": {
+          "description": "The label given; csae for a hold.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "subject",
+        "subjectDid",
+        "val",
+        "state",
+        "childSafety",
+        "createdAt"
+      ],
+      "type": "object"
+    },
     "classifierCount": {
       "properties": {
         "classifier": {
@@ -118,6 +197,10 @@
         "createdAt": {
           "format": "datetime",
           "type": "string"
+        },
+        "hold": {
+          "description": "Whether it holds its subject out of view while it is open, as a known-CSAM match files one.",
+          "type": "boolean"
         },
         "id": {
           "type": "integer"

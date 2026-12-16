@@ -1,0 +1,84 @@
+{
+  "id": "app.zeens.discussionPoll",
+  "defs": {
+    "main": {
+      "type": "object",
+      "required": [
+        "options",
+        "endsAt"
+      ],
+      "properties": {
+        "endsAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When voting stops. The author may move it to extend the poll or end it early."
+        },
+        "voters": {
+          "type": "string",
+          "default": "public",
+          "description": "Who sees who voted for what: everyone, the poll's author alone, or nobody. A vote keeps the most private setting it was given.",
+          "knownValues": [
+            "public",
+            "author",
+            "anonymous"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "ref": "#option",
+            "type": "ref"
+          },
+          "maxLength": 6,
+          "minLength": 2
+        },
+        "results": {
+          "type": "string",
+          "default": "always",
+          "description": "When voters see the counts: right away, once resultsAfter people have voted, or when it ends. Its author always sees them.",
+          "knownValues": [
+            "always",
+            "afterVotes",
+            "afterEnd"
+          ]
+        },
+        "multiple": {
+          "type": "boolean",
+          "description": "Voters may pick more than one answer."
+        },
+        "openAnswers": {
+          "type": "boolean",
+          "description": "Voters may add answers of their own, which others can then pick."
+        },
+        "resultsAfter": {
+          "type": "integer",
+          "maximum": 1000,
+          "minimum": 1,
+          "description": "With afterVotes: how many people vote before the counts show."
+        }
+      },
+      "description": "A poll on a group discussion or reply. The post's text (a discussion's title) is the question, and the poll goes wherever the post does, so one in a members-only group stays its members'. Votes are kept by Zeens, not in voters' repos, so a poll can be anonymous or show its voters to its author alone."
+    },
+    "option": {
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Stable within the poll. Votes name it."
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 800,
+          "maxGraphemes": 80
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

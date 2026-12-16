@@ -1,35 +1,35 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "software.release.authFull",
   "defs": {
     "main": {
+      "type": "permission-set",
+      "title": "Full release management",
       "detail": "Manage projects, manifests, versions, channels, and bulletins, and publish immutable bulletin events.",
       "permissions": [
         {
+          "type": "permission",
+          "resource": "repo",
           "collection": [
             "software.release.project",
             "software.release.manifest",
             "software.release.version",
             "software.release.channel",
             "software.release.bulletin"
-          ],
-          "resource": "repo",
-          "type": "permission"
+          ]
         },
         {
+          "type": "permission",
           "action": [
             "create"
           ],
+          "resource": "repo",
           "collection": [
             "software.release.bulletin.event"
-          ],
-          "resource": "repo",
-          "type": "permission"
+          ]
         }
-      ],
-      "title": "Full release management",
-      "type": "permission-set"
+      ]
     }
   },
-  "id": "software.release.authFull",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }
