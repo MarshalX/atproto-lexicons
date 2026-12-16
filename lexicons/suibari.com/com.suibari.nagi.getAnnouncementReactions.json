@@ -1,0 +1,65 @@
+{
+  "id": "com.suibari.nagi.getAnnouncementReactions",
+  "defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "uri",
+        "reactions"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "reactions": {
+          "type": "array",
+          "items": {
+            "type": "unknown"
+          }
+        }
+      }
+    },
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "ref": "#item",
+                "type": "ref"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "uris"
+        ],
+        "properties": {
+          "uris": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "maxLength": 50,
+            "minLength": 1
+          }
+        }
+      },
+      "description": "お知らせ（com.suibari.nagi.announcement）に付いたリアクションを返す。送り手の一覧と件数は、運営者を含む誰にも返さない。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

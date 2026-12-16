@@ -98,10 +98,30 @@
               },
               "maxLength": 32
             },
+            "showProfileApps": {
+              "type": "boolean",
+              "description": "プロフィールに使っているアプリを出すか。送らなければ変更しない。"
+            },
             "detectedTimezone": {
               "type": "string",
               "maxLength": 64,
               "description": "Nagi を開いたときにブラウザが検出したタイムゾーン（IANA 名）。手動で選んでいる間は送らない。UTC や Etc/* は受け取っても使わない。"
+            },
+            "profileAppChoice": {
+              "type": "object",
+              "required": [
+                "id",
+                "shown"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "shown": {
+                  "type": "boolean"
+                }
+              },
+              "description": "1アプリだけ出す・止める。ほかのアプリの状態は変えない。登録に無い id は 400。"
             },
             "feedTabsUpdatedAt": {
               "type": "string",
@@ -116,6 +136,15 @@
               },
               "maxLength": 100,
               "description": "年ごとの既読ハッシュ。過去の版は蓄積せず、現在の年表内容と一致する版だけを保存する。"
+            },
+            "announcementsClosed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "maxLength": 50,
+              "description": "閉じたお知らせの id。足すだけで、開いた状態へは戻せない。"
             },
             "languagePreferences": {
               "ref": "com.suibari.nagi.getPreferences#languagePreferences",
@@ -238,9 +267,20 @@
               },
               "maxLength": 32
             },
+            "showProfileApps": {
+              "type": "boolean",
+              "description": "プロフィールに使っているアプリを出すか。未設定は true。"
+            },
             "feedTabsUpdatedAt": {
               "type": "string",
               "format": "datetime"
+            },
+            "profileAppChoices": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              },
+              "description": "アプリごとの表示の設定（ProfileAppChoice）。直近90日に使っているものと、既定から変えたもの。本人にだけ返す。"
             },
             "chronicleReadYears": {
               "type": "array",
@@ -249,6 +289,14 @@
                 "type": "ref"
               },
               "description": "年ごとの既読ハッシュ。過去の版は蓄積せず、現在の年表内容と一致する版だけを保存する。"
+            },
+            "announcementsClosed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "description": "閉じたお知らせの id。"
             },
             "languagePreferences": {
               "ref": "com.suibari.nagi.getPreferences#languagePreferences",

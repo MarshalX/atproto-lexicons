@@ -9880,12 +9880,16 @@
         "cid": "bafyreiglxg57u5p2a2qeizdxa5d5ka2zo26sqqzl6iy457yrttsmr3mfaq",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
+      "com.suibari.nagi.announcement": {
+        "cid": "bafyreih2pyzg42mdbyen2ywxdeszm7attjs5ouk24jkkbaqbnmymvt46pa",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
       "com.suibari.nagi.appLinks": {
         "cid": "bafyreighvracja4hk2tu7bkabrxu3wzvno3tvluvk5atcimgrwacxzb2tu",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.appviewAccess": {
-        "cid": "bafyreie6brbe7y7a7ablrsyfgaqjc7l74zjqmgtasw27k7hul74swkrxhi",
+        "cid": "bafyreidiopszpiyiq5qphpfzgdgt53nnbmleu7snzqsv35vpksy33cs6va",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.beginPrivateSpaceMigration": {
@@ -10002,6 +10006,14 @@
       },
       "com.suibari.nagi.getAffirmation": {
         "cid": "bafyreifr6pv7esm5gmcz4o5p2lc75bnrav4peyxxsi6go325oryb62nikm",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.getAnnouncementReactions": {
+        "cid": "bafyreigyrprdatewqtifyonrohdudu2ogojw2hzhivbst25ottlyzwvk24",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.getAnnouncements": {
+        "cid": "bafyreic5alyqxg775lh3twy4addqzdgjxhba2rffxf3s7zebct2mjosmoq",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getAppIcon": {
@@ -10133,7 +10145,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getPreferences": {
-        "cid": "bafyreiht2kpm5g4twf2ufzlwb2my72jvher3cttzicr42pd3kck5ajbjze",
+        "cid": "bafyreiecvt7ypqp5kgmyrwmwsyfnraulijk7ib53oeanxeb4h2hhfmgcvq",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getPrivateList": {
@@ -10146,6 +10158,10 @@
       },
       "com.suibari.nagi.getProfile": {
         "cid": "bafyreieczdrrzqweonbxgl2nbekjifn5wsy5kbfd7a4uf36wv5ashatqpm",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.getProfileApps": {
+        "cid": "bafyreigjzmb7l5tfloz2veaf2xfqx26gpypatoeqg4fkg2ce7vyckdkdce",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getProfileWebsite": {
@@ -10309,7 +10325,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.putPreferences": {
-        "cid": "bafyreiaalw2meefbro4s267fh32o2yscb7pokvbbvksxyvqpattq7rdoie",
+        "cid": "bafyreig5vayadmayxkpnrkbk223grvvuwtifjs3apydtfycenudgdmxd3m",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.putWrappedShare": {
@@ -11823,7 +11839,9 @@
     }
   },
   "unreachable": [
-    "podping.at"
+    "fedproxy.com",
+    "publicdomainrelay.com",
+    "vmx.cx"
   ],
   "unresolved": [
     "app.rocksky.mirror.defs",
@@ -11914,7 +11932,7 @@
     "standard.site": "2026-11-13",
     "stream.place": "2026-12-11",
     "substratum.cloud": "2026-12-08",
-    "suibari.com": "2026-12-15",
+    "suibari.com": "2026-12-16",
     "sylvanus.garden": "2026-11-13",
     "syui.ai": "2026-11-13",
     "tangled.org": "2026-11-13",

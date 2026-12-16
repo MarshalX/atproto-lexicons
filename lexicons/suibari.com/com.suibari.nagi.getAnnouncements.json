@@ -1,0 +1,117 @@
+{
+  "id": "com.suibari.nagi.getAnnouncements",
+  "defs": {
+    "link": {
+      "type": "object",
+      "required": [
+        "label",
+        "href"
+      ],
+      "properties": {
+        "href": {
+          "type": "string",
+          "description": "https のURLか、Nagi内のパス。"
+        },
+        "label": {
+          "ref": "#text",
+          "type": "ref"
+        }
+      }
+    },
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "announcements"
+          ],
+          "properties": {
+            "announcements": {
+              "type": "array",
+              "items": {
+                "ref": "#announcement",
+                "type": "ref"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Nagiの運営からのお知らせを、新しい順に返す。期限が切れたものは過去分として含み、公開前と取り下げたものは含まない。全員に同じ内容を返す。"
+    },
+    "text": {
+      "type": "object",
+      "required": [
+        "ja",
+        "en"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "description": "自動翻訳。"
+        },
+        "ja": {
+          "type": "string"
+        }
+      }
+    },
+    "announcement": {
+      "type": "object",
+      "required": [
+        "id",
+        "importance",
+        "publishedAt",
+        "expiresAt",
+        "title",
+        "body",
+        "links",
+        "subject"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "body": {
+          "ref": "#text",
+          "type": "ref",
+          "description": "太字・リンク・箇条書き・番号付きリスト・段落・罫線だけのMarkdown。"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "ref": "#link",
+            "type": "ref"
+          }
+        },
+        "title": {
+          "ref": "#text",
+          "type": "ref"
+        },
+        "subject": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref",
+          "description": "リアクションの対象（com.suibari.nagi.announcement）。"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "importance": {
+          "enum": [
+            "normal",
+            "important"
+          ],
+          "type": "string"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

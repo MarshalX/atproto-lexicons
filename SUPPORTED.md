@@ -1,6 +1,6 @@
 # Supported services
 
-2824 of 2903 lexicons are packaged. Another 17 ship with the SDK itself.
+2828 of 2907 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -91,7 +91,7 @@
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 127 of 128 | 31 | 42 | 36 | 1 |  |
 | `substratum.cloud` | Full | 19 of 19 | 1 | 1 | 0 |  |  |
-| `suibari.com` | Partial | 146 of 149 | 35 | 61 | 47 | 3 |  |
+| `suibari.com` | Partial | 150 of 153 | 36 | 64 | 47 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |

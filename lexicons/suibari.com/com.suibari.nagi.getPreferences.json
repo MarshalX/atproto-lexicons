@@ -79,10 +79,21 @@
               "maxLength": 32,
               "description": "お気に入り絵文字パレット。表示順そのまま。要素は #unicodeFavorite または #customFavorite。"
             },
+            "showProfileApps": {
+              "type": "boolean",
+              "description": "プロフィールに使っているアプリを出すか。未設定は true。"
+            },
             "feedTabsUpdatedAt": {
               "type": "string",
               "format": "datetime",
               "description": "省略時は、この利用者がまだ一度もタブをカスタムしていないことを表す（クライアントは既定タブを使う）。"
+            },
+            "profileAppChoices": {
+              "type": "array",
+              "items": {
+                "type": "unknown"
+              },
+              "description": "アプリごとの表示の設定（ProfileAppChoice）。直近90日に使っているものと、既定から変えたもの。本人にだけ返す。"
             },
             "chronicleReadYears": {
               "type": "array",
@@ -91,6 +102,14 @@
                 "type": "ref"
               },
               "description": "年ごとの既読ハッシュ。過去の版は蓄積せず、現在の年表内容と一致する版だけを保存する。"
+            },
+            "announcementsClosed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "description": "閉じたお知らせの id。"
             },
             "languagePreferences": {
               "ref": "#languagePreferences",
@@ -488,6 +507,10 @@
           "ref": "#notificationPreference",
           "type": "ref"
         },
+        "announcement": {
+          "ref": "#notificationPreference",
+          "type": "ref"
+        },
         "blueskyQuote": {
           "ref": "#notificationPreference",
           "type": "ref"
@@ -513,7 +536,7 @@
           "type": "ref"
         }
       },
-      "description": "通知の種別ごとの設定。Bluesky の app.bsky.notification.defs#preferences に倣う。省略したカテゴリは list / push とも true。botInteraction は botたんからの返信・メンション・リアクション（その3種別では人からのものと分けて扱う）。seasonal は季節の特別なお知らせ（アドベントカレンダーなど期間限定の催し）。bluesky で始まるカテゴリは Bluesky の通知の Push で、省略時は list / push とも false。list は使わない。"
+      "description": "通知の種別ごとの設定。Bluesky の app.bsky.notification.defs#preferences に倣う。省略したカテゴリは list / push とも true。botInteraction は botたんからの返信・メンション・リアクション（その3種別では人からのものと分けて扱う）。seasonal は季節の特別なお知らせ（アドベントカレンダーなど期間限定の催し）。announcement は Nagiからのお知らせの Push で、list は使わない。bluesky で始まるカテゴリは Bluesky の通知の Push で、省略時は list / push とも false。list は使わない。"
     }
   },
   "$type": "com.atproto.lexicon.schema",
