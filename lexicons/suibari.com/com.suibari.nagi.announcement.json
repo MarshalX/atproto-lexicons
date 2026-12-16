@@ -1,0 +1,29 @@
+{
+  "id": "com.suibari.nagi.announcement",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "id",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "Nagiのお知らせの印。本文は getAnnouncements で返し、このレコードには入れない。リアクションの subject が実在の PDS レコードを要求するため、botたんの repo にお知らせごとに1つ置く。rkey は id と同じ。AppView は索引しない。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

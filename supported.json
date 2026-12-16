@@ -1440,12 +1440,12 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 149,
-      "generated": 146,
+      "lexicons": 153,
+      "generated": 150,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 35,
-        "query": 61,
+        "record": 36,
+        "query": 64,
         "procedure": 47,
         "subscription": 0
       },
