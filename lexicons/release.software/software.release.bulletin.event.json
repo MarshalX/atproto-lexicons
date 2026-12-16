@@ -1,24 +1,18 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "software.release.bulletin.event",
   "defs": {
     "main": {
-      "description": "An immutable event about one exact software.release.version. Records are append-only: never update or delete an event to revise history; publish a withdrawn event to retract an erroneous claim, or publish a complete replacement event with a corrects strongRef to the original. The vocabulary and lifecycle meanings are aligned with ECMA-428 Common Lifecycle Enumeration (CLE) 1.0.0 where applicable, but this AT Protocol record is not a CLE document and does not conform to the CLE JSON schema. The TID orders publication, while createdAt records publication time; neither substitutes for observedAt (when a fetch failure was observed) or effective (when a declared transition applies).",
       "key": "tid",
+      "type": "record",
       "record": {
+        "type": "object",
+        "required": [
+          "version",
+          "createdAt",
+          "event"
+        ],
         "properties": {
-          "corrects": {
-            "description": "Previously published software.release.bulletin.event that this record replaces in full. Both events MUST have the same publisher DID and identical version strongRef (URI and CID); their event variants MAY differ. The new payload stands alone. Correcting a correction or withdrawal MUST NOT reinstate an earlier claim; publish the intended claim in full, retaining the earlier records and their links for audit. If the target is listed, the publisher MUST remove its references and curate the replacement as appropriate in the same commit. Current readers need not resolve corrects to interpret the replacement.",
-            "ref": "com.atproto.repo.strongRef#main",
-            "type": "ref"
-          },
-          "createdAt": {
-            "description": "Time this event was first published. It is immutable and is not necessarily the time the event takes effect or was discovered.",
-            "format": "datetime",
-            "type": "string"
-          },
           "event": {
-            "closed": false,
-            "description": "Open event union. When curated in a bulletin, display unknown events generically as a notice or advisory according to its group, with its exact $type and event strongRef. Do not infer severity or interpret unknown fields as instructions.",
             "refs": [
               "software.release.bulletin.event.lifecycle#endOfDevelopment",
               "software.release.bulletin.event.lifecycle#endOfSupport",
@@ -39,24 +33,30 @@
               "software.release.bulletin.event.quality#incorrectMetadata",
               "software.release.bulletin.event.meta#withdrawn"
             ],
-            "type": "union"
+            "type": "union",
+            "closed": false,
+            "description": "Open event union. When curated in a bulletin, display unknown events generically as a notice or advisory according to its group, with its exact $type and event strongRef. Do not infer severity or interpret unknown fields as instructions."
           },
           "version": {
-            "description": "Strong reference to the exact software.release.version affected by this event. Events and the version MUST be same-DID. If the same version URI later has another CID, this event remains about the original CID; the replacement is an integrity or compromise signal and MUST NOT be silently retargeted.",
             "ref": "com.atproto.repo.strongRef#main",
-            "type": "ref"
+            "type": "ref",
+            "description": "Strong reference to the exact software.release.version affected by this event. Events and the version MUST be same-DID. If the same version URI later has another CID, this event remains about the original CID; the replacement is an integrity or compromise signal and MUST NOT be silently retargeted."
+          },
+          "corrects": {
+            "ref": "com.atproto.repo.strongRef#main",
+            "type": "ref",
+            "description": "Previously published software.release.bulletin.event that this record replaces in full. Both events MUST have the same publisher DID and identical version strongRef (URI and CID); their event variants MAY differ. The new payload stands alone. Correcting a correction or withdrawal MUST NOT reinstate an earlier claim; publish the intended claim in full, retaining the earlier records and their links for audit. If the target is listed, the publisher MUST remove its references and curate the replacement as appropriate in the same commit. Current readers need not resolve corrects to interpret the replacement."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Time this event was first published. It is immutable and is not necessarily the time the event takes effect or was discovered."
           }
-        },
-        "required": [
-          "version",
-          "createdAt",
-          "event"
-        ],
-        "type": "object"
+        }
       },
-      "type": "record"
+      "description": "An immutable event about one exact software.release.version. Records are append-only: never update or delete an event to revise history; publish a withdrawn event to retract an erroneous claim, or publish a complete replacement event with a corrects strongRef to the original. The vocabulary and lifecycle meanings are aligned with ECMA-428 Common Lifecycle Enumeration (CLE) 1.0.0 where applicable, but this AT Protocol record is not a CLE document and does not conform to the CLE JSON schema. The TID orders publication, while createdAt records publication time; neither substitutes for observedAt (when a fetch failure was observed) or effective (when a declared transition applies)."
     }
   },
-  "id": "software.release.bulletin.event",
+  "$type": "com.atproto.lexicon.schema",
   "lexicon": 1
 }

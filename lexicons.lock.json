@@ -4738,11 +4738,11 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.applyLabel": {
-        "cid": "bafyreigzl2yw5oynvqryllscuz4qxz5txgbhr55x6u352k7a7ihrdy7qoi",
+        "cid": "bafyreidioz27vybieberb7pliginuce6rkwizygavwuktghhsi3ucjahue",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.defs": {
-        "cid": "bafyreihda5xmmmyyyztro3ojvmvsr5p523nwg57m5i3epvwmlxljjjlpbe",
+        "cid": "bafyreid3ikhtsiymxlvccycaexzzzzqey4knbvxyd4lujoymezdazhn2bu",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.getInfo": {
@@ -4766,7 +4766,11 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.getReviewSubject": {
-        "cid": "bafyreia5lr2dcmwkku5nij6h53n7kx6koekmoaoek4bke664crdqmzphfq",
+        "cid": "bafyreifzemt2v3bwj2rzces4iolqdouixzcgokfsgigczkfig3l3cfcnty",
+        "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
+      },
+      "social.grain.admin.listAutomaticActions": {
+        "cid": "bafyreifoj4pkrd6bhtlh5jk4wt5fxm5l6ot5carf743xgan6xby6dzpvcm",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.listLabelDefinitions": {
@@ -4774,7 +4778,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.listReports": {
-        "cid": "bafyreifsu2p6greg5iudsqyjymh3ddr76tzyaotpkcqpvr3lw6p4e5qusu",
+        "cid": "bafyreie7ihxwhqt56bb647pn7rdafbpyqbuxsfnbim5aewyrcp3pxhe3be",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.listRepos": {
@@ -4782,7 +4786,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.negateLabel": {
-        "cid": "bafyreibsqu3cpqopyxngyshq42gnkv5iaskcnfxvrkntsanahyam5vpwv4",
+        "cid": "bafyreibasx7a4gfgyfqotwidt774l6e5lbdzzsuazf7txx7fg2wv7olkb4",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.removeRepos": {
@@ -5150,7 +5154,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.story.defs": {
-        "cid": "bafyreifm6ouydzrmbyotjuxnfotirl2uee3cvkyjq24eh5j6f3ywxzccc4",
+        "cid": "bafyreihtxjo6ibty72bjnft7f5pf5rafc7226qgvtdkvmp6wyo5fluxjna",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.story.getArchive": {
@@ -5178,7 +5182,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.sync.refreshRecords": {
-        "cid": "bafyreicl27wsbhfyannhdqluumdkls5oufhojd5mntjqkf6q3fau6dmskq",
+        "cid": "bafyreiam2lfnaxih2wh7hvpdnhzjnqtj5objjtf2d5u3vxu6tg2ixroljm",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.unspecced.deleteAccount": {
@@ -6444,7 +6448,7 @@
         "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
       },
       "community.lexicon.calendar.event": {
-        "cid": "bafyreigqh6tvhgfifv647ns2jck3gwe6hvmqsehbow7zuhoviwle2esysm",
+        "cid": "bafyreig5zvfouk7mges325o6dcrw2nsjarq3dbin3th5uq75a6aiklfeti",
         "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
       },
       "community.lexicon.calendar.getEvent": {
@@ -6481,6 +6485,10 @@
       },
       "community.lexicon.location.hthree": {
         "cid": "bafyreic6xmiv4ycbcfvcvj5uu537ytl7hnjazcxf7hhd7g6o6s7p6tonky",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.location.place": {
+        "cid": "bafyreih6bgni4gsroobptfeqi3x5tlepsgyqhz5tfleeheufwvonj45sp4",
         "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
       },
       "community.lexicon.media.book.defs": {
@@ -11481,15 +11489,19 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.discussion": {
-        "cid": "bafyreieq5tn2y5vgcu24bd4kuzyp4zbmhifo7itd3jobs7bfzjxmfdnxmq",
+        "cid": "bafyreid5vg5v7tnieub7mhu6parmvds2efdyqyxtu7utufirrfs6t7db6u",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.discussionLike": {
         "cid": "bafyreidalgvmt4x2rl7u33ew7b4z22th7dvfubfg4f23jevwupv6ssfswy",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
+      "app.zeens.discussionPoll": {
+        "cid": "bafyreie7w5ouvzhxa72tnx6md3qklnxucbvu57sxmlwk2o5mvq3rbvbski",
+        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
+      },
       "app.zeens.discussionReply": {
-        "cid": "bafyreibsdxtd2vw3bitb47pccsjymt5pjihtgagxykv622baqrigjso6gy",
+        "cid": "bafyreib7rqf5r7fcvmuim2wg7bkt2znhh3dogj3b3ewljg5lw3arol6hbm",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.event": {
@@ -11810,7 +11822,9 @@
       }
     }
   },
-  "unreachable": [],
+  "unreachable": [
+    "podping.at"
+  ],
   "unresolved": [
     "app.rocksky.mirror.defs",
     "app.rocksky.song.defs.songViewBasic",
@@ -11856,14 +11870,14 @@
     "gainforest.app": "2026-12-13",
     "gamesgamesgamesgames.games": "2026-12-09",
     "gamethesky.com": "2026-11-13",
-    "grain.social": "2026-12-15",
+    "grain.social": "2026-12-16",
     "hypercerts.org": "2026-11-17",
     "jgs.me": "2026-11-13",
     "keytrace.dev": "2026-12-09",
     "kipclip.com": "2026-11-13",
     "knotless.dev": "2026-12-04",
     "leaflet.pub": "2026-12-15",
-    "lexicon.community": "2026-12-09",
+    "lexicon.community": "2026-12-16",
     "lichen.wiki": "2026-12-12",
     "linkedclaims.com": "2026-11-13",
     "logue.is": "2026-12-11",
@@ -11916,7 +11930,7 @@
     "wisp.place": "2026-12-15",
     "witchsky.app": "2026-11-13",
     "xptracker.app": "2026-11-13",
-    "zeens.app": "2026-12-15",
+    "zeens.app": "2026-12-16",
     "zelk.space": "2026-11-13",
     "zzstoatzz.io": "2026-11-13"
   }

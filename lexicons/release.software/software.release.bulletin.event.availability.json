@@ -1,76 +1,76 @@
 {
-  "$type": "com.atproto.lexicon.schema",
+  "id": "software.release.bulletin.event.availability",
   "defs": {
     "artifactUnavailable": {
-      "description": "The publisher observed a failed fetch of the expected artifact bytes from one source declared in the version's pinned manifest. This does not establish that other sources failed, that the bytes are compromised, or that the failure persists.",
-      "properties": {
-        "artifact": {
-          "description": "Expected byte CID declared for the selected source by the manifest fragment. Not the CID of the manifest record or the fragment.",
-          "format": "cid",
-          "type": "string"
-        },
-        "observedAt": {
-          "description": "When the failed attempt was observed, not when an outage began.",
-          "format": "datetime",
-          "type": "string"
-        },
-        "source": {
-          "description": "RFC 6901 JSON Pointer (plain string, not URI fragment) rooted at the exact manifest identified by the event's version. MUST select a single fetch source under /artifacts in accordance with that fragment's schema, with expected byte CID equal to artifact. Select the url field of an httpArtifact or the blob field of a blobArtifact. This is a selector, not a fetch instruction.",
-          "minLength": 1,
-          "type": "string"
-        }
-      },
+      "type": "object",
       "required": [
         "artifact",
         "source",
         "observedAt"
       ],
-      "type": "object"
-    },
-    "distributionRestored": {
-      "description": "Publisher-controlled distribution of this version resumes after a temporary suspension. This is a new transition, not a correction of the suspension, proof of artifact reachability, or reversal of endOfDistribution or endOfLife.",
       "properties": {
-        "effective": {
-          "description": "When distribution resumes.",
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "RFC 6901 JSON Pointer (plain string, not URI fragment) rooted at the exact manifest identified by the event's version. MUST select a single fetch source under /artifacts in accordance with that fragment's schema, with expected byte CID equal to artifact. Select the url field of an httpArtifact or the blob field of a blobArtifact. This is a selector, not a fetch instruction."
+        },
+        "artifact": {
+          "type": "string",
+          "format": "cid",
+          "description": "Expected byte CID declared for the selected source by the manifest fragment. Not the CID of the manifest record or the fragment."
+        },
+        "observedAt": {
+          "type": "string",
           "format": "datetime",
-          "type": "string"
+          "description": "When the failed attempt was observed, not when an outage began."
         }
       },
-      "required": [
-        "effective"
-      ],
-      "type": "object"
-    },
-    "distributionSuspended": {
-      "description": "Publisher-controlled distribution of this version is temporarily suspended; this is not a permanent end-of-distribution declaration.",
-      "properties": {
-        "effective": {
-          "description": "When the suspension begins.",
-          "format": "datetime",
-          "type": "string"
-        }
-      },
-      "required": [
-        "effective"
-      ],
-      "type": "object"
+      "description": "The publisher observed a failed fetch of the expected artifact bytes from one source declared in the version's pinned manifest. This does not establish that other sources failed, that the bytes are compromised, or that the failure persists."
     },
     "manifestUnavailable": {
-      "description": "The publisher observed a failed attempt to resolve or fetch the version's referenced manifest. This does not establish continuing unavailability, deletion, or a change in identity.",
-      "properties": {
-        "observedAt": {
-          "description": "When the failed attempt was observed, not when an outage began.",
-          "format": "datetime",
-          "type": "string"
-        }
-      },
+      "type": "object",
       "required": [
         "observedAt"
       ],
-      "type": "object"
+      "properties": {
+        "observedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the failed attempt was observed, not when an outage began."
+        }
+      },
+      "description": "The publisher observed a failed attempt to resolve or fetch the version's referenced manifest. This does not establish continuing unavailability, deletion, or a change in identity."
+    },
+    "distributionRestored": {
+      "type": "object",
+      "required": [
+        "effective"
+      ],
+      "properties": {
+        "effective": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When distribution resumes."
+        }
+      },
+      "description": "Publisher-controlled distribution of this version resumes after a temporary suspension. This is a new transition, not a correction of the suspension, proof of artifact reachability, or reversal of endOfDistribution or endOfLife."
+    },
+    "distributionSuspended": {
+      "type": "object",
+      "required": [
+        "effective"
+      ],
+      "properties": {
+        "effective": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the suspension begins."
+        }
+      },
+      "description": "Publisher-controlled distribution of this version is temporarily suspended; this is not a permanent end-of-distribution declaration."
     }
   },
-  "description": "Availability event variant definitions for software.release.bulletin.event records. This is a definition namespace, not a record collection.",
-  "id": "software.release.bulletin.event.availability",
-  "lexicon": 1
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "Availability event variant definitions for software.release.bulletin.event records. This is a definition namespace, not a record collection."
 }

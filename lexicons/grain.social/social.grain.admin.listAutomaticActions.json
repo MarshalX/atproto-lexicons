@@ -1,0 +1,67 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "What grain did of its own, newest first: the labels its labeler gave automatically (by a classifier, a threshold of reports from established accounts, or an account's records labelled often), in public or in a private account's space, and the holds of known-CSAM matches; each with whether it stands, a person negated it, or a person confirmed it. negateLabel undoes a label for good; resolveReport confirms one by its report. Requires an admin session.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "actions": {
+              "items": {
+                "ref": "social.grain.admin.defs#automaticAction",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "cursor": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "actions"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "Only actions of this kind.",
+            "knownValues": [
+              "classifier",
+              "reportThreshold",
+              "repeatOffender",
+              "bridged",
+              "csamHold"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "since": {
+            "description": "Only actions taken at or after this time.",
+            "format": "datetime",
+            "type": "string"
+          },
+          "until": {
+            "description": "Only actions taken at or before this time.",
+            "format": "datetime",
+            "type": "string"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.admin.listAutomaticActions",
+  "lexicon": 1
+}

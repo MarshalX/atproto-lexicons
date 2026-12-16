@@ -8,7 +8,7 @@
         "schema": {
           "properties": {
             "uri": {
-              "description": "An account's bare DID, or a record's at:// URI.",
+              "description": "An account's bare DID, a record's at:// URI, or a story's at:space/ URI in a private account's space, for a label the content filters read.",
               "format": "uri",
               "type": "string"
             },

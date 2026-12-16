@@ -34,6 +34,15 @@
           "cursor": {
             "type": "string"
           },
+          "kind": {
+            "description": "Only reports of this kind: a person's report, an appeal of what grain's moderators did, or a hold, which keeps its subject out of view while it is open, as a known-CSAM match files one.",
+            "knownValues": [
+              "report",
+              "appeal",
+              "hold"
+            ],
+            "type": "string"
+          },
           "label": {
             "type": "string"
           },
@@ -43,6 +52,11 @@
             "minimum": 1,
             "type": "integer"
           },
+          "since": {
+            "description": "Only reports made at or after this time.",
+            "format": "datetime",
+            "type": "string"
+          },
           "status": {
             "default": "open",
             "knownValues": [
@@ -50,6 +64,11 @@
               "resolved",
               "dismissed"
             ],
+            "type": "string"
+          },
+          "until": {
+            "description": "Only reports made at or before this time.",
+            "format": "datetime",
             "type": "string"
           }
         },

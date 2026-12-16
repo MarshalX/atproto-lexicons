@@ -673,12 +673,12 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 151,
-      "generated": 143,
+      "lexicons": 152,
+      "generated": 144,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 12,
-        "query": 82,
+        "query": 83,
         "procedure": 38,
         "subscription": 0
       },
@@ -792,8 +792,8 @@
     {
       "domain": "lexicon.community",
       "status": "partial",
-      "lexicons": 28,
-      "generated": 27,
+      "lexicons": 29,
+      "generated": 28,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 12,
@@ -1743,8 +1743,8 @@
     {
       "domain": "zeens.app",
       "status": "partial",
-      "lexicons": 70,
-      "generated": 69,
+      "lexicons": 71,
+      "generated": 70,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 24,
