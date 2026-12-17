@@ -244,7 +244,8 @@
         },
         "embed": {
           "refs": [
-            "#galleryEmbedView"
+            "#galleryEmbedView",
+            "#storyEmbedView"
           ],
           "type": "union"
         },
@@ -275,6 +276,24 @@
         "author",
         "text",
         "sentAt"
+      ],
+      "type": "object"
+    },
+    "storyEmbedView": {
+      "description": "A story a message replies to.",
+      "properties": {
+        "story": {
+          "description": "The story, where the viewer may still see it: as getStory answers it to them (a private account's to the followers it approved, a close friends' to those on its list), and, but to its author, within its 24 hours. Absent where it expired, was deleted or taken down, or does not show to the viewer: a reader says the story is unavailable.",
+          "ref": "social.grain.story.defs#storyView",
+          "type": "ref"
+        },
+        "uri": {
+          "description": "The story's record, as the message names it: its at:// URI, or its at:space/ URI where it is in a private account's space or a close friends'.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri"
       ],
       "type": "object"
     }

@@ -44,6 +44,10 @@
     },
     "storyAuthor": {
       "properties": {
+        "closeFriends": {
+          "description": "True where a live story of this author's the requesting account has not watched, or, having watched them all, any live one, is one the author shared with close friends alone (a storyView's closeFriendsSpace): its ring is drawn as close friends'. Only present when true.",
+          "type": "boolean"
+        },
         "lastViewedAt": {
           "description": "createdAt of the newest of this author's live stories the requesting account has watched. Compare against latestAt to tell whether the viewer is caught up. Only present for an authenticated viewer who has watched at least one.",
           "format": "datetime",
@@ -88,6 +92,10 @@
         },
         "cid": {
           "format": "cid",
+          "type": "string"
+        },
+        "closeFriendsSpace": {
+          "description": "The close friends space the story is in, as an at:space/ URI (social.grain.closeFriends): its author shared it with their close friends alone, whom Grain alone shows it to, the story's uri then its at:space/ URI, and its favorites and comments are written there. Kept apart from space, a private account's alone, as published. Absent for any other story.",
           "type": "string"
         },
         "commentCount": {

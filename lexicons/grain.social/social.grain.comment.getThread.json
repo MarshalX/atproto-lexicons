@@ -7,6 +7,10 @@
         "encoding": "application/json",
         "schema": {
           "properties": {
+            "closeFriendsSpace": {
+              "description": "The close friends space (social.grain.closeFriends) the subject, a story, is in, as an at:space/ URI, even with no comments: where a new comment and its replies are written. Absent for any other subject.",
+              "type": "string"
+            },
             "comments": {
               "items": {
                 "ref": "social.grain.comment.defs#commentView",

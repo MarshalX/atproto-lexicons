@@ -11,6 +11,10 @@
               "format": "datetime",
               "type": "string"
             },
+            "closeFriends": {
+              "description": "The viewer's own close friends space, as an at:space/<did>/social.grain.closeFriends/self URI, where Grain holds it read with its member list published, its PDS not refusing Grain, and someone on the list. Absent otherwise: adding the first close friend makes it (social.grain.graph.getCloseFriends), and removing the last leaves it unnamed.",
+              "type": "string"
+            },
             "missing": {
               "description": "Space methods grain needs that this PDS does not serve. Empty when supported; the full list when the PDS answers no describe at all.",
               "items": {

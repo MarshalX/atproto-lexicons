@@ -1,0 +1,280 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "day": {
+      "properties": {
+        "active": {
+          "description": "Accounts that called Grain signed in: none for a day past what is kept.",
+          "type": "integer"
+        },
+        "comments": {
+          "type": "integer"
+        },
+        "date": {
+          "description": "The day, UTC, as YYYY-MM-DD.",
+          "type": "string"
+        },
+        "failed": {
+          "description": "Requests it failed (5xx).",
+          "type": "integer"
+        },
+        "favorites": {
+          "type": "integer"
+        },
+        "follows": {
+          "type": "integer"
+        },
+        "galleries": {
+          "description": "Galleries posted.",
+          "type": "integer"
+        },
+        "requests": {
+          "description": "Requests grain-serve answered.",
+          "type": "integer"
+        },
+        "signups": {
+          "description": "Grain profiles made.",
+          "type": "integer"
+        },
+        "stories": {
+          "description": "Public stories posted.",
+          "type": "integer"
+        },
+        "writers": {
+          "description": "Accounts that posted a gallery or a story, favorited, commented or followed.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "date",
+        "signups",
+        "galleries",
+        "stories",
+        "favorites",
+        "comments",
+        "follows",
+        "writers",
+        "active",
+        "requests",
+        "failed"
+      ],
+      "type": "object"
+    },
+    "flag": {
+      "properties": {
+        "accounts": {
+          "description": "The accounts it is on for by name, whether or not it is on for everyone.",
+          "type": "integer"
+        },
+        "all": {
+          "description": "Whether it is on for everyone.",
+          "type": "boolean"
+        },
+        "changes": {
+          "description": "Each change to who it is on for that grain-serve saw, oldest first.",
+          "items": {
+            "ref": "#flagChange",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "signal": {
+          "description": "What counts as using what it gates, where grain-serve can see it.",
+          "type": "string"
+        },
+        "used": {
+          "description": "Accounts that did what signal says in the days asked. Absent with no signal.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "all",
+        "accounts",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "flagChange": {
+      "properties": {
+        "accounts": {
+          "type": "integer"
+        },
+        "all": {
+          "type": "boolean"
+        },
+        "at": {
+          "format": "datetime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "all",
+        "accounts"
+      ],
+      "type": "object"
+    },
+    "funnel": {
+      "description": "Of the accounts that took the first step in the days asked, how many took the second since.",
+      "properties": {
+        "name": {
+          "description": "The steps: a Grain profile made, then a gallery posted, a public story posted, or an account followed.",
+          "knownValues": [
+            "signup-gallery",
+            "signup-story",
+            "signup-follow"
+          ],
+          "type": "string"
+        },
+        "reached": {
+          "type": "integer"
+        },
+        "started": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "started",
+        "reached"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "How Grain is used, day by day, for its admins: what the network wrote, from the index; which methods were called and by how many accounts; who each feature flag is on for, when that changed, and how many used what it gates; and how many new accounts went on to post. Accounts are counted leaving out the internal ones: the admins and those any flag names. Which accounts called what is kept 30 days, so counts of accounts reach back no further. Requires an admin session.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "days": {
+              "description": "Each day asked, oldest first.",
+              "items": {
+                "ref": "#day",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "flags": {
+              "description": "Each feature flag HUD declares for Grain, by name.",
+              "items": {
+                "ref": "#flag",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "funnels": {
+              "items": {
+                "ref": "#funnel",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "internal": {
+              "description": "The internal accounts left out of every count of accounts: the admins and those any flag names.",
+              "type": "integer"
+            },
+            "methods": {
+              "description": "Each route called in the days asked, the most called first.",
+              "items": {
+                "ref": "#method",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "network": {
+              "ref": "#network",
+              "type": "ref"
+            }
+          },
+          "required": [
+            "internal",
+            "network",
+            "days",
+            "methods",
+            "flags",
+            "funnels"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "days": {
+            "default": 14,
+            "description": "How many days back, today (UTC) the last.",
+            "maximum": 90,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "method": {
+      "properties": {
+        "accounts": {
+          "description": "Accounts that called it signed in, in the days asked that are kept.",
+          "type": "integer"
+        },
+        "calls": {
+          "type": "integer"
+        },
+        "failed": {
+          "description": "Calls it failed (5xx).",
+          "type": "integer"
+        },
+        "route": {
+          "description": "The route as grain-serve matched it: an XRPC method's path, or a pattern, never a path with what it was asked of.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "route",
+        "calls",
+        "failed",
+        "accounts"
+      ],
+      "type": "object"
+    },
+    "network": {
+      "description": "The network as the index has it now.",
+      "properties": {
+        "accounts": {
+          "description": "Accounts with a Grain profile.",
+          "type": "integer"
+        },
+        "active30": {
+          "description": "The same, in the last 30 days.",
+          "type": "integer"
+        },
+        "active7": {
+          "description": "Accounts that called Grain signed in, in the last 7 days.",
+          "type": "integer"
+        },
+        "writers30": {
+          "description": "The same, in the last 30 days.",
+          "type": "integer"
+        },
+        "writers7": {
+          "description": "Accounts that posted a gallery or a story, favorited, commented or followed in the last 7 days.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "accounts",
+        "writers7",
+        "writers30",
+        "active7",
+        "active30"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "social.grain.admin.getUsage",
+  "lexicon": 1
+}

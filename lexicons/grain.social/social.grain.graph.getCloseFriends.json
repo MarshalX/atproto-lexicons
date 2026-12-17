@@ -1,0 +1,59 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "The viewer's close friends: the members writing and not reading of the viewer's close friends space (social.grain.closeFriends), other than Grain's moderation account, as Grain last read its published member list, shown, by DID. None where the viewer has no such space Grain holds. The viewer adds a friend with HUD's members (putMembers, the friend writing and not reading; making the space first, with Grain's appview reading and Grain's moderation account writing, where there is none) and takes one off with removeMembers, then calls social.grain.sync.refreshRecords with the space's at:space/ URI. Requires auth.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "cursor": {
+              "type": "string"
+            },
+            "friends": {
+              "items": {
+                "ref": "social.grain.actor.defs#profileView",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "matches": {
+              "description": "With q, up to 25 accounts it matches that the viewer may put on the list, best first: shown, not the viewer, neither blocking the other, no group. Each one's viewer.closeFriend says whether it is on the list already. Absent without q; empty where the closeFriends flag is off for the viewer.",
+              "items": {
+                "ref": "social.grain.graph.defs#followingItem",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "friends"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q": {
+            "description": "Words to find accounts to add by, as social.grain.actor.searchActors matches them: matches is answered beside the list, which they leave as it is.",
+            "maxLength": 300,
+            "type": "string"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.graph.getCloseFriends",
+  "lexicon": 1
+}

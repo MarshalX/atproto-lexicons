@@ -379,6 +379,11 @@
             "type": "ref"
           },
           "type": "array"
+        },
+        "viewer": {
+          "description": "The viewer's relationship with the account, where a list says it: of social.grain.notification.listNotifications' authors, following and followRequested.",
+          "ref": "#viewerState",
+          "type": "ref"
         }
       },
       "required": [
