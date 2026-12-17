@@ -11,6 +11,10 @@
           "format": "cid",
           "type": "string"
         },
+        "closeFriendsSpace": {
+          "description": "The close friends space the comment is in, as an at:space/ URI (social.grain.closeFriends), the comment's uri then its at:space/ URI: a comment on a story its author shared with close friends alone. Absent for any other comment.",
+          "type": "string"
+        },
         "createdAt": {
           "format": "datetime",
           "type": "string"

@@ -1,0 +1,70 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "The viewer's conversation with a story's author, to reply to the story, as a reply to a story goes to its author alone: getConvoAvailability's answer for the story's author, and the story, where the viewer may reply to it. Each message the viewer's client sends then replies to it (social.grain.chat.message#story), into their conversation, or one it starts as getConvoAvailability says. Requires auth.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "author": {
+              "description": "The story's author, by its URI, whom the reply goes to.",
+              "format": "did",
+              "type": "string"
+            },
+            "canChat": {
+              "description": "Whether the viewer can message the story's author, as getConvoAvailability answers it.",
+              "type": "boolean"
+            },
+            "convo": {
+              "description": "Their conversation, where they have one, as getConvoAvailability answers it.",
+              "ref": "social.grain.chat.defs#convoView",
+              "type": "ref"
+            },
+            "moderation": {
+              "description": "Grain's moderation account, which a conversation's starter names a member writing and not reading, as getConvoAvailability answers it.",
+              "format": "did",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why not, where canChat is false, as getConvoAvailability says it.",
+              "knownValues": [
+                "self",
+                "blocked",
+                "notAccepted",
+                "noSpaces"
+              ],
+              "type": "string"
+            },
+            "story": {
+              "description": "The story, where the viewer may reply to it: within its 24 hours, shown to them as getStory answers it, and not theirs. Absent otherwise.",
+              "ref": "social.grain.story.defs#storyView",
+              "type": "ref"
+            }
+          },
+          "required": [
+            "author",
+            "canChat"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "story": {
+            "description": "The story replied to: its at:// URI, or its at:space/ URI where it is in a private account's space or a close friends' (a storyView's uri).",
+            "maxLength": 4096,
+            "type": "string"
+          }
+        },
+        "required": [
+          "story"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.chat.getStoryReply",
+  "lexicon": 1
+}

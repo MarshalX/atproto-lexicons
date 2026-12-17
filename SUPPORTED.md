@@ -1,6 +1,6 @@
 # Supported services
 
-2828 of 2907 lexicons are packaged. Another 17 ship with the SDK itself.
+2831 of 2911 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -47,7 +47,7 @@
 | `gainforest.app` | Full | 38 of 38 | 33 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 149 of 152 | 12 | 83 | 38 | 3 |  |
+| `grain.social` | Partial | 152 of 156 | 12 | 86 | 38 | 4 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |

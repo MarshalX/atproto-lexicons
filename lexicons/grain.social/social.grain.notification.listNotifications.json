@@ -39,6 +39,40 @@
             "maximum": 100,
             "minimum": 1,
             "type": "integer"
+          },
+          "priority": {
+            "description": "Only notifications by accounts the viewer follows, as app.bsky.notification.listNotifications' priority.",
+            "type": "boolean"
+          },
+          "reasons": {
+            "description": "Only notifications of these reasons (social.grain.notification.defs#notificationItem's), as app.bsky.notification.listNotifications' reasons: all of them where none is given.",
+            "items": {
+              "knownValues": [
+                "gallery-favorite",
+                "gallery-comment",
+                "gallery-comment-mention",
+                "gallery-mention",
+                "comment-favorite",
+                "story-favorite",
+                "story-comment",
+                "story-mention",
+                "reply",
+                "follow",
+                "follow-request",
+                "group-admitted",
+                "group-removed",
+                "report-actioned",
+                "report-dismissed",
+                "moderation-takedown",
+                "moderation-restored",
+                "moderation-labeled",
+                "moderation-unlabeled",
+                "appeal-granted",
+                "appeal-denied"
+              ],
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "type": "params"

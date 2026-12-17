@@ -289,9 +289,10 @@
           "type": "string"
         },
         "embed": {
-          "description": "What it shared, as its record had it.",
+          "description": "What it shared, or the story it replied to, as its record had it.",
           "refs": [
-            "social.grain.chat.message#gallery"
+            "social.grain.chat.message#gallery",
+            "social.grain.chat.message#story"
           ],
           "type": "union"
         },

@@ -192,6 +192,10 @@
     },
     "viewerState": {
       "properties": {
+        "closeFriend": {
+          "description": "True where the account is on the viewer's close friends list (social.grain.graph.getCloseFriends). Told to the viewer alone, never to the account.",
+          "type": "boolean"
+        },
         "following": {
           "format": "at-uri",
           "type": "string"
