@@ -4,7 +4,7 @@
     "main": {
       "type": "permission-set",
       "title": "Zeens",
-      "detail": "Post and manage your photos, media library, collections, zeens, events, groups, portfolio and messages on Zeens.",
+      "detail": "Post and manage your photos, galleries, media library, collections, zeens, events, groups, portfolio and messages on Zeens.",
       "permissions": [
         {
           "type": "permission",
@@ -17,6 +17,7 @@
           "collection": [
             "app.zeens.post",
             "app.zeens.postMeta",
+            "app.zeens.gallery",
             "app.zeens.c2pa",
             "app.zeens.collection",
             "app.zeens.collectionItem",

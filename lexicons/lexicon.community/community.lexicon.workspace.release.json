@@ -1,0 +1,62 @@
+{
+  "id": "community.lexicon.workspace.release",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "tags",
+          "createdAt"
+        ],
+        "properties": {
+          "tags": {
+            "type": "array",
+            "items": {
+              "ref": "com.atproto.repo.strongRef",
+              "type": "ref"
+            },
+            "maxLength": 256,
+            "minLength": 1,
+            "description": "The tags in the release, one for each lexicon."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 100000,
+            "description": "What the release ships and why.",
+            "maxGraphemes": 10000
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 1200,
+            "description": "A short name for what the release ships, such as Winter update.",
+            "maxGraphemes": 120
+          },
+          "previous": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The release this one follows."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "ref": "com.atproto.repo.strongRef",
+              "type": "ref"
+            },
+            "maxLength": 256,
+            "description": "The com.atproto.lexicon.schema records that pins in the release resolve to outside it, one for each NSID."
+          }
+        }
+      },
+      "description": "A set of tags that ship together: one tag per lexicon and the lexicons they depend on."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

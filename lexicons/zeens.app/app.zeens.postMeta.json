@@ -64,8 +64,8 @@
               "ref": "#imageMeta",
               "type": "ref"
             },
-            "maxLength": 4,
-            "description": "Per-image extended metadata, indexed by position in the post's app.bsky.embed.images.images array."
+            "maxLength": 30,
+            "description": "Per-image extended metadata, indexed by position in the post's photos: app.bsky.embed.images.images, or for a gallery its embed items followed by app.zeens.gallery#extra (so up to 30)."
           },
           "license": {
             "type": "string",

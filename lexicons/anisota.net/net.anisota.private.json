@@ -26,6 +26,8 @@
         "net.anisota.chronicle.fieldwork",
         "net.anisota.chronicle.collection",
         "net.anisota.sync.state",
+        "net.anisota.moderation.batch",
+        "net.anisota.moderation.entry",
         "net.anisota.private.probe"
       ]
     }

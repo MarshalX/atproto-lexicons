@@ -1,0 +1,57 @@
+{
+  "id": "community.lexicon.workspace.tag",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "version",
+          "schema",
+          "schemaCid",
+          "createdAt"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "maxLength": 20000,
+            "maxGraphemes": 2000
+          },
+          "schema": {
+            "type": "unknown",
+            "description": "The lexicon the subject and its ancestors fold to, as a com.atproto.lexicon.schema record."
+          },
+          "subject": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The partial the tag names."
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The version, such as 1.1.0. It equals the part of the record key after the colon."
+          },
+          "previous": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The tag of the same NSID that this one follows."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "schemaCid": {
+            "type": "string",
+            "format": "cid",
+            "description": "The CID of the schema value."
+          }
+        }
+      },
+      "description": "One version of one lexicon: the lexicon its subject partial and every partial it descends from fold to. Tagging a partial accepts it and its ancestors. The record key is the draft's NSID, a colon, and the version."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

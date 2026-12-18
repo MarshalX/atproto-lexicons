@@ -2,7 +2,7 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "Nutrient (AgroConnect code list CL363)",
+      "description": "Nutrient (AgroConnect code list CL363). The record key is the chemical formula of the element or compound the content is expressed as, followed by the form or solubility, e.g. N-total, N-NH4, P2O5-ws, Fe-EDDHA. The CL363 code is in listEntry.thirdPartyIds (schemeId cl363).",
       "key": "any",
       "record": {
         "description": "",

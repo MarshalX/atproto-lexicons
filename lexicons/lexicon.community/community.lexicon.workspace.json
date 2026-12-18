@@ -1,0 +1,22 @@
+{
+  "id": "community.lexicon.workspace",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "space",
+      "title": "Lexicon workspace",
+      "collections": [
+        "community.lexicon.workspace.profile",
+        "community.lexicon.workspace.draft",
+        "community.lexicon.workspace.partial",
+        "community.lexicon.workspace.comment",
+        "community.lexicon.workspace.tag",
+        "community.lexicon.workspace.release",
+        "com.atproto.lexicon.schema"
+      ],
+      "description": "A space where people draft lexicons together, alone, with people the authority adds, or as an Atmosphere Group. The space key is a TID."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

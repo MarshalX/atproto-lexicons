@@ -1,0 +1,46 @@
+{
+  "id": "community.lexicon.workspace.comment",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "text",
+          "createdAt"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "A JSON Pointer (RFC 6901) to the location in the lexicon document the comment is about."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 20000,
+            "maxGraphemes": 2000
+          },
+          "subject": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The draft or partial the comment is about."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "suggestion": {
+            "ref": "community.lexicon.workspace.partial#change",
+            "type": "ref",
+            "description": "A change the commenter suggests."
+          }
+        }
+      },
+      "description": "Feedback on a draft or on one revision of a partial."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -673,12 +673,12 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 156,
-      "generated": 147,
+      "lexicons": 157,
+      "generated": 148,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 12,
-        "query": 86,
+        "query": 87,
         "procedure": 38,
         "subscription": 0
       },
@@ -793,17 +793,18 @@
     {
       "domain": "lexicon.community",
       "status": "partial",
-      "lexicons": 29,
-      "generated": 28,
+      "lexicons": 38,
+      "generated": 36,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 12,
+        "record": 18,
         "query": 4,
         "procedure": 2,
         "subscription": 0
       },
       "skipped_lexicons": [
-        "community.lexicon.calendar.collection"
+        "community.lexicon.calendar.collection",
+        "community.lexicon.workspace"
       ],
       "skipped_methods": [],
       "weakened_lexicons": []
@@ -1072,8 +1073,8 @@
     {
       "domain": "plyr.fm",
       "status": "partial",
-      "lexicons": 12,
-      "generated": 8,
+      "lexicons": 14,
+      "generated": 10,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 4,
@@ -1744,11 +1745,11 @@
     {
       "domain": "zeens.app",
       "status": "partial",
-      "lexicons": 71,
-      "generated": 70,
+      "lexicons": 72,
+      "generated": 71,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 24,
+        "record": 25,
         "query": 44,
         "procedure": 0,
         "subscription": 0
@@ -1811,6 +1812,7 @@
     "Skipped com.suibari.meyasuat.box.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped com.suibari.nagi.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped community.lexicon.calendar.collection.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
+    "Skipped community.lexicon.workspace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped computer.aesthetic.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped dev.knotless.orgSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped dev.knotless.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",

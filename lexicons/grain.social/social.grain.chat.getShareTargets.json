@@ -1,0 +1,108 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Whom the viewer may send a public gallery or story to in a message, as Share offers them: the accounts of their latest conversations, then those they follow, or with q those whose handle or name matches; each one the viewer can message (getConvoAvailability's canChat), with their conversation where they have one. Answers the subject as a message's embed, which each message the viewer's client sends carries, into that conversation, or one it starts as getConvoAvailability says, and the subject's page to copy or share. Requires auth.",
+      "errors": [
+        {
+          "description": "The subject is no public gallery or story shown to the viewer, or a story past its 24 hours.",
+          "name": "SubjectNotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "canChat": {
+              "description": "Whether the viewer can message anyone: false where their PDS serves no spaces, and targets is then empty.",
+              "type": "boolean"
+            },
+            "embed": {
+              "description": "The subject as a message shares it: a gallery by its strong ref, a story by its URI and CID with shared true.",
+              "refs": [
+                "social.grain.chat.message#gallery",
+                "social.grain.chat.message#story"
+              ],
+              "type": "union"
+            },
+            "moderation": {
+              "description": "Grain's moderation account, which a conversation's starter names a member writing and not reading, as getConvoAvailability answers it.",
+              "format": "did",
+              "type": "string"
+            },
+            "path": {
+              "description": "The subject's page on grain.social, its path after https://grain.social/ (profile/<handle>/gallery/<rkey>, profile/<handle>/story/<rkey>), to copy or share.",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why not, where canChat is false.",
+              "knownValues": [
+                "noSpaces"
+              ],
+              "type": "string"
+            },
+            "targets": {
+              "description": "Up to limit accounts, best first: without q, those of the viewer's conversations, the latest first, then those the viewer follows, the latest followed first; with q, those it matches. Each shown, not the viewer, and one the viewer can message.",
+              "items": {
+                "ref": "#target",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "embed",
+            "path",
+            "canChat",
+            "targets"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "limit": {
+            "default": 24,
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q": {
+            "description": "Words to find accounts by, as social.grain.actor.searchActors matches them, in place of the viewer's conversations and follows.",
+            "maxLength": 300,
+            "type": "string"
+          },
+          "subject": {
+            "description": "The gallery or story shared, by its at:// URI: public, shown to the viewer, a story within its 24 hours.",
+            "format": "at-uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "target": {
+      "description": "An account the viewer may send the subject to.",
+      "properties": {
+        "actor": {
+          "ref": "social.grain.actor.defs#profileView",
+          "type": "ref"
+        },
+        "convo": {
+          "description": "The viewer's conversation with them, its space's at:space/ URI, where they have one, as getConvoAvailability answers it: a message goes into it, else starts one.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "social.grain.chat.getShareTargets",
+  "lexicon": 1
+}
