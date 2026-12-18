@@ -36,12 +36,12 @@
           "type": "ref"
         },
         "porn": {
-          "description": "Sexual activity or erotic nudity (the porn label).",
+          "description": "Explicit sexual images (the porn label).",
           "ref": "#labelVisibility",
           "type": "ref"
         },
         "sexual": {
-          "description": "Suggestive pictures meant for adults (the sexual label).",
+          "description": "Sexually suggestive pictures, without nudity (the sexual label).",
           "ref": "#labelVisibility",
           "type": "ref"
         }

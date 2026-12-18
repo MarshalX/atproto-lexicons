@@ -68,6 +68,8 @@
             "net.anisota.lab.plasmodium",
             "net.anisota.lab.poetry",
             "net.anisota.lab.redaction",
+            "net.anisota.moderation.batch",
+            "net.anisota.moderation.entry",
             "net.anisota.private.probe"
           ]
         },
@@ -115,6 +117,8 @@
             "net.anisota.chronicle.fieldwork",
             "net.anisota.chronicle.collection",
             "net.anisota.sync.state",
+            "net.anisota.moderation.batch",
+            "net.anisota.moderation.entry",
             "net.anisota.private.probe"
           ]
         }

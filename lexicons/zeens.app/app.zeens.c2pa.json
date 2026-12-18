@@ -18,7 +18,7 @@
               "ref": "#credential",
               "type": "ref"
             },
-            "maxLength": 4,
+            "maxLength": 30,
             "minLength": 1,
             "description": "One entry per photo with a credential the creator chose to show. Sparse: a photo without one, or with the toggle off, has no entry. `index` and `blob` say which photo an entry is for."
           },
@@ -93,9 +93,9 @@
         },
         "index": {
           "type": "integer",
-          "maximum": 3,
+          "maximum": 29,
           "minimum": 0,
-          "description": "Position of the photo in the post's embed."
+          "description": "Position of the photo in the post: its embed, or for a gallery its embed items followed by app.zeens.gallery#extra."
         },
         "signer": {
           "type": "string",

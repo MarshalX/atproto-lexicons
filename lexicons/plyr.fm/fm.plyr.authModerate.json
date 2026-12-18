@@ -1,0 +1,63 @@
+{
+  "id": "fm.plyr.authModerate",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "plyr.fm moderation",
+      "detail": "review reports and act on them",
+      "description": "The review queue and its agent keys, for plyr.fm moderators. Request as include:fm.plyr.authModerate?aud=<the appview>, added from the queue page.",
+      "permissions": [
+        {
+          "lxm": [
+            "fm.plyr.moderation.getQueue"
+          ],
+          "type": "permission",
+          "resource": "rpc",
+          "inheritAud": true
+        },
+        {
+          "lxm": [
+            "fm.plyr.moderation.getSubject"
+          ],
+          "type": "permission",
+          "resource": "rpc",
+          "inheritAud": true
+        },
+        {
+          "lxm": [
+            "fm.plyr.moderation.emitEvent"
+          ],
+          "type": "permission",
+          "resource": "rpc",
+          "inheritAud": true
+        },
+        {
+          "lxm": [
+            "fm.plyr.moderation.createAgentKey"
+          ],
+          "type": "permission",
+          "resource": "rpc",
+          "inheritAud": true
+        },
+        {
+          "lxm": [
+            "fm.plyr.moderation.listAgentKeys"
+          ],
+          "type": "permission",
+          "resource": "rpc",
+          "inheritAud": true
+        },
+        {
+          "lxm": [
+            "fm.plyr.moderation.revokeAgentKey"
+          ],
+          "type": "permission",
+          "resource": "rpc",
+          "inheritAud": true
+        }
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

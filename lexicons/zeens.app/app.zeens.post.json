@@ -21,10 +21,11 @@
             "refs": [
               "app.bsky.embed.images",
               "app.bsky.embed.video",
+              "app.bsky.embed.gallery",
               "app.bsky.embed.recordWithMedia"
             ],
             "type": "union",
-            "description": "Photo or video embed. Reuses Bluesky embed lexicons, so a video is processed and served by Bluesky's video service whether or not the post itself is on Bluesky."
+            "description": "Photo, gallery or video embed. Reuses Bluesky embed lexicons, so a video is processed and served by Bluesky's video service whether or not the post itself is on Bluesky. A gallery (5 to 30 photos) holds its first ten here, the same as on Bluesky; the rest, and its slides, are in the app.zeens.gallery record at the same rkey."
           },
           "langs": {
             "type": "array",

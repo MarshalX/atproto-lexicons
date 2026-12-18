@@ -1,0 +1,37 @@
+{
+  "id": "community.lexicon.workspace.profile",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 1200,
+            "description": "The workspace's name, shown in lists and the page head.",
+            "maxGraphemes": 120
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "What the workspace is for.",
+            "maxGraphemes": 2000
+          }
+        }
+      },
+      "description": "A workspace's title and description. Readers take the one the space authority writes in its own repository, keyed self."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

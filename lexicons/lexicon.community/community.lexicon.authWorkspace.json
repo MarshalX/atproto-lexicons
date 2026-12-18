@@ -1,0 +1,48 @@
+{
+  "id": "community.lexicon.authWorkspace",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Lexicon workspaces",
+      "detail": "Read and write drafts, changes, comments, tags, releases, and archived lexicons in the workspaces you can open, and create, rename, and delete your own workspaces.",
+      "permissions": [
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "resource": "space",
+          "authority": "*",
+          "spaceType": "community.lexicon.workspace",
+          "collection": [
+            "community.lexicon.workspace.profile",
+            "community.lexicon.workspace.draft",
+            "community.lexicon.workspace.partial",
+            "community.lexicon.workspace.comment",
+            "community.lexicon.workspace.tag",
+            "community.lexicon.workspace.release",
+            "com.atproto.lexicon.schema"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read_self"
+          ],
+          "manage": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "resource": "space",
+          "spaceType": "community.lexicon.workspace"
+        }
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

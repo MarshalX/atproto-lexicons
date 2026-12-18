@@ -19,7 +19,7 @@
             "items": {
               "type": "unknown"
             },
-            "maxLength": 4,
+            "maxLength": 30,
             "description": "The app.zeens.c2pa#credential entries, if any, written as that record's images at publish time."
           },
           "meta": {
@@ -34,6 +34,10 @@
             "type": "string",
             "format": "record-key",
             "description": "The rkey the post and its postMeta are written at. Minted at scheduling time so a cross-link URL in the caption is correct in advance, and so publishing twice fails instead of posting twice."
+          },
+          "gallery": {
+            "type": "unknown",
+            "description": "For a gallery post, the app.zeens.gallery record body. Its `extra` keeps photos 11 and on referenced until publish. post and createdAt are replaced at publish time."
           },
           "createdAt": {
             "type": "string",

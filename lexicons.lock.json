@@ -198,7 +198,7 @@
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.codelist.fertilizer": {
-        "cid": "bafyreie723prjipo4plumgfj3p5jpxi3tsbhfvkdlyamreo77owlpfceey",
+        "cid": "bafyreiexbno2m4sah3mm7s5vuypre2fs2v77ot5q2diksawfplwtao2axm",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.codelist.fieldPhase": {
@@ -222,7 +222,7 @@
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.codelist.nutrient": {
-        "cid": "bafyreidsdr4q4shn5wsiauyx5xnadlsc2be3gv6ynixel2fdownb4iihai",
+        "cid": "bafyreicjikbklzevvlay5qbxpduhb4jmogdtmburbbe2z6y6byshauu6eu",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.codelist.operationMainCategory": {
@@ -274,7 +274,7 @@
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.codelist.unit": {
-        "cid": "bafyreiaobztk4m6njd6rroqk7bqklvctxr6ns42c35nluyjngqjbar5iuy",
+        "cid": "bafyreicqv54md3mola7hwrxkrwkjxiaajriqd7duoa3nyr4byddr5qzzrm",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.ecrop.authFootprintReader": {
@@ -348,7 +348,7 @@
     },
     "anisota.net": {
       "net.anisota.authFullApp": {
-        "cid": "bafyreibfnjovrgholjfexpfpin56ebvin3fqxcxpxhmbjy5rnc5pucg7au",
+        "cid": "bafyreidpwoqlobwxz5ydc73hqqux67267cr5tizgtoqpsahz2pl25o64ke",
         "did": "did:plc:lcieujcfkv4jx7gehsvok3pr"
       },
       "net.anisota.feed.draft": {
@@ -392,7 +392,7 @@
         "did": "did:plc:lcieujcfkv4jx7gehsvok3pr"
       },
       "net.anisota.private": {
-        "cid": "bafyreih6tejhlonx7uozzct4smgdh6r7seqhpirfgl65bhfw7x7crkys34",
+        "cid": "bafyreiebnxgavndskgwzue4it23sqfsulis2su22awtve3wd3fwweewoby",
         "did": "did:plc:lcieujcfkv4jx7gehsvok3pr"
       },
       "net.anisota.settings": {
@@ -4686,7 +4686,7 @@
     },
     "grain.social": {
       "social.grain.actor.defs": {
-        "cid": "bafyreiddlx7gou5jnrh427yn344rui4svdlbdxed4cchtlmdtlxka5zyzq",
+        "cid": "bafyreiapo75jibtgd5cbthdw27xkfvhglyp3v3msauqgtqtuduocskw5ui",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.actor.getFavorites": {
@@ -4742,7 +4742,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.defs": {
-        "cid": "bafyreibjjnxw72ntpg42en7wmqdx3ztsxz4aqb2ertrkiguyafualpbn64",
+        "cid": "bafyreicaikso43jvm5cess6ppyshzwhikkxtbpvkqmnrp3u3cqjk3ixhby",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.admin.getInfo": {
@@ -4814,7 +4814,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.authFull": {
-        "cid": "bafyreicagb4obyvuwjcps4sri24m6egmhl4qezliqgw2wq5ivtebsfkpmu",
+        "cid": "bafyreihj7mmy4y7x7okdeyj4ixkmsxi5axxwj5x6hczzgxe7hmxqjhb2g4",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.chat.convo": {
@@ -4822,7 +4822,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.chat.defs": {
-        "cid": "bafyreicu77od3uvgzbdla65ulubsyj2otn2j7zskfg2lgsnf55vuhetlzy",
+        "cid": "bafyreidd4qxrvb65kbjcryhziyymr32vhb2xpdpfiatnmz77aklytb6f24",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.chat.getConvoAvailability": {
@@ -4831,6 +4831,10 @@
       },
       "social.grain.chat.getMessages": {
         "cid": "bafyreihfkfrid7nid4vkseajz7vtzlsgnhuck5tefjwhexn2hj6t7rilvu",
+        "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
+      },
+      "social.grain.chat.getShareTargets": {
+        "cid": "bafyreih3vsd6mugt4rbnnku2lbb2jgsozzpr3u2znacqaiysmz5ictyi5m",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.chat.getStoryReply": {
@@ -4850,7 +4854,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.chat.message": {
-        "cid": "bafyreiemkeesdx6245vvt2pg7igtea2fu356serti5sj5enfwmoloa7dnm",
+        "cid": "bafyreiab23ovxwyxkodzrz27jfoxia47koobdwgtbnhd6f36hmoghqcx2m",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.chat.muteConvo": {
@@ -6439,6 +6443,10 @@
         "cid": "bafyreic5ejtxb5g47dvkl6anyfbmrczhilp2ultkl4sgk6b46mc6gpisea",
         "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
       },
+      "community.lexicon.authWorkspace": {
+        "cid": "bafyreiflljn4k4wfcftlhgs7kv56x6fpytmzdwb4l2xizabbdk7fnh4swi",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
       "community.lexicon.bookmarks.authManageBookmarks": {
         "cid": "bafyreiepvb6octnxkxf74vhi32tmehdyk2y5o46rbplm5dh4kdgmhvbj4i",
         "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
@@ -6537,6 +6545,38 @@
       },
       "community.lexicon.preference.ai": {
         "cid": "bafyreier5aqvanugzga4lwmc42q45fxhsrjkltqw4p5strgcmmfahxndja",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.workspace": {
+        "cid": "bafyreibhf2mcf7undrnmxmsufmujwyhzzbaxrvwoaddvwntyedamod2sn4",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.workspace.comment": {
+        "cid": "bafyreigutumv6oihsiulmrrlcx25nxvegzxb7jx7to3c3yb6ezwvmjolfy",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.workspace.draft": {
+        "cid": "bafyreifoemdc5jrgzcwsdpslcepebrvugt6cmmhgg3igmyxcpmqeghabxu",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.workspace.partial": {
+        "cid": "bafyreig7edwqpkmyx2uiibdfxgzarvlprurwl4dfjtcjy2ykarh73epd54",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.workspace.pinnedRef": {
+        "cid": "bafyreihvle7i75awqzpzxhbrwluuv767sdrmo6kta2bq2mu363xyqmbrfa",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.workspace.profile": {
+        "cid": "bafyreieghhadtqa3tblxb3ytjakhso6owlml7njalkbc7fopinz6wqiig4",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.workspace.release": {
+        "cid": "bafyreihfd2as4ymzq23xzeab3ejeodguihe65bqwnu6i22wca2czkoakle",
+        "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
+      },
+      "community.lexicon.workspace.tag": {
+        "cid": "bafyreihjy7zhcrtvlna2j46j3ph6butjktu2snsfksllsklljjctt4zxui",
         "did": "did:plc:mtr7qrqtcyseedx3jyr5o7db"
       }
     },
@@ -7414,8 +7454,16 @@
       }
     },
     "plyr.fm": {
+      "fm.plyr.authFull": {
+        "cid": "bafyreia6664yzyyaxswe7ffkrxuxhuirkjwmwduladimvli32xqsioxmoy",
+        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
+      },
       "fm.plyr.authFullApp": {
         "cid": "bafyreiginwhh2y3l3nakpqo2hyocwjizwjkj5rx4wnxjqkuot6xrbe6moi",
+        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
+      },
+      "fm.plyr.authModerate": {
+        "cid": "bafyreihvwsy4agmkevr3yyxynm76ji677tefxzspyievwc7eahkh6asyge",
         "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
       },
       "fm.plyr.privateMedia": {
@@ -11497,11 +11545,11 @@
     },
     "zeens.app": {
       "app.zeens.authFull": {
-        "cid": "bafyreiaipcnrhq2vkp4yeq35jwuqc7p4s4lktdumxpl3wlh5xpaoanmoky",
+        "cid": "bafyreibqc6skwfr5f3kbgvlktvtcgtn5lcscpc6yek46rlsk4xavrvl7b4",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.c2pa": {
-        "cid": "bafyreigpb2j37kvjwvi56revbwvfhk6ukexyjrgamq7zvtdwh5efavz4ea",
+        "cid": "bafyreieq54ujzxrmpge5t7tdp5clhus5ziubldrgt6djfjbey3cbmoxc4i",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.chatPrefs": {
@@ -11550,6 +11598,10 @@
       },
       "app.zeens.featuredItem": {
         "cid": "bafyreigub5yrlg7e4tvxki724blptbf2esxj3onxhxc32v53aolo2wdqme",
+        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
+      },
+      "app.zeens.gallery": {
+        "cid": "bafyreiej42ungyho5fnv6veksn6xojf657tb3wtkumcusp2pn4dsemnxcy",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getActiveAuthors": {
@@ -11757,11 +11809,11 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.post": {
-        "cid": "bafyreihdrzyxvnbj5w6mxlpddy26soliupf3eacnrhp4gqwhzue5yzslmu",
+        "cid": "bafyreieu2jc2zsjnyyalbp4x6rk7zizznxg7isycetdlmgxnwsqf55sjam",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.postMeta": {
-        "cid": "bafyreih22jewgknsr2kc5oqvy36wmrnkjm45uartolr743qet3rj2hawu4",
+        "cid": "bafyreide44hzvsjyozie43ywr53hlruvgo6gmjsoblnfwesw7tj5gx7e5m",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.profile": {
@@ -11773,7 +11825,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.scheduledPost": {
-        "cid": "bafyreidz3urdxa5e4krxiax5rzmbwre6otpji52yr2kqyycfh4rlhymfz4",
+        "cid": "bafyreihpv76iuguxaehhrfexmkb5sixzfqtxv7unuaefqvevlctx6qiv6u",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.zeen": {
@@ -11854,7 +11906,9 @@
       }
     }
   },
-  "unreachable": [],
+  "unreachable": [
+    "suibari.com"
+  ],
   "unresolved": [
     "app.rocksky.mirror.defs",
     "app.rocksky.song.defs.songViewBasic",
@@ -11866,8 +11920,8 @@
     "4000.radio": "2026-12-03",
     "adsb.at": "2026-11-13",
     "aesthetic.computer": "2026-12-03",
-    "agroconnect.nl": "2026-12-09",
-    "anisota.net": "2026-12-08",
+    "agroconnect.nl": "2026-12-18",
+    "anisota.net": "2026-12-18",
     "astro-colibri.science": "2026-11-13",
     "atcr.io": "2026-11-13",
     "atmo.rsvp": "2026-11-13",
@@ -11900,14 +11954,14 @@
     "gainforest.app": "2026-12-13",
     "gamesgamesgamesgames.games": "2026-12-09",
     "gamethesky.com": "2026-11-13",
-    "grain.social": "2026-12-17",
+    "grain.social": "2026-12-18",
     "hypercerts.org": "2026-11-17",
     "jgs.me": "2026-11-13",
     "keytrace.dev": "2026-12-09",
     "kipclip.com": "2026-11-13",
     "knotless.dev": "2026-12-04",
     "leaflet.pub": "2026-12-15",
-    "lexicon.community": "2026-12-16",
+    "lexicon.community": "2026-12-18",
     "lichen.wiki": "2026-12-12",
     "linkedclaims.com": "2026-11-13",
     "logue.is": "2026-12-11",
@@ -11923,7 +11977,7 @@
     "opnshelf.xyz": "2026-11-13",
     "pckt.blog": "2026-11-13",
     "pinkleap.social": "2026-11-13",
-    "plyr.fm": "2026-11-13",
+    "plyr.fm": "2026-12-18",
     "podping.at": "2026-11-13",
     "postgame.at": "2026-11-29",
     "professorbutts.com": "2026-12-04",
@@ -11960,7 +12014,7 @@
     "wisp.place": "2026-12-15",
     "witchsky.app": "2026-11-13",
     "xptracker.app": "2026-11-13",
-    "zeens.app": "2026-12-16",
+    "zeens.app": "2026-12-18",
     "zelk.space": "2026-11-13",
     "zzstoatzz.io": "2026-11-13"
   }

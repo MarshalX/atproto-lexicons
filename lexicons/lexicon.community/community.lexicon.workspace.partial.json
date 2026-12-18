@@ -1,0 +1,116 @@
+{
+  "id": "community.lexicon.workspace.partial",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "draft",
+          "changes",
+          "createdAt"
+        ],
+        "properties": {
+          "uses": {
+            "type": "array",
+            "items": {
+              "ref": "community.lexicon.workspace.pinnedRef",
+              "type": "ref"
+            },
+            "maxLength": 128,
+            "description": "A pinned ref for every ref in changes that names a definition in another lexicon."
+          },
+          "draft": {
+            "ref": "com.atproto.repo.strongRef",
+            "type": "ref",
+            "description": "The draft this partial contributes to."
+          },
+          "basedOn": {
+            "type": "array",
+            "items": {
+              "ref": "com.atproto.repo.strongRef",
+              "type": "ref"
+            },
+            "maxLength": 32,
+            "description": "Partials whose changes this partial carries forward, such as a partial it revises or a fork it copies a change from."
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "ref": "#change",
+              "type": "ref"
+            },
+            "maxLength": 32,
+            "minLength": 1,
+            "description": "The changes this partial proposes."
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "A short title for the partial, shown on its node and in lists. Readers fall back to the first line of the rationale when it is absent.",
+            "maxGraphemes": 100
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "ref": "com.atproto.repo.strongRef",
+              "type": "ref"
+            },
+            "maxLength": 32,
+            "description": "Comments this partial responds to."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Why the changes are proposed.",
+            "maxGraphemes": 2000
+          },
+          "supersedes": {
+            "type": "array",
+            "items": {
+              "ref": "com.atproto.repo.strongRef",
+              "type": "ref"
+            },
+            "maxLength": 32,
+            "description": "Partials this partial replaces once it is accepted."
+          }
+        }
+      },
+      "description": "One proposed decision about a draft, expressed as one or more changes that are accepted together."
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "default": "merge",
+          "description": "merge, the default, merges value into the object at path. remove removes the location at path and everything under it.",
+          "knownValues": [
+            "merge",
+            "remove"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "A JSON Pointer (RFC 6901) to a location in the lexicon document. The empty string is the document root, which a merge may name and a removal may not."
+        },
+        "value": {
+          "type": "unknown",
+          "description": "The object merged into the object at path. Present for a merge and absent for a removal."
+        }
+      },
+      "description": "One edit at one location in the lexicon document: an object merged there, or the removal of the location and everything under it."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

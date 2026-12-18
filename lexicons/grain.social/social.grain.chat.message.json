@@ -55,12 +55,16 @@
       "type": "record"
     },
     "story": {
-      "description": "A story the message replies to, as a reply to a story goes to its author alone: the story by its record's URI and the version replied to, as a strong ref names a record, its URI an at:space/ one where the story is in a permissioned space (a private account's, or its close friends'), which no at-uri names.",
+      "description": "A story the message replies to, as a reply to a story goes to its author alone, or, with shared, one it shares: the story by its record's URI and the version replied to, as a strong ref names a record, its URI an at:space/ one where the story is in a permissioned space (a private account's, or its close friends'), which no at-uri names.",
       "properties": {
         "cid": {
-          "description": "The version of the story replied to (a storyView's cid).",
+          "description": "The version of the story replied to or shared (a storyView's cid).",
           "format": "cid",
           "type": "string"
+        },
+        "shared": {
+          "description": "Whether the message shares the story, as Share sends it to anyone, rather than replying to it. Absent, a reply.",
+          "type": "boolean"
         },
         "uri": {
           "description": "The story's record: its at:// URI where it is public, else its at:space/ URI (a storyView's uri).",

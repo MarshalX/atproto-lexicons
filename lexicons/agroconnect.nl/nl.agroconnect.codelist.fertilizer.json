@@ -24,12 +24,12 @@
       "record": {
         "properties": {
           "amountUnit": {
-            "description": "Unit in which applied amounts of this fertilizer are expressed, e.g. LTR for liquids, KGM for solids.",
+            "description": "Unit in which applied amounts of this fertilizer are expressed, e.g. L for liquids, kg for solids.",
             "ref": "nl.agroconnect.codelist.defs#codeType",
             "type": "ref"
           },
           "composition": {
-            "description": "Nutrient contents, all in unitOfMeasurement. Each item refers to a code in a nutrient list, normally nl.agroconnect.codelist.nutrient (CL363); a new element is registered by adding a code there. Each item states the form the content is expressed in, e.g. NO3 (66) rather than N-nitrate (5). Only determined contents are listed: a missing nutrient is unknown, not zero.",
+            "description": "Nutrient contents, all in unitOfMeasurement. Each item refers to a code in a nutrient list, normally nl.agroconnect.codelist.nutrient (CL363); a new element is registered by adding a code there. Each item states the form the content is expressed in, e.g. NO3 rather than N-NO3 (nitrate nitrogen). Only determined contents are listed: a missing nutrient is unknown, not zero.",
             "items": {
               "ref": "#nutrientContent",
               "type": "ref"
@@ -66,7 +66,7 @@
             "type": "ref"
           },
           "unitOfMeasurement": {
-            "description": "Unit of all composition values of this fertilizer (nl.agroconnect.codelist.unit), e.g. P1 (%), KGMTNE (kg/ton), GL (g/l), KGM100LTR (kg/100 l). One unit per fertilizer; required when composition is present.",
+            "description": "Unit of all composition values of this fertilizer (nl.agroconnect.codelist.unit), e.g. percent, kg-per-t, g-per-L, kg-per-100L. One unit per fertilizer; required when composition is present.",
             "ref": "nl.agroconnect.codelist.defs#codeType",
             "type": "ref"
           }
@@ -81,7 +81,7 @@
     "nutrientContent": {
       "properties": {
         "nutrient": {
-          "description": "Nutrient code, e.g. {listId: nl.agroconnect.codelist.nutrient, content: 1} for N-total.",
+          "description": "Nutrient code, e.g. {listId: nl.agroconnect.codelist.nutrient, content: N-total}.",
           "ref": "nl.agroconnect.codelist.defs#codeType",
           "type": "ref"
         },
