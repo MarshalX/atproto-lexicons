@@ -65,6 +65,10 @@
             "drawStatus": {
               "type": "unknown"
             },
+            "autoDonated": {
+              "type": "unknown",
+              "description": "引いて所持が4枚以上になり、引いた1枚をおすそわけボードへ置いたときだけ { zenny, balance }。同じ日の冪等応答では返さない。"
+            },
             "alreadyDrawn": {
               "type": "boolean",
               "description": "true なら本日は既に引き済みで、返しているのはそのカード。"

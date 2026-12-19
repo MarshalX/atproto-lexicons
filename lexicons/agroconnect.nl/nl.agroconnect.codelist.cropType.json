@@ -11,11 +11,6 @@
             "maxLength": 1000,
             "type": "string"
           },
-          "eppoCode": {
-            "description": "EPPO code of the crop",
-            "maxLength": 1000,
-            "type": "string"
-          },
           "listEntry": {
             "ref": "nl.agroconnect.codelist.defs#listEntry",
             "type": "ref"

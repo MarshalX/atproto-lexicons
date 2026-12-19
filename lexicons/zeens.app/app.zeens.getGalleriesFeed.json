@@ -1,0 +1,45 @@
+{
+  "id": "app.zeens.getGalleriesFeed",
+  "defs": {
+    "main": {
+      "type": "query",
+      "output": {
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search term matched against the title (preferred) then the post text or zeen description."
+          },
+          "kind": {
+            "type": "string",
+            "description": "'gallery' or 'zeen': only that kind."
+          },
+          "uris": {
+            "type": "string",
+            "description": "Comma-separated AT-URIs, up to 100: only those of them that pass the checks above."
+          },
+          "actor": {
+            "type": "string",
+            "description": "A member's DID: only their galleries."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 36,
+            "maximum": 100,
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Galleries across members, newest first: gallery posts (a post with an app.zeens.gallery beside it, by the post's createdAt) and published zeens (by publishedAt). Deleted and moderated posts, page-less or photo-less zeens and suspended accounts are excluded. Each item has `kind` ('gallery' or 'zeen').",
+      "target_collection": "app.zeens.zeen"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -50,7 +50,8 @@
           ],
           "authority": "*",
           "collection": [
-            "social.grain.chat.message"
+            "social.grain.chat.message",
+            "social.grain.chat.reaction"
           ],
           "resource": "space",
           "spaceType": "social.grain.chat.convo",
@@ -63,7 +64,8 @@
             "delete"
           ],
           "collection": [
-            "social.grain.chat.message"
+            "social.grain.chat.message",
+            "social.grain.chat.reaction"
           ],
           "manage": [
             "create",

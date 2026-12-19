@@ -53,11 +53,11 @@
     {
       "domain": "agroconnect.nl",
       "status": "partial",
-      "lexicons": 48,
-      "generated": 45,
+      "lexicons": 49,
+      "generated": 46,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 39,
+        "record": 40,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -673,11 +673,11 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 157,
-      "generated": 148,
+      "lexicons": 158,
+      "generated": 149,
       "provided_by_sdk": 5,
       "kinds": {
-        "record": 12,
+        "record": 13,
         "query": 87,
         "procedure": 38,
         "subscription": 0
@@ -1442,13 +1442,13 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 153,
-      "generated": 150,
+      "lexicons": 154,
+      "generated": 151,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 36,
         "query": 64,
-        "procedure": 47,
+        "procedure": 48,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -1745,12 +1745,12 @@
     {
       "domain": "zeens.app",
       "status": "partial",
-      "lexicons": 72,
-      "generated": 71,
+      "lexicons": 73,
+      "generated": 72,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 25,
-        "query": 44,
+        "query": 45,
         "procedure": 0,
         "subscription": 0
       },
