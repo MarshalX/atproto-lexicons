@@ -172,6 +172,20 @@
           ]
         },
         {
+          "skey": "self",
+          "type": "permission",
+          "action": [
+            "read",
+            "update"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "fm.plyr.privateMedia",
+          "collection": [
+            "fm.plyr.track"
+          ]
+        },
+        {
           "type": "permission",
           "action": [
             "read",

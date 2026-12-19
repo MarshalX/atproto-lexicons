@@ -45,6 +45,11 @@
             "format": "did",
             "description": "Whom it concerns: required for principalAdded, principalLeft and handedOn (the principal added, leaving, or handed to); on keyEnded, the started account whose start ended the key."
           },
+          "loginKey": {
+            "type": "string",
+            "format": "did",
+            "description": "On rekeyed, the login key now on the agent (a did:key), so the agent and its principals see which key was installed, not only who installed it."
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"

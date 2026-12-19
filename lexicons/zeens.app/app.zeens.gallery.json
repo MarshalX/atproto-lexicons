@@ -24,13 +24,23 @@
               "type": "ref"
             },
             "maxLength": 20,
-            "description": "Photos 11 and on, in order, after the post embed's own items. The post embed holds at most ten (what Bluesky shows); a gallery holds up to 30. Referencing the blobs here is what keeps them on the author's PDS."
+            "description": "Photos 11 and on, in order, after the post embed's own items. The post embed holds at most ten (what Bluesky shows); a gallery holds up to 30. Referencing the blobs here is what keeps them on the author's PDS. Absent when `photos` is set."
           },
           "title": {
             "type": "string",
             "maxLength": 200,
             "description": "Shown on the cover slide. Not part of the post text, so Bluesky never sees it.",
             "maxGraphemes": 100
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "ref": "app.bsky.embed.gallery#image",
+              "type": "ref"
+            },
+            "maxLength": 30,
+            "minLength": 1,
+            "description": "Every photo of the gallery, in order, when the post was published with its slides as images: the post embed's items are then pictures of the slides (what Bluesky shows), not the photos. Zeens shows these. With `photos` set, `extra` is absent and slide positions count from here."
           },
           "slides": {
             "type": "array",
@@ -52,17 +62,34 @@
           }
         }
       },
-      "description": "The Zeens side of a gallery post: its title, the photos past the first ten, and how the photos are arranged as slides. Written at the same rkey as the post it belongs to (an app.bsky.feed.post or app.zeens.post whose embed is an app.bsky.embed.gallery), and alongside that post's app.zeens.postMeta. Bluesky and other apps see only the post: its text and its first ten photos. Everything here is for Zeens."
+      "description": "The Zeens side of a gallery post: its title, its photos past the first ten (or all of them, when Bluesky was sent its slides as images), and how the photos are arranged as slides. Written at the same rkey as the post it belongs to (an app.bsky.feed.post or app.zeens.post whose embed is an app.bsky.embed.gallery), and alongside that post's app.zeens.postMeta. Bluesky and other apps see only the post: its text and its first ten photos, or its first ten slides as images. Everything here is for Zeens."
     },
     "frame": {
       "type": "object",
       "properties": {
         "fit": {
           "type": "string",
-          "description": "'fill' crops the photo to cover the slot; 'contain' shows all of it. Absent means the slide's default.",
+          "description": "'fill' crops the photo to cover its frame, placed by the focal point; 'contain' shows all of it. Absent: 'contain' for a photo on a slide of one or two with no `ratio`, 'fill' otherwise.",
           "knownValues": [
             "fill",
             "contain"
+          ]
+        },
+        "ratio": {
+          "type": "string",
+          "description": "Reshape the photo's frame (width:height), the largest of that shape inside the space its slot gives it; `fit` then says how the photo sits in it. Not on the cover, which always runs to the edges. Absent: on a slide of one or two, the photo's own shape; in the grid, the whole cell.",
+          "knownValues": [
+            "1:1",
+            "4:5",
+            "5:4",
+            "3:4",
+            "4:3",
+            "2:3",
+            "3:2",
+            "9:16",
+            "16:9",
+            "1:2",
+            "2:1"
           ]
         },
         "focalX": {
@@ -101,6 +128,16 @@
             "two",
             "four",
             "text"
+          ]
+        },
+        "align": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "How a 'text' slide's heading and running text are set. Left when unset or unknown.",
+          "knownValues": [
+            "left",
+            "center",
+            "right"
           ]
         },
         "photos": {
@@ -145,7 +182,7 @@
           "description": "Per slot: show the photo's location line. Separate from `showMeta`, because naming a place and naming the lens are different disclosures. The location is the one the author published on the post, never the file's GPS."
         }
       },
-      "description": "One slide. `photos` holds POSITIONS in the whole gallery: the post embed's items first (0 to 9), then `extra` (10 on). The same numbering indexes app.zeens.postMeta#images, so a photo's EXIF, location and colours are found by its position. A position past the end, or a photo whose blob is gone, leaves its slot empty rather than breaking the slide."
+      "description": "One slide. `photos` holds POSITIONS in the whole gallery: the post embed's items first (0 to 9), then `extra` (10 on); or, when the record has `photos`, positions in that. The same numbering indexes app.zeens.postMeta#images, so a photo's EXIF, location and colours are found by its position. A position past the end, or a photo whose blob is gone, leaves its slot empty rather than breaking the slide."
     }
   },
   "$type": "com.atproto.lexicon.schema",

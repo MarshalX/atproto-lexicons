@@ -80,9 +80,10 @@
     "dismissedNotice": {
       "properties": {
         "notice": {
-          "description": "The announcement dismissed: groups, the Home feed's card introducing groups; yearInReview-<year>, its card offering the account's year on Grain; groupAvatar-<a group's DID>, its card asking an admin of the group to give it a picture.",
+          "description": "The announcement dismissed: groups, the Home feed's card introducing groups; closeFriends, its card introducing close friends; yearInReview-<year>, its card offering the account's year on Grain; groupAvatar-<a group's DID>, its card asking an admin of the group to give it a picture.",
           "knownValues": [
-            "groups"
+            "groups",
+            "closeFriends"
           ],
           "maxLength": 64,
           "type": "string"
