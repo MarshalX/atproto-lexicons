@@ -16,10 +16,6 @@
           "description": "The metadata manifest CID this receipt governs: the drive index for a drive, or that entry's name leaf for a folder or file.",
           "type": "string"
         },
-        "metadata": {
-          "ref": "cloud.substratum.passport.assetMetadata#main",
-          "type": "ref"
-        },
         "ownerDid": {
           "description": "The DID of the user who owns the asset",
           "format": "did",

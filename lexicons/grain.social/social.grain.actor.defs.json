@@ -491,6 +491,14 @@
           "description": "To the account itself: its year on Grain on offer now, where there is one.",
           "ref": "#yearInReview",
           "type": "ref"
+        },
+        "zines": {
+          "description": "The covers of the account's latest 20 zines, the latest first, less any with a label. Absent where there is none.",
+          "items": {
+            "ref": "social.grain.zine.defs#zineViewBasic",
+            "type": "ref"
+          },
+          "type": "array"
         }
       },
       "required": [

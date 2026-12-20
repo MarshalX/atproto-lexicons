@@ -2,12 +2,14 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "day": {
+      "description": "What was made on a day. Galleries, stories, favorites and comments are counted of every audience: public, in a private account's space for its followers, and in an account's close friends' space; the private and close friends' ones are counted apart as well.",
       "properties": {
         "active": {
           "description": "Accounts that called Grain signed in: none for a day past what is kept.",
           "type": "integer"
         },
         "comments": {
+          "description": "Comments made, of public posts and of what private accounts and close friends see.",
           "type": "integer"
         },
         "date": {
@@ -19,13 +21,26 @@
           "type": "integer"
         },
         "favorites": {
+          "description": "Favorites made, of public posts and of what private accounts and close friends see.",
           "type": "integer"
         },
         "follows": {
           "type": "integer"
         },
+        "friendsStories": {
+          "description": "Of stories, those posted to close friends.",
+          "type": "integer"
+        },
         "galleries": {
-          "description": "Galleries posted.",
+          "description": "Galleries posted, public or private.",
+          "type": "integer"
+        },
+        "privateGalleries": {
+          "description": "Of galleries, those private accounts posted for their followers.",
+          "type": "integer"
+        },
+        "privateStories": {
+          "description": "Of stories, those private accounts posted for their followers.",
           "type": "integer"
         },
         "requests": {
@@ -37,11 +52,11 @@
           "type": "integer"
         },
         "stories": {
-          "description": "Public stories posted.",
+          "description": "Stories posted, public, private or to close friends.",
           "type": "integer"
         },
         "writers": {
-          "description": "Accounts that posted a gallery or a story, favorited, commented or followed.",
+          "description": "Accounts that posted a gallery or a story, favorited, commented or followed, to any audience.",
           "type": "integer"
         }
       },
@@ -122,7 +137,7 @@
       "description": "Of the accounts that took the first step in the days asked, how many took the second since.",
       "properties": {
         "name": {
-          "description": "The steps: a Grain profile made, then a gallery posted, a public story posted, or an account followed.",
+          "description": "The steps: a Grain profile made, then a gallery or a story posted, to any audience, or an account followed.",
           "knownValues": [
             "signup-gallery",
             "signup-story",
@@ -261,7 +276,7 @@
           "type": "integer"
         },
         "writers7": {
-          "description": "Accounts that posted a gallery or a story, favorited, commented or followed in the last 7 days.",
+          "description": "Accounts that posted a gallery or a story, favorited, commented or followed in the last 7 days, to any audience: public, a private account's followers, or close friends.",
           "type": "integer"
         }
       },

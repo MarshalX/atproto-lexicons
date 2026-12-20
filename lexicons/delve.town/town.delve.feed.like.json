@@ -25,7 +25,7 @@
           }
         }
       },
-      "description": "Record declaring a 'like' of a piece of subject content."
+      "description": "Record declaring a Delvetown 'like' of a piece of subject content."
     }
   },
   "$type": "com.atproto.lexicon.schema",

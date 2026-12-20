@@ -1,0 +1,74 @@
+{
+  "id": "app.zeens.draft",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "kind",
+          "photos",
+          "createdAt"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "What the draft becomes when published.",
+            "knownValues": [
+              "gallery"
+            ]
+          },
+          "state": {
+            "type": "unknown",
+            "description": "The composer's state: caption, language, label, title, slides (as app.zeens.gallery#slide, photos by position in `photos`), locations, EXIF choices, categories, licence, collections and where it goes. Read only by Zeens."
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "ref": "#photo",
+              "type": "ref"
+            },
+            "maxLength": 30,
+            "description": "Every photo, in the order the composer holds them."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "A gallery the author has saved to finish later. Holds its photos, uploaded at saving time and kept referenced here until it is published or deleted, and the composer's state (caption, slides, settings), which only Zeens reads. NOT PRIVATE: like every repo record it is publicly readable. Deliberately absent from the AppView's lexicons and firehose collections, so it is never indexed as content."
+    },
+    "photo": {
+      "type": "object",
+      "required": [
+        "image"
+      ],
+      "properties": {
+        "alt": {
+          "type": "string",
+          "maxLength": 20000,
+          "maxGraphemes": 2000
+        },
+        "image": {
+          "type": "blob",
+          "accept": [
+            "image/*"
+          ],
+          "maxSize": 2000000
+        },
+        "aspectRatio": {
+          "ref": "app.bsky.embed.defs#aspectRatio",
+          "type": "ref"
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

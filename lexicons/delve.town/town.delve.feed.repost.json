@@ -25,7 +25,7 @@
           }
         }
       },
-      "description": "Record representing a 'repost' of an existing Bluesky post."
+      "description": "Record representing a 'repost' of an existing Delvetown post."
     }
   },
   "$type": "com.atproto.lexicon.schema",

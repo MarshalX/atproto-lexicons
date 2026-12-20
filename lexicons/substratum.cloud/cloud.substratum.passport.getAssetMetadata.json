@@ -1,0 +1,64 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "AT Protocol RPC permission and query (`rpc:cloud.substratum.passport.getAssetMetadata?aud=*`) to read off-PDS private Swarm asset metadata (IndexBlock, NameLeaf, and ShareAcl) for a drive or entry when a PDS does not support Spaces.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "driveId": {
+              "description": "Drive UUID.",
+              "type": "string"
+            },
+            "driveName": {
+              "description": "Human-readable drive label stored off-PDS on the Swarm.",
+              "type": "string"
+            },
+            "mimeType": {
+              "description": "Optional MIME media type from the Swarm NameLeaf block.",
+              "type": "string"
+            },
+            "path": {
+              "description": "Relative entry path including filename from the Swarm NameLeaf block.",
+              "type": "string"
+            },
+            "schemaVersion": {
+              "description": "Swarm asset metadata schema version.",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "driveId"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "driveId": {
+            "description": "Drive UUID matching cloud.substratum.filesystem.drive.driveId.",
+            "type": "string"
+          },
+          "entryId": {
+            "description": "Optional entry UUID to scope the response to a single file or folder.",
+            "type": "string"
+          },
+          "metadataCid": {
+            "description": "Optional NameLeaf CID referenced by driveEntry.metadataCid.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "driveId"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "cloud.substratum.passport.getAssetMetadata",
+  "lexicon": 1
+}

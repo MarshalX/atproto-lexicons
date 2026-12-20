@@ -40,7 +40,7 @@
           }
         }
       },
-      "description": "A declaration of a Bluesky account status."
+      "description": "A declaration of a Delvetown account status."
     }
   },
   "$type": "com.atproto.lexicon.schema",
