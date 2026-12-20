@@ -1,0 +1,244 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "border": {
+      "description": "A line around a photo, drawn inside its box.",
+      "properties": {
+        "color": {
+          "description": "As #rrggbb; black where there is none.",
+          "maxLength": 7,
+          "type": "string"
+        },
+        "width": {
+          "description": "In ten-thousandths of the sheet's width.",
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width"
+      ],
+      "type": "object"
+    },
+    "box": {
+      "description": "A rectangle in ten-thousandths of the sheet's width and height from its top left corner. It may run off the edge, which cuts it.",
+      "properties": {
+        "height": {
+          "maximum": 20000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "width": {
+          "maximum": 20000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "x": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "A zine: photos its author already posted, laid out over a cover and spreads. Every page is kept as it was laid out, so it reads the same however the styles that made it change.",
+      "key": "tid",
+      "record": {
+        "properties": {
+          "cover": {
+            "description": "The front cover: one page, three wide to four tall.",
+            "ref": "#sheet",
+            "type": "ref"
+          },
+          "createdAt": {
+            "format": "datetime",
+            "type": "string"
+          },
+          "labels": {
+            "description": "Self-label values for this zine. Effectively content warnings.",
+            "refs": [
+              "com.atproto.label.defs#selfLabels"
+            ],
+            "type": "union"
+          },
+          "spreads": {
+            "description": "The spreads in reading order, each two facing pages, three wide to two tall.",
+            "items": {
+              "ref": "#sheet",
+              "type": "ref"
+            },
+            "maxLength": 20,
+            "minLength": 1,
+            "type": "array"
+          },
+          "title": {
+            "maxGraphemes": 100,
+            "maxLength": 1000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "cover",
+          "spreads",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    },
+    "photo": {
+      "description": "A photo of the author's, filling its box.",
+      "properties": {
+        "blend": {
+          "description": "How the photo meets what is under it: multiply lets the paper's color through its light parts. Laid over it where there is none.",
+          "knownValues": [
+            "multiply"
+          ],
+          "maxLength": 64,
+          "type": "string"
+        },
+        "border": {
+          "ref": "#border",
+          "type": "ref"
+        },
+        "box": {
+          "ref": "#box",
+          "type": "ref"
+        },
+        "effect": {
+          "description": "How the photo is printed. One a reader does not know is drawn as the photo is.",
+          "knownValues": [
+            "blackAndWhite",
+            "photocopy"
+          ],
+          "maxLength": 64,
+          "type": "string"
+        },
+        "focus": {
+          "description": "The point of the photo kept in view where its box crops it; its middle where there is none.",
+          "ref": "#point",
+          "type": "ref"
+        },
+        "photo": {
+          "description": "The social.grain.photo record, the author's own. Another account's is not drawn.",
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref"
+        },
+        "rotation": {
+          "description": "Degrees the box is turned clockwise about its middle.",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "photo",
+        "box"
+      ],
+      "type": "object"
+    },
+    "point": {
+      "description": "A point in ten-thousandths of a width and height from the top left corner.",
+      "properties": {
+        "x": {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "sheet": {
+      "description": "A cover or a spread as it was laid out: its paper, and what is on it.",
+      "properties": {
+        "items": {
+          "description": "What is on the paper, each drawn over those before it. A reader leaves out one it does not know, and a photo that is gone, showing the paper there.",
+          "items": {
+            "refs": [
+              "#photo",
+              "#words"
+            ],
+            "type": "union"
+          },
+          "maxLength": 30,
+          "type": "array"
+        },
+        "madeWith": {
+          "description": "The look and style that laid it out, as skate/paper, for an app to offer more like it. Never needed to draw it.",
+          "maxLength": 100,
+          "type": "string"
+        },
+        "paper": {
+          "description": "The paper's color, as #rrggbb; white where there is none.",
+          "maxLength": 7,
+          "type": "string"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "words": {
+      "description": "A line of words, not wrapped.",
+      "properties": {
+        "at": {
+          "description": "Where the words' top left corner is, in ten-thousandths of the sheet's width and height.",
+          "ref": "#point",
+          "type": "ref"
+        },
+        "color": {
+          "description": "As #rrggbb; black where there is none.",
+          "maxLength": 7,
+          "type": "string"
+        },
+        "size": {
+          "description": "The size of the type, in ten-thousandths of the sheet's width.",
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "text": {
+          "maxGraphemes": 100,
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "vertical": {
+          "description": "Whether the words run down the sheet, turned a quarter clockwise.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "at",
+        "size"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "social.grain.zine",
+  "lexicon": 1
+}

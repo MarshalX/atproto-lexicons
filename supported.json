@@ -673,13 +673,13 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 158,
-      "generated": 149,
+      "lexicons": 165,
+      "generated": 156,
       "provided_by_sdk": 5,
       "kinds": {
-        "record": 13,
-        "query": 87,
-        "procedure": 38,
+        "record": 14,
+        "query": 90,
+        "procedure": 40,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -793,11 +793,11 @@
     {
       "domain": "lexicon.community",
       "status": "partial",
-      "lexicons": 38,
-      "generated": 36,
+      "lexicons": 39,
+      "generated": 37,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 18,
+        "record": 19,
         "query": 4,
         "procedure": 2,
         "subscription": 0
@@ -1426,12 +1426,12 @@
     {
       "domain": "substratum.cloud",
       "status": "full",
-      "lexicons": 19,
-      "generated": 19,
+      "lexicons": 20,
+      "generated": 20,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 1,
-        "query": 1,
+        "query": 2,
         "procedure": 0,
         "subscription": 0
       },
@@ -1745,11 +1745,11 @@
     {
       "domain": "zeens.app",
       "status": "partial",
-      "lexicons": 73,
-      "generated": 72,
+      "lexicons": 74,
+      "generated": 73,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 25,
+        "record": 26,
         "query": 45,
         "procedure": 0,
         "subscription": 0

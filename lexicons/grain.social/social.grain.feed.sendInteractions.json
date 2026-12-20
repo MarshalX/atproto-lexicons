@@ -1,0 +1,78 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "interaction": {
+      "description": "One thing the viewer saw or did, as app.bsky.feed.defs#interaction.",
+      "properties": {
+        "event": {
+          "description": "What happened. Only app.bsky.feed.defs#interactionSeen is kept; any other is accepted and does nothing.",
+          "knownValues": [
+            "app.bsky.feed.defs#interactionSeen",
+            "app.bsky.feed.defs#clickthroughItem"
+          ],
+          "maxLength": 256,
+          "type": "string"
+        },
+        "feedContext": {
+          "description": "Context the feed gave with the item. Not used.",
+          "maxLength": 2000,
+          "type": "string"
+        },
+        "item": {
+          "description": "The gallery. One not found, or the viewer's own, is passed over.",
+          "format": "at-uri",
+          "type": "string"
+        },
+        "reqId": {
+          "description": "The ID the feed gave its answer. Not used.",
+          "maxLength": 100,
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "event"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "Tell grain what the requesting account saw or did in one of its feeds, in the shape of app.bsky.feed.sendInteractions. Galleries seen are kept for thirty days, private to the viewer, and For You shows them below those not seen. Requires auth.",
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "feed": {
+              "description": "The feed's URI, as social.grain.feed.describeFeeds lists it.",
+              "format": "at-uri",
+              "type": "string"
+            },
+            "interactions": {
+              "items": {
+                "ref": "#interaction",
+                "type": "ref"
+              },
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "feed",
+            "interactions"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {},
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "social.grain.feed.sendInteractions",
+  "lexicon": 1
+}

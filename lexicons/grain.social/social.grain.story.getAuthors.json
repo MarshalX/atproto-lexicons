@@ -2,7 +2,7 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "description": "Get authors who have active stories (posted within the last 24 hours).",
+      "description": "Get authors who have active stories (posted within the last 24 hours): signed in, the viewer and the accounts they follow; signed out, every account. Does not require auth.",
       "output": {
         "encoding": "application/json",
         "schema": {

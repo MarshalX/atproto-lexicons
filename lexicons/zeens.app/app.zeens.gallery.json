@@ -26,6 +26,14 @@
             "maxLength": 20,
             "description": "Photos 11 and on, in order, after the post embed's own items. The post embed holds at most ten (what Bluesky shows); a gallery holds up to 30. Referencing the blobs here is what keeps them on the author's PDS. Absent when `photos` is set."
           },
+          "theme": {
+            "type": "string",
+            "description": "The gallery's own theme: its slides drawn light or dark for every reader, and in its slide images for Bluesky. Absent, each reader's own theme on Zeens, and light in the images.",
+            "knownValues": [
+              "light",
+              "dark"
+            ]
+          },
           "title": {
             "type": "string",
             "maxLength": 200,

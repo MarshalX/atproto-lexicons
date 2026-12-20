@@ -1,0 +1,75 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "column": {
+      "properties": {
+        "name": {
+          "description": "Its name, with a number after it where another has the same.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "Read the index by SQL, for its admins: one SQLite statement that reads, stopped after five seconds. It reads public records and how Grain is used; keys, tokens, messages, what private accounts, close friends and members-only pools share, reports and labels are refused by their table. sqlite_master lists the tables. Requires an admin session.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "columns": {
+              "description": "The answer's columns, in order.",
+              "items": {
+                "ref": "#column",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "rows": {
+              "description": "The answer's rows, at most 1000.",
+              "items": {
+                "ref": "#row",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "truncated": {
+              "description": "Whether there were more rows than are answered.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "columns",
+            "rows",
+            "truncated"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "sql": {
+            "description": "The statement, as a SELECT.",
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "row": {
+      "description": "A value for each column, by its name: an integer, text or null. A real is text, and a blob its size in words.",
+      "properties": {},
+      "type": "object"
+    }
+  },
+  "id": "social.grain.admin.queryIndex",
+  "lexicon": 1
+}

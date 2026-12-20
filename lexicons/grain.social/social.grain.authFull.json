@@ -17,7 +17,8 @@
             "social.grain.group.submission",
             "social.grain.photo",
             "social.grain.photo.exif",
-            "social.grain.story"
+            "social.grain.story",
+            "social.grain.zine"
           ],
           "resource": "repo",
           "type": "permission"
@@ -159,6 +160,7 @@
         {
           "inheritAud": true,
           "lxm": [
+            "social.grain.actor.editPinnedFeeds",
             "social.grain.actor.getFavorites",
             "social.grain.actor.getPreferences",
             "social.grain.actor.getProfile",
@@ -167,6 +169,8 @@
             "social.grain.actor.searchActors",
             "social.grain.actor.searchActorsTypeahead",
             "social.grain.actor.setPreference",
+            "social.grain.admin.getUsage",
+            "social.grain.admin.queryIndex",
             "social.grain.chat.getConvoAvailability",
             "social.grain.chat.getMessages",
             "social.grain.chat.getShareTargets",
@@ -180,6 +184,7 @@
             "social.grain.comment.getThread",
             "social.grain.feed.describeFeeds",
             "social.grain.feed.getFeed",
+            "social.grain.feed.sendInteractions",
             "social.grain.gallery.deleteGallery",
             "social.grain.gallery.getCameras",
             "social.grain.gallery.getCrossPost",
@@ -263,7 +268,9 @@
             "social.grain.unspecced.searchActorsTypeahead",
             "social.grain.unspecced.searchGalleries",
             "social.grain.unspecced.searchProfiles",
-            "social.grain.unspecced.shareYearInReview"
+            "social.grain.unspecced.shareYearInReview",
+            "social.grain.zine.getZine",
+            "social.grain.zine.getZines"
           ],
           "resource": "rpc",
           "type": "permission"

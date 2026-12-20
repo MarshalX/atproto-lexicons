@@ -1,6 +1,6 @@
 # Supported services
 
-2847 of 2928 lexicons are packaged. Another 17 ship with the SDK itself.
+2857 of 2938 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -47,14 +47,14 @@
 | `gainforest.app` | Full | 38 of 38 | 33 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 154 of 158 | 13 | 87 | 38 | 4 |  |
+| `grain.social` | Partial | 161 of 165 | 14 | 90 | 40 | 4 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |
 | `kipclip.com` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `knotless.dev` | Partial | 190 of 192 | 32 | 67 | 88 | 2 |  |
 | `leaflet.pub` | Full | 54 of 54 | 15 | 0 | 0 |  |  |
-| `lexicon.community` | Partial | 36 of 38 | 18 | 4 | 2 | 2 |  |
+| `lexicon.community` | Partial | 37 of 39 | 19 | 4 | 2 | 2 |  |
 | `lichen.wiki` | Partial | 11 of 12 | 5 | 5 | 0 | 1 |  |
 | `linkedclaims.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `logue.is` | Full | 19 of 19 | 2 | 0 | 0 |  |  |
@@ -90,7 +90,7 @@
 | `standard-reader.app` | Partial | 71 of 71 | 13 | 35 | 19 | 1 |  |
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 127 of 128 | 31 | 42 | 36 | 1 |  |
-| `substratum.cloud` | Full | 19 of 19 | 1 | 1 | 0 |  |  |
+| `substratum.cloud` | Full | 20 of 20 | 1 | 2 | 0 |  |  |
 | `suibari.com` | Partial | 151 of 154 | 36 | 64 | 48 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
@@ -107,7 +107,7 @@
 | `wisp.place` | Partial | 5 of 7 | 3 | 0 | 0 | 2 |  |
 | `witchsky.app` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
 | `xptracker.app` | Full | 2 of 2 | 1 | 0 | 0 |  |  |
-| `zeens.app` | Partial | 72 of 73 | 25 | 45 | 0 | 1 |  |
+| `zeens.app` | Partial | 73 of 74 | 26 | 45 | 0 | 1 |  |
 | `zelk.space` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
 | `zzstoatzz.io` | Full | 9 of 9 | 8 | 1 | 0 |  |  |
 

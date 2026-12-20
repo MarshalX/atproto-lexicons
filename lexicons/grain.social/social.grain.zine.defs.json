@@ -1,0 +1,114 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "zineView": {
+      "description": "A zine as it is read: its sheets as its record has them, and the photos they place.",
+      "properties": {
+        "cid": {
+          "format": "cid",
+          "type": "string"
+        },
+        "cover": {
+          "ref": "social.grain.zine#sheet",
+          "type": "ref"
+        },
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "creator": {
+          "ref": "social.grain.actor.defs#profileView",
+          "type": "ref"
+        },
+        "indexedAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "ref": "com.atproto.label.defs#label",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "photos": {
+          "description": "The photos its sheets place, each once, to be found by URI. One deleted, hidden, not the author's, or in a gallery of the author's that carries a label is left out.",
+          "items": {
+            "ref": "social.grain.photo.defs#photoView",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "spreads": {
+          "items": {
+            "ref": "social.grain.zine#sheet",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "uri": {
+          "format": "at-uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "cid",
+        "creator",
+        "title",
+        "cover",
+        "spreads",
+        "photos",
+        "createdAt",
+        "indexedAt"
+      ],
+      "type": "object"
+    },
+    "zineViewBasic": {
+      "description": "A zine as its author's profile shows it: its cover, without its spreads.",
+      "properties": {
+        "cid": {
+          "format": "cid",
+          "type": "string"
+        },
+        "cover": {
+          "ref": "social.grain.zine#sheet",
+          "type": "ref"
+        },
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "photos": {
+          "description": "The photos its cover places, as zineView's photos are.",
+          "items": {
+            "ref": "social.grain.photo.defs#photoView",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "uri": {
+          "format": "at-uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "cid",
+        "title",
+        "cover",
+        "photos",
+        "createdAt"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "social.grain.zine.defs",
+  "lexicon": 1
+}
