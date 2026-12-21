@@ -40,6 +40,11 @@
             "description": "Shown on the cover slide. Not part of the post text, so Bluesky never sees it.",
             "maxGraphemes": 100
           },
+          "design": {
+            "ref": "#design",
+            "type": "ref",
+            "description": "The faces and colors of a Zine: a gallery its author designed. Absent on a plain gallery, which is drawn in Zeens' own."
+          },
           "photos": {
             "type": "array",
             "items": {
@@ -67,6 +72,10 @@
           "app.zeens.v": {
             "type": "integer",
             "description": "Zeens marker so the firehose and lua filters can identify our records."
+          },
+          "allowDownload": {
+            "type": "boolean",
+            "description": "Whether readers are offered the Zine as a PDF. Absent or false, only its author is."
           }
         }
       },
@@ -124,28 +133,47 @@
         "body": {
           "type": "string",
           "maxLength": 5000,
-          "description": "A 'text' slide's running text. Plain text; blank lines separate paragraphs.",
+          "description": "A 'text' or 'photoText' slide's running text. Plain text; blank lines separate paragraphs.",
           "maxGraphemes": 2000
         },
         "kind": {
           "type": "string",
-          "description": "'cover': one photo, full bleed, with the gallery title and its photo count. 'one', 'two' (stacked), 'four' (two by two): that many photos. 'text': a heading and running text, no photo. An unknown kind is drawn as 'one' if it has photos and as 'text' if it does not.",
+          "description": "'cover': one photo, full bleed, with the gallery title and its photo count. 'one', 'two' (stacked), 'three' (two over one), 'four' (two by two): that many photos. 'photoText': one photo over a heading and running text. 'text': a heading and running text, no photo. An unknown kind is drawn as 'one' if it has photos and as 'text' if it does not.",
           "knownValues": [
             "cover",
             "one",
             "two",
+            "three",
             "four",
+            "photoText",
             "text"
           ]
         },
         "align": {
           "type": "string",
           "maxLength": 16,
-          "description": "How a 'text' slide's heading and running text are set. Left when unset or unknown.",
+          "description": "How a 'text' or 'photoText' slide's heading and running text are set. Left when unset or unknown.",
           "knownValues": [
             "left",
             "center",
             "right"
+          ]
+        },
+        "layout": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "The arrangement within the kind. A Zine's cover: 'square' (a square photo over the title), 'framed' (the title on a photo with a margin), 'bottom' or 'top' (the photo to the edges, the title at its foot or head; 'bottom' when absent). 'photoText': the photo's shape, width to height ('3:2' when absent). Ignored elsewhere.",
+          "knownValues": [
+            "square",
+            "framed",
+            "bottom",
+            "top",
+            "2:1",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1"
           ]
         },
         "photos": {
@@ -157,6 +185,12 @@
           },
           "maxLength": 4,
           "description": "Gallery positions in slot order. Ignored on 'text' slides."
+        },
+        "columns": {
+          "type": "integer",
+          "maximum": 2,
+          "minimum": 1,
+          "description": "Columns a 'photoText' slide's running text is set in. One when absent."
         },
         "framing": {
           "type": "array",
@@ -170,7 +204,7 @@
         "heading": {
           "type": "string",
           "maxLength": 200,
-          "description": "A 'text' slide's heading.",
+          "description": "A 'text' or 'photoText' slide's heading.",
           "maxGraphemes": 100
         },
         "showMeta": {
@@ -191,6 +225,49 @@
         }
       },
       "description": "One slide. `photos` holds POSITIONS in the whole gallery: the post embed's items first (0 to 9), then `extra` (10 on); or, when the record has `photos`, positions in that. The same numbering indexes app.zeens.postMeta#images, so a photo's EXIF, location and colours are found by its position. A position past the end, or a photo whose blob is gone, leaves its slot empty rather than breaking the slide."
+    },
+    "design": {
+      "type": "object",
+      "required": [
+        "titleFont",
+        "bodyFont",
+        "palette"
+      ],
+      "properties": {
+        "palette": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "A portfolio palette's id, each with a light and a dark variant that `theme` picks between. A Classic portfolio's palettes are prefixed 'classic-'."
+        },
+        "bodyFont": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The face of running text: 'sans' is Inter, 'serif' Noto Serif.",
+          "knownValues": [
+            "sans",
+            "serif"
+          ]
+        },
+        "titleFont": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The face of the title and headings.",
+          "knownValues": [
+            "gravitas-one",
+            "pacifico",
+            "sen",
+            "noto-serif-display",
+            "noto-serif",
+            "noto-sans",
+            "inter",
+            "newsreader",
+            "instrument-serif",
+            "cormorant",
+            "space-grotesk"
+          ]
+        }
+      },
+      "description": "A Zine's look. An id a reader does not know falls back to its own default."
     }
   },
   "$type": "com.atproto.lexicon.schema",

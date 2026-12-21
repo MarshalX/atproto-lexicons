@@ -673,13 +673,13 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 165,
-      "generated": 156,
+      "lexicons": 166,
+      "generated": 157,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 14,
         "query": 90,
-        "procedure": 40,
+        "procedure": 41,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -758,13 +758,13 @@
     {
       "domain": "knotless.dev",
       "status": "partial",
-      "lexicons": 192,
-      "generated": 190,
+      "lexicons": 194,
+      "generated": 192,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 32,
-        "query": 67,
-        "procedure": 88,
+        "query": 68,
+        "procedure": 89,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -812,12 +812,12 @@
     {
       "domain": "lichen.wiki",
       "status": "partial",
-      "lexicons": 12,
-      "generated": 11,
+      "lexicons": 13,
+      "generated": 12,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 5,
-        "query": 5,
+        "query": 6,
         "procedure": 0,
         "subscription": 0
       },
@@ -1243,9 +1243,9 @@
     },
     {
       "domain": "rpg.actor",
-      "status": "full",
-      "lexicons": 5,
-      "generated": 5,
+      "status": "partial",
+      "lexicons": 7,
+      "generated": 6,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 4,
@@ -1253,7 +1253,9 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [],
+      "skipped_lexicons": [
+        "actor.rpg.sprite"
+      ],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1442,13 +1444,13 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 154,
-      "generated": 151,
+      "lexicons": 157,
+      "generated": 154,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 36,
-        "query": 64,
-        "procedure": 48,
+        "query": 66,
+        "procedure": 49,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -1794,6 +1796,7 @@
     }
   ],
   "warnings": [
+    "Skipped actor.rpg.sprite.json: defs.main.record.record.properties.displayScale: Input tag 'number' found using 'type' does not match any of the expected tags: 'unknown', 'cid-link', 'bytes', 'boolean', 'integer', 'string', 'ref', 'union', 'array', 'blob', 'object'; defs.anchor.object.properties.x: Input tag 'number' found using 'type' does not match any of the expected tags: 'unknown', 'cid-link', 'bytes', 'boolean', 'integer', 'string', 'ref', 'union', 'array', 'blob', 'object'; defs.anchor.object.properties.y: Input tag 'number' found using 'type' does not match any of the expected tags: 'unknown', 'cid-link', 'bytes', 'boolean', 'integer', 'string', 'ref', 'union', 'array', 'blob', 'object'; defs.animation.object.properties.displayScale: Input tag 'number' found using 'type' does not match any of the expected tags: 'unknown', 'cid-link', 'bytes', 'boolean', 'integer', 'string', 'ref', 'union', 'array', 'blob', 'object'; defs.emoteSheet.object.properties.displayScale: Input tag 'number' found using 'type' does not match any of the expected tags: 'unknown', 'cid-link', 'bytes', 'boolean', 'integer', 'string', 'ref', 'union', 'array', 'blob', 'object'",
     "Skipped app.bluefeed.feed.generator.json: defs.main.record.key: Value error, Record key must be 'any', 'nsid', 'tid' or 'literal:<record key>'",
     "Skipped app.offprint.actor.profile.json: defs.main.record.key: Value error, Record key must be 'any', 'nsid', 'tid' or 'literal:<record key>'",
     "Skipped app.offprint.block.horizontalRule.json: defs.main.object.properties: Input should be a valid dictionary",

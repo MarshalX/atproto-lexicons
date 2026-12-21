@@ -1679,7 +1679,7 @@
           "type": "string"
         },
         "url": {
-          "description": "Where it is served: under its owner's label of the pages domain, or, for a private repository, at a host of its own.",
+          "description": "Where it is served: at its own domain's root once that is live there (its TXT record naming the owner), else under its owner's label of the pages domain, or, for a private repository, at a host of its own.",
           "format": "uri",
           "type": "string"
         }

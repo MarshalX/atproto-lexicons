@@ -1,11 +1,11 @@
 # Supported services
 
-2857 of 2938 lexicons are packaged. Another 17 ship with the SDK itself.
+2865 of 2947 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
-| Full | 67 | Every lexicon is generated as published. |
-| Partial | 32 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
+| Full | 66 | Every lexicon is generated as published. |
+| Partial | 33 | Some lexicons are invalid and skipped, or have references that are typed as unknown. |
 | Not supported | 1 | Nothing could be generated. |
 
 | Service | Status | Lexicons | Records | Queries | Procedures | Skipped | Untyped refs in |
@@ -47,15 +47,15 @@
 | `gainforest.app` | Full | 38 of 38 | 33 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 161 of 165 | 14 | 90 | 40 | 4 |  |
+| `grain.social` | Partial | 162 of 166 | 14 | 90 | 41 | 4 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |
 | `kipclip.com` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
-| `knotless.dev` | Partial | 190 of 192 | 32 | 67 | 88 | 2 |  |
+| `knotless.dev` | Partial | 192 of 194 | 32 | 68 | 89 | 2 |  |
 | `leaflet.pub` | Full | 54 of 54 | 15 | 0 | 0 |  |  |
 | `lexicon.community` | Partial | 37 of 39 | 19 | 4 | 2 | 2 |  |
-| `lichen.wiki` | Partial | 11 of 12 | 5 | 5 | 0 | 1 |  |
+| `lichen.wiki` | Partial | 12 of 13 | 5 | 6 | 0 | 1 |  |
 | `linkedclaims.com` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `logue.is` | Full | 19 of 19 | 2 | 0 | 0 |  |  |
 | `margin.at` | Full | 10 of 10 | 9 | 0 | 0 |  |  |
@@ -79,7 +79,7 @@
 | `rcape.org` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
 | `release.software` | Full | 13 of 13 | 6 | 0 | 0 |  |  |
 | `rocksky.app` | Partial | 83 of 83 | 15 | 40 | 15 | 2 | 6 |
-| `rpg.actor` | Full | 5 of 5 | 4 | 0 | 0 |  |  |
+| `rpg.actor` | Partial | 6 of 7 | 4 | 0 | 0 | 1 |  |
 | `sensorthings.dev` | Full | 11 of 11 | 10 | 0 | 0 |  |  |
 | `sequential.work` | Partial | 20 of 21 | 14 | 0 | 0 | 1 |  |
 | `shelf.cafe` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
@@ -91,7 +91,7 @@
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 127 of 128 | 31 | 42 | 36 | 1 |  |
 | `substratum.cloud` | Full | 20 of 20 | 1 | 2 | 0 |  |  |
-| `suibari.com` | Partial | 151 of 154 | 36 | 64 | 48 | 3 |  |
+| `suibari.com` | Partial | 154 of 157 | 36 | 66 | 49 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |
