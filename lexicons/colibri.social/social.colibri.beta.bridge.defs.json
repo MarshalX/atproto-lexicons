@@ -264,6 +264,14 @@
           "format": "datetime",
           "description": "The start of the time range being imported."
         },
+        "limit": {
+          "type": "string",
+          "description": "Why the bridge imports a shorter range than the one requested. members: the server has too many members. messages: a linked channel has too many messages in the requested range.",
+          "knownValues": [
+            "members",
+            "messages"
+          ]
+        },
         "state": {
           "type": "string",
           "description": "How far the import is.",

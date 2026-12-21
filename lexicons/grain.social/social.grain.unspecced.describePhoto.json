@@ -1,0 +1,63 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Alt text for a photo the requesting account is adding, written by a vision model, for the account to read and change before it posts: a photos field's describe, which HUD's composer sends the photo to. The photo is not kept. Requires auth.",
+      "errors": [
+        {
+          "description": "The account's photos are not described by a model.",
+          "name": "NotDescribed"
+        },
+        {
+          "description": "The account asked for more descriptions than it may in an hour.",
+          "name": "RateLimitExceeded"
+        },
+        {
+          "description": "The model did not answer, or answered nothing usable.",
+          "name": "UpstreamFailure"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "image": {
+              "description": "The photo: a JPEG, PNG or WebP image, made small (HUD sends a JPEG at most 1024 pixels on its longer side).",
+              "maxLength": 1000000,
+              "type": "bytes"
+            },
+            "lang": {
+              "description": "The language to write the alt text in: the reader's. English where it is left out.",
+              "format": "language",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "alt": {
+              "description": "The alt text: what the photo shows, for someone who cannot see it.",
+              "maxGraphemes": 1000,
+              "maxLength": 4000,
+              "type": "string"
+            }
+          },
+          "required": [
+            "alt"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "social.grain.unspecced.describePhoto",
+  "lexicon": 1
+}

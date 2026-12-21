@@ -1,0 +1,82 @@
+{
+  "id": "com.suibari.nagi.getEmojiGuide",
+  "defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "emoji"
+      ],
+      "properties": {
+        "emoji": {
+          "type": "unknown"
+        },
+        "explanation": {
+          "type": "object",
+          "required": [
+            "short",
+            "long"
+          ],
+          "properties": {
+            "long": {
+              "ref": "com.suibari.nagi.getEmojiExplanations#longText",
+              "type": "ref"
+            },
+            "short": {
+              "ref": "com.suibari.nagi.getEmojiExplanations#shortText",
+              "type": "ref"
+            }
+          }
+        }
+      }
+    },
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "recent",
+            "popular"
+          ],
+          "properties": {
+            "recent": {
+              "type": "array",
+              "items": {
+                "ref": "#item",
+                "type": "ref"
+              }
+            },
+            "popular": {
+              "type": "array",
+              "items": {
+                "ref": "#item",
+                "type": "ref"
+              }
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "recentLimit": {
+            "type": "integer",
+            "default": 6,
+            "maximum": 12,
+            "minimum": 1
+          },
+          "popularLimit": {
+            "type": "integer",
+            "default": 30,
+            "maximum": 120,
+            "minimum": 1
+          }
+        }
+      },
+      "description": "Return custom emojis that currently pass moderation for the emoji guide: recently registered emojis (newest first, emojis with an explanation preferred) and often-used emojis (chosen by how many people used them as reactions recently, returned in random order). No usage counts or rankings are returned. An emoji appears in at most one list."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

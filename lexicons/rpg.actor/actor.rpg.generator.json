@@ -144,6 +144,14 @@
           "type": "string",
           "maxLength": 100
         },
+        "heightMap": {
+          "type": "blob",
+          "accept": [
+            "image/png"
+          ],
+          "maxSize": 50000,
+          "description": "Optional depth override map matching blob dimensions. Near-opaque black pixels (alpha >= 239; RGB channels <= 16) place source art rearward; near-opaque mid-gray pixels (alpha >= 239; RGB channels 120-136) place it just in front of the body and behind ordinary layers; near-opaque white pixels (alpha >= 239; RGB channels >= 239) place it in the foreground. Transparent, translucent, and other intermediate values leave ordinary placement unchanged."
+        },
         "behindRows": {
           "type": "array",
           "items": {
@@ -249,6 +257,14 @@
         "assetName": {
           "type": "string",
           "maxLength": 100
+        },
+        "heightMap": {
+          "type": "blob",
+          "accept": [
+            "image/png"
+          ],
+          "maxSize": 50000,
+          "description": "Optional depth override map: near-opaque black pixels (alpha >= 239; RGB channels <= 16) render rearward; near-opaque mid-gray pixels (alpha >= 239; RGB channels 120-136) render just in front of the body and behind ordinary layers; near-opaque white pixels (alpha >= 239; RGB channels >= 239) render in front. Transparent, translucent, and other intermediate values retain ordinary placement."
         },
         "behindRows": {
           "type": "array",

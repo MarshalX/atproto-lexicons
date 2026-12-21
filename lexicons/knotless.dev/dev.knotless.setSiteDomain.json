@@ -1,0 +1,59 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Rewrites the repository's dev.knotless.site record with the domain, as `knotless repo site <url> --domain <host>` does, uploading nothing. Its owner can, logged in to this appview's web pages: the appview writes with the session it keeps for that account, which the pages' session cookie names. Not an organization's admins: an organization's site's domain is set with the command line, as the organization. The domain is served once its DNS has the records the answer names.",
+      "errors": [
+        {
+          "description": "No such repository, or it has no site.",
+          "name": "NotFound"
+        },
+        {
+          "description": "The domain is not a hostname, or is under the pages domain, or the repository is private, whose site takes no domain.",
+          "name": "InvalidRequest"
+        },
+        {
+          "description": "No account is logged in to the pages, or its session has ended.",
+          "name": "AuthenticationRequired"
+        },
+        {
+          "description": "The account logged in is not the repository's owner.",
+          "name": "Forbidden"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "description": "A hostname not under the pages domain, as blog.example.com; an empty string drops the domain.",
+              "maxLength": 253,
+              "type": "string"
+            },
+            "repo": {
+              "description": "The repository's dev.knotless.repo record, as dev.knotless.getRepo takes it.",
+              "format": "at-uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo",
+            "domain"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "ref": "dev.knotless.getSite#siteState",
+          "type": "ref"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "description": "Sets or drops the domain of its own a repository's website is served at.",
+  "id": "dev.knotless.setSiteDomain",
+  "lexicon": 1
+}

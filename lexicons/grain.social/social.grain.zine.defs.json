@@ -20,6 +20,10 @@
           "ref": "social.grain.actor.defs#profileView",
           "type": "ref"
         },
+        "font": {
+          "description": "The face its words are set in, as its record has it; absent where it has none.",
+          "type": "string"
+        },
         "indexedAt": {
           "format": "datetime",
           "type": "string"
@@ -80,6 +84,10 @@
         },
         "createdAt": {
           "format": "datetime",
+          "type": "string"
+        },
+        "font": {
+          "description": "As zineView's.",
           "type": "string"
         },
         "photos": {

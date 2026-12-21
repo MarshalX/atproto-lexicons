@@ -66,6 +66,12 @@
             "format": "datetime",
             "type": "string"
           },
+          "domain": {
+            "description": "A host the site is served at too, at its root, such as `www.example.com`: lowercase, with no port and no trailing dot. Served there only once a TXT record at `_knotless.<domain>` says `did=<the owner's DID>`, and its `knotless.page` address then redirects there. A private repository's site names none.",
+            "maxLength": 253,
+            "minLength": 1,
+            "type": "string"
+          },
           "fallback": {
             "description": "The path of a file in `files` served, with status 200, for a page no file has, as a single-page app routes in the browser: a request asking for `text/html`, or for a path whose last segment has no extension. Taken before `notFound`; anything else missing gets `notFound`.",
             "maxLength": 512,

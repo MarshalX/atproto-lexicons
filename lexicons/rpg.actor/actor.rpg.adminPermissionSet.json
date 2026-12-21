@@ -1,0 +1,51 @@
+{
+  "id": "actor.rpg.adminPermissionSet",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "RPG Actor — Admin Emoji Tools",
+      "detail": "Read and write RPG Actor character records and Bluemoji emoji packs",
+      "permissions": [
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "actor.rpg.stats"
+          ]
+        },
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "actor.rpg.sprite"
+          ]
+        },
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "actor.rpg.master"
+          ]
+        },
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "actor.rpg.generator"
+          ]
+        },
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "blue.moji.collection.item",
+            "blue.moji.packs.pack",
+            "blue.moji.packs.packitem"
+          ]
+        }
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

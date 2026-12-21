@@ -1,0 +1,166 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "account": {
+      "description": "An account, by DID.",
+      "properties": {
+        "did": {
+          "format": "did",
+          "type": "string"
+        }
+      },
+      "required": [
+        "did"
+      ],
+      "type": "object"
+    },
+    "dnsRecord": {
+      "description": "A DNS record to make at the domain's DNS provider.",
+      "properties": {
+        "kind": {
+          "description": "The record's type.",
+          "knownValues": [
+            "TXT",
+            "CNAME",
+            "ALIAS"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The record's full name, as `_knotless.blog.example.com`.",
+          "type": "string"
+        },
+        "optional": {
+          "description": "Whether the domain is served without it: the twin's, whose visitors are redirected to the domain. Absent when not.",
+          "type": "boolean"
+        },
+        "value": {
+          "description": "The record's value: a TXT record's text, bare, without quotes; a hostname for the others.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "value"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "A repository's website as its dev.knotless.site record was last indexed: where it is served, and, for a domain of its own, whether that domain's DNS serves it and the records it needs, as `knotless repo site` prints them. A domain is served only once its TXT record at `_knotless.<domain>` names the repository's owner; this appview reads that record over DNS-over-HTTPS, keeping each answer for a minute. A private repository's is answered to its members alone.",
+      "errors": [
+        {
+          "description": "No such repository.",
+          "name": "NotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "ref": "#siteState",
+          "type": "ref"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "repo": {
+            "description": "The repository's dev.knotless.repo record, as dev.knotless.getRepo takes it.",
+            "format": "at-uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "siteState": {
+      "description": "A repository's website, and how its own domain stands.",
+      "properties": {
+        "domain": {
+          "description": "The domain of its own its record names, lowercase. Absent when it names none.",
+          "type": "string"
+        },
+        "named": {
+          "description": "The accounts the domain's TXT record names, given only when its status is `elsewhere`.",
+          "items": {
+            "ref": "#account",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "private": {
+          "description": "Whether the repository is private, when it is: its site is served at a host of its own and takes no domain.",
+          "type": "boolean"
+        },
+        "records": {
+          "description": "The DNS records the domain needs, given with it: the TXT record proving it the owner's, then the record pointing it at the owner's name under the pages domain, a CNAME, or for a domain of two labels, an apex, an ALIAS; then, for an apex or a `www.` name of one, its twin (the `www.` name, or the apex) pointed the same way, optional, which redirects to the domain.",
+          "items": {
+            "ref": "#dnsRecord",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "site": {
+          "description": "Its website. Absent when it has none.",
+          "ref": "#siteView",
+          "type": "ref"
+        },
+        "status": {
+          "description": "How the domain stands, given with it: `waiting` while its TXT record names no one; `live` once it names the owner and the site is served there; `elsewhere` when it names other accounts only; `taken` when it names the owner but an older repository of theirs has a site claiming the same domain, which is served there instead.",
+          "knownValues": [
+            "waiting",
+            "live",
+            "elsewhere",
+            "taken"
+          ],
+          "type": "string"
+        },
+        "uri": {
+          "description": "The repository's dev.knotless.repo record, under the name it has now.",
+          "format": "at-uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri"
+      ],
+      "type": "object"
+    },
+    "siteView": {
+      "description": "A repository's website, as its dev.knotless.site record was last indexed.",
+      "properties": {
+        "commit": {
+          "description": "The hex object ID of the commit its record says the files were built from, as whoever deployed it said, unchecked.",
+          "type": "string"
+        },
+        "deployedAt": {
+          "description": "When it was deployed, as its record says.",
+          "format": "datetime",
+          "type": "string"
+        },
+        "files": {
+          "description": "How many files it holds.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Where it is served under the pages domain: under its owner's label, or, for a private repository, at a host of its own. Once its own domain is live, this address redirects there.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "files",
+        "deployedAt"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "A repository's website, and how its own domain stands.",
+  "id": "dev.knotless.getSite",
+  "lexicon": 1
+}

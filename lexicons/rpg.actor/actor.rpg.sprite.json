@@ -11,6 +11,10 @@
           "createdAt"
         ],
         "properties": {
+          "loop": {
+            "type": "boolean",
+            "description": "Whether playback repeats after its final frame. Defaults to true."
+          },
           "name": {
             "type": "string",
             "maxLength": 100,
@@ -28,6 +32,16 @@
             "maximum": 4096,
             "minimum": 1,
             "description": "Total width of the sprite sheet in pixels"
+          },
+          "anchor": {
+            "ref": "#anchor",
+            "type": "ref",
+            "description": "Normalized character origin within each frame; defaults to bottom-center (x=0.5, y=1)."
+          },
+          "emotes": {
+            "ref": "#emoteSet",
+            "type": "ref",
+            "description": "Optional backwards-compatible expression set with the standard direct emotion keys and 144x192, 3x4 sheets. Use emoteSheets for extensible named expressions."
           },
           "frames": {
             "type": "integer",
@@ -58,6 +72,11 @@
             "minimum": 1,
             "description": "Number of columns per animation cycle"
           },
+          "colorway": {
+            "ref": "#colorway",
+            "type": "ref",
+            "description": "Optional PNG recolor map and color channel selections for the primary sheet."
+          },
           "isCustom": {
             "type": "boolean",
             "description": "True when this sprite was directly uploaded or drawn by the user (not composed or recomposed by the actor.rpg.generator pipeline). When set, tools such as the theatre will not recompose this sprite from generator layers."
@@ -67,16 +86,48 @@
             "format": "datetime",
             "description": "When this record was first created"
           },
+          "idleFrame": {
+            "type": "integer",
+            "maximum": 63,
+            "minimum": 0,
+            "description": "Optional resting frame index within each row."
+          },
           "updatedAt": {
             "type": "string",
             "format": "datetime",
             "description": "When this record was last modified"
+          },
+          "animations": {
+            "type": "array",
+            "items": {
+              "ref": "#animation",
+              "type": "ref"
+            },
+            "description": "Optional extensible list of named action or movement sheets, each with its own geometry and playback metadata. Names are not restricted to a fixed vocabulary."
+          },
+          "frameOrder": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "maximum": 63,
+              "minimum": 0
+            },
+            "maxLength": 64,
+            "description": "Optional frame-column sequence applied independently to each row. Omit for the interoperable default walk order [0,1,2,1] on three-column sheets."
           },
           "frameWidth": {
             "type": "integer",
             "maximum": 512,
             "minimum": 1,
             "description": "Width of a single frame in pixels (if not auto-calculated from width/columns)"
+          },
+          "emoteSheets": {
+            "type": "array",
+            "items": {
+              "ref": "#emoteSheet",
+              "type": "ref"
+            },
+            "description": "Optional extensible list of named expression sheets. Conventional names include neutral, blink, happy, sad, angry, silly, tired, bruh, and pout; custom names are allowed. The legacy emotes object may mirror standard 144x192, 3x4 entries."
           },
           "frameHeight": {
             "type": "integer",
@@ -92,6 +143,17 @@
             "maxSize": 10000000,
             "description": "The sprite sheet image (PNG only). Max 10MB."
           },
+          "displayScale": {
+            "type": "number",
+            "maximum": 8,
+            "minimum": 0,
+            "description": "Optional consumer display scale relative to the frame's native dimensions; valid values are 0.1 to 8, and consumers must enforce the fractional lower bound."
+          },
+          "directionRows": {
+            "ref": "#directionRows",
+            "type": "ref",
+            "description": "Optional mapping from directions to rows. The interoperable default is down=0, left=1, right=2, up=3."
+          },
           "minecraftName": {
             "type": "string",
             "maxLength": 64,
@@ -103,10 +165,449 @@
             "maximum": 2000,
             "minimum": 50,
             "description": "Milliseconds per frame for animation playback. Defaults to 200 if omitted."
+          },
+          "spriteBackdrop": {
+            "type": "string",
+            "description": "Backdrop shown behind the sprite preview. New sprites use a randomized daytime, sunrise, sunset, or twilight backdrop. Omission identifies a legacy default that is migrated when its owner opens the profile; an explicit default remains a user choice.",
+            "knownValues": [
+              "default",
+              "clear",
+              "sunrise",
+              "sunset",
+              "twilight",
+              "night",
+              "overcast",
+              "snowday",
+              "storm",
+              "skybox",
+              "void"
+            ]
           }
         }
       },
       "description": "A user's RPG character sprite. Single-record user asset stored on the user's PDS."
+    },
+    "anchor": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "maximum": 1,
+          "minimum": 0
+        },
+        "y": {
+          "type": "number",
+          "maximum": 1,
+          "minimum": 0
+        }
+      }
+    },
+    "colorway": {
+      "type": "object",
+      "required": [
+        "blob",
+        "channels"
+      ],
+      "properties": {
+        "blob": {
+          "type": "blob",
+          "accept": [
+            "image/png"
+          ],
+          "maxSize": 10000000,
+          "description": "Optional PNG recolor map matching its associated sprite sheet."
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "ref": "#colorChannel",
+            "type": "ref"
+          },
+          "maxLength": 3
+        }
+      }
+    },
+    "emoteSet": {
+      "type": "object",
+      "required": [
+        "version",
+        "generatedAt"
+      ],
+      "properties": {
+        "sad": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "bruh": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "pout": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "angry": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "blink": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "happy": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "silly": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "tired": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "source": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "Generator record used to render the emote sheets."
+        },
+        "neutral": {
+          "ref": "#emoteVariant",
+          "type": "ref"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Semantic expression version, such as rpg.actor.emote.010."
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "assetVersion": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Version of the published face artwork and expression definitions used to render these sheets."
+        },
+        "generatorFingerprint": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional fingerprint of the generator state used to render the emote sheets."
+        }
+      }
+    },
+    "animation": {
+      "type": "object",
+      "required": [
+        "name",
+        "spriteSheet",
+        "rows",
+        "columns",
+        "width",
+        "height",
+        "frameWidth",
+        "frameHeight"
+      ],
+      "properties": {
+        "loop": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Stable, lowercase identifier for this animation; the vocabulary is open-ended."
+        },
+        "rows": {
+          "type": "integer",
+          "maximum": 16,
+          "minimum": 1
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "width": {
+          "type": "integer",
+          "maximum": 4096,
+          "minimum": 1
+        },
+        "anchor": {
+          "ref": "#anchor",
+          "type": "ref"
+        },
+        "frames": {
+          "type": "integer",
+          "maximum": 64,
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "maximum": 4096,
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "maximum": 16,
+          "minimum": 1
+        },
+        "colorway": {
+          "ref": "#colorway",
+          "type": "ref"
+        },
+        "idleFrame": {
+          "type": "integer",
+          "maximum": 63,
+          "minimum": 0
+        },
+        "frameOrder": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "maximum": 63,
+            "minimum": 0
+          },
+          "maxLength": 64
+        },
+        "frameWidth": {
+          "type": "integer",
+          "maximum": 512,
+          "minimum": 1
+        },
+        "frameHeight": {
+          "type": "integer",
+          "maximum": 512,
+          "minimum": 1
+        },
+        "spriteSheet": {
+          "type": "blob",
+          "accept": [
+            "image/png"
+          ],
+          "maxSize": 10000000,
+          "description": "PNG sheet for this action or movement."
+        },
+        "displayScale": {
+          "type": "number",
+          "maximum": 8,
+          "minimum": 0,
+          "description": "Optional consumer display scale relative to the frame's native dimensions; valid values are 0.1 to 8, and consumers must enforce the fractional lower bound."
+        },
+        "directionRows": {
+          "ref": "#directionRows",
+          "type": "ref"
+        },
+        "animationSpeed": {
+          "type": "integer",
+          "maximum": 2000,
+          "minimum": 50
+        }
+      }
+    },
+    "emoteSheet": {
+      "type": "object",
+      "required": [
+        "name",
+        "emoteSheet",
+        "rows",
+        "columns",
+        "width",
+        "height",
+        "frameWidth",
+        "frameHeight"
+      ],
+      "properties": {
+        "loop": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Stable, lowercase expression identifier. Standard names are suggestions, not an allowlist."
+        },
+        "rows": {
+          "type": "integer",
+          "maximum": 16,
+          "minimum": 1
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "width": {
+          "type": "integer",
+          "maximum": 4096,
+          "minimum": 1
+        },
+        "anchor": {
+          "ref": "#anchor",
+          "type": "ref"
+        },
+        "frames": {
+          "type": "integer",
+          "maximum": 64,
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "maximum": 4096,
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "maximum": 16,
+          "minimum": 1
+        },
+        "colorway": {
+          "ref": "#colorway",
+          "type": "ref"
+        },
+        "idleFrame": {
+          "type": "integer",
+          "maximum": 63,
+          "minimum": 0
+        },
+        "talkSheet": {
+          "type": "blob",
+          "accept": [
+            "image/png"
+          ],
+          "maxSize": 10000000
+        },
+        "emoteSheet": {
+          "type": "blob",
+          "accept": [
+            "image/png"
+          ],
+          "maxSize": 10000000
+        },
+        "frameOrder": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "maximum": 63,
+            "minimum": 0
+          },
+          "maxLength": 64
+        },
+        "frameWidth": {
+          "type": "integer",
+          "maximum": 512,
+          "minimum": 1
+        },
+        "frameHeight": {
+          "type": "integer",
+          "maximum": 512,
+          "minimum": 1
+        },
+        "displayScale": {
+          "type": "number",
+          "maximum": 8,
+          "minimum": 0,
+          "description": "Optional consumer display scale relative to the frame's native dimensions; valid values are 0.1 to 8, and consumers must enforce the fractional lower bound."
+        },
+        "talkColorway": {
+          "ref": "#colorway",
+          "type": "ref",
+          "description": "Optional recolor map for talkSheet. If omitted, consumers may reuse colorway when both sheets share the same color mask."
+        },
+        "directionRows": {
+          "ref": "#directionRows",
+          "type": "ref"
+        },
+        "animationSpeed": {
+          "type": "integer",
+          "maximum": 2000,
+          "minimum": 50
+        }
+      }
+    },
+    "colorChannel": {
+      "type": "object",
+      "required": [
+        "name",
+        "mapWeight",
+        "color"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "knownValues": [
+            "main",
+            "sub1",
+            "sub2"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "Six-digit hex color; validate the value in the application."
+        },
+        "mapWeight": {
+          "type": "string",
+          "knownValues": [
+            "blue",
+            "green",
+            "red"
+          ]
+        }
+      }
+    },
+    "emoteVariant": {
+      "type": "object",
+      "required": [
+        "emoteSheet"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "talkSheet": {
+          "type": "blob",
+          "accept": [
+            "image/png"
+          ],
+          "maxSize": 10000000,
+          "description": "Optional complete sheet for the same expression during speech."
+        },
+        "emoteSheet": {
+          "type": "blob",
+          "accept": [
+            "image/png"
+          ],
+          "maxSize": 10000000,
+          "description": "Complete 144x192 PNG sprite sheet for this expression, with the same 3x4 frame contract as the primary sprite."
+        }
+      }
+    },
+    "directionRows": {
+      "type": "object",
+      "properties": {
+        "up": {
+          "type": "integer",
+          "maximum": 15,
+          "minimum": 0
+        },
+        "down": {
+          "type": "integer",
+          "maximum": 15,
+          "minimum": 0
+        },
+        "left": {
+          "type": "integer",
+          "maximum": 15,
+          "minimum": 0
+        },
+        "right": {
+          "type": "integer",
+          "maximum": 15,
+          "minimum": 0
+        }
+      }
     }
   },
   "$type": "com.atproto.lexicon.schema",
