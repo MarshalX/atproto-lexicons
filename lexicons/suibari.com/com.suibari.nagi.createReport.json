@@ -47,9 +47,14 @@
                   "type": "string",
                   "format": "did",
                   "description": "付けると、この投稿にこの人が付けたリアクションを通報する。"
+                },
+                "emojiComment": {
+                  "type": "string",
+                  "format": "at-uri",
+                  "description": "えもじずかんのコメント（com.suibari.nagi.emojiExplanationComment）を通報する。"
                 }
               },
-              "description": "uri（投稿・リアクション）、emoji（カスタム絵文字）、space（Nagi Space）のいずれか1つを指定する。"
+              "description": "uri（投稿・リアクション）、emoji（カスタム絵文字）、emojiComment（えもじずかんのコメント）、space（Nagi Space）のいずれか1つを指定する。"
             }
           }
         },
@@ -78,7 +83,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "Nagi の投稿（botたんの投稿を含む）や、投稿に付いたリアクション、Nagi Space の Space とその参加者を運営に通報する、またはフィードバックを送る。内容は運営の Discord にだけ届き、通報された側には知らされない。"
+      "description": "Nagi の投稿（botたんの投稿を含む）や、投稿に付いたリアクション、カスタム絵文字、えもじずかんのコメント、Nagi Space の Space とその参加者を運営に通報する、またはフィードバックを送る。内容は運営の Discord にだけ届き、通報された側には知らされない。"
     },
     "spaceSubject": {
       "type": "object",

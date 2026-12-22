@@ -1,0 +1,121 @@
+{
+  "id": "com.suibari.nagi.getEmojiCard",
+  "defs": {
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "emoji",
+            "author",
+            "similar"
+          ],
+          "properties": {
+            "emoji": {
+              "type": "unknown",
+              "description": "The emoji, in the same shape as searchEmojis."
+            },
+            "author": {
+              "ref": "#author",
+              "type": "ref"
+            },
+            "similar": {
+              "type": "array",
+              "items": {
+                "ref": "#similarItem",
+                "type": "ref"
+              },
+              "maxLength": 5,
+              "description": "Closest first. Empty when no emoji is close enough in meaning."
+            },
+            "explanation": {
+              "ref": "#explanation",
+              "type": "ref"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "uri"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The blue.moji.collection.item URI of the emoji."
+          }
+        }
+      },
+      "description": "Return everything the emoji guide's detail view needs for one custom emoji in a single response: the emoji, its author, bot-tan's explanation and up to 5 emojis with a similar meaning. Similar emojis are other emojis that currently pass moderation and are close in meaning by embedding; the list is empty when none is close enough. No distances, rankings, usage counts or weights are returned, and similar emojis carry no author. Answers 404 (not_found) when the emoji does not exist, does not pass moderation or is hidden by the operator."
+    },
+    "author": {
+      "type": "object",
+      "required": [
+        "did"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "accountStatus": {
+          "type": "string",
+          "knownValues": [
+            "deactivated",
+            "takendown",
+            "suspended"
+          ]
+        }
+      },
+      "description": "The author of the emoji, for credit. Only did when the account is deleted, unknown to the AppView or its handle is unresolved. When the account is deactivated, taken down or suspended, only did and accountStatus."
+    },
+    "explanation": {
+      "type": "object",
+      "required": [
+        "short",
+        "long"
+      ],
+      "properties": {
+        "long": {
+          "ref": "com.suibari.nagi.getEmojiExplanations#longText",
+          "type": "ref"
+        },
+        "short": {
+          "ref": "com.suibari.nagi.getEmojiExplanations#shortText",
+          "type": "ref"
+        }
+      }
+    },
+    "similarItem": {
+      "type": "object",
+      "required": [
+        "emoji"
+      ],
+      "properties": {
+        "emoji": {
+          "type": "unknown"
+        },
+        "explanation": {
+          "ref": "#explanation",
+          "type": "ref"
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

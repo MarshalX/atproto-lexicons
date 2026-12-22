@@ -1,6 +1,6 @@
 # Supported services
 
-2865 of 2947 lexicons are packaged. Another 17 ship with the SDK itself.
+2867 of 2946 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -47,7 +47,7 @@
 | `gainforest.app` | Full | 38 of 38 | 33 | 1 | 0 |  |  |
 | `gamesgamesgamesgames.games` | Partial | 104 of 104 | 23 | 44 | 25 |  | 1 |
 | `gamethesky.com` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
-| `grain.social` | Partial | 162 of 166 | 14 | 90 | 41 | 4 |  |
+| `grain.social` | Partial | 163 of 167 | 14 | 91 | 41 | 4 |  |
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |
@@ -70,7 +70,7 @@
 | `opnshelf.xyz` | Partial | 10 of 15 | 8 | 0 | 0 | 5 |  |
 | `pckt.blog` | Full | 39 of 39 | 7 | 1 | 3 |  |  |
 | `pinkleap.social` | Full | 5 of 5 | 5 | 0 | 0 |  |  |
-| `plyr.fm` | Partial | 10 of 14 | 4 | 0 | 0 | 4 |  |
+| `plyr.fm` | Partial | 5 of 6 | 1 | 0 | 0 | 1 |  |
 | `podping.at` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `postgame.at` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
 | `professorbutts.com` | Full | 29 of 29 | 26 | 0 | 0 |  |  |
@@ -91,7 +91,7 @@
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
 | `stream.place` | Partial | 127 of 128 | 31 | 42 | 36 | 1 |  |
 | `substratum.cloud` | Full | 20 of 20 | 1 | 2 | 0 |  |  |
-| `suibari.com` | Partial | 154 of 157 | 36 | 66 | 49 | 3 |  |
+| `suibari.com` | Partial | 160 of 163 | 38 | 69 | 50 | 3 |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |

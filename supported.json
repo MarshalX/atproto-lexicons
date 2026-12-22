@@ -673,12 +673,12 @@
     {
       "domain": "grain.social",
       "status": "partial",
-      "lexicons": 166,
-      "generated": 157,
+      "lexicons": 167,
+      "generated": 158,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 14,
-        "query": 90,
+        "query": 91,
         "procedure": 41,
         "subscription": 0
       },
@@ -1073,20 +1073,17 @@
     {
       "domain": "plyr.fm",
       "status": "partial",
-      "lexicons": 14,
-      "generated": 10,
+      "lexicons": 6,
+      "generated": 5,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 4,
+        "record": 1,
         "query": 0,
         "procedure": 0,
         "subscription": 0
       },
       "skipped_lexicons": [
-        "fm.plyr.privateMedia",
-        "fm.plyr.stg.jam",
-        "fm.plyr.stg.preferences",
-        "fm.plyr.stg.privateMedia"
+        "fm.plyr.privateMedia"
       ],
       "skipped_methods": [],
       "weakened_lexicons": []
@@ -1444,13 +1441,13 @@
     {
       "domain": "suibari.com",
       "status": "partial",
-      "lexicons": 157,
-      "generated": 154,
+      "lexicons": 163,
+      "generated": 160,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 36,
-        "query": 66,
-        "procedure": 49,
+        "record": 38,
+        "query": 69,
+        "procedure": 50,
         "subscription": 0
       },
       "skipped_lexicons": [
@@ -1820,9 +1817,6 @@
     "Skipped dev.knotless.orgSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped dev.knotless.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped fm.plyr.privateMedia.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped fm.plyr.stg.jam.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped fm.plyr.stg.preferences.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped fm.plyr.stg.privateMedia.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped io.atcr.hold.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped io.atcr.repo.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped net.anisota.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",

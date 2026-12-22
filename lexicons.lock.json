@@ -3026,7 +3026,7 @@
         "did": "did:plc:ai5s6bbqotd4wbimmawo32zo"
       },
       "space.dailygame.score": {
-        "cid": "bafyreidrklsavz26vsbjek7auzxn6hyfzcawza6yrd2rloxgwr7vqr6ynq",
+        "cid": "bafyreidsoii32urkuzqtrkuvqt35m42bvtke6oss5pwexkdopiaza4ywla",
         "did": "did:plc:ai5s6bbqotd4wbimmawo32zo"
       }
     },
@@ -4826,7 +4826,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.authFull": {
-        "cid": "bafyreif5weadvkamzlws3trdzjlzkcymxmyqfmwbldvwdrkp4h2zijtiby",
+        "cid": "bafyreibt3u5rl2bdk6igzygmm3e2osvdz6govuyi4e75uzuiqx6ycvsbty",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.chat.convo": {
@@ -4966,7 +4966,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.gallery.getMovePlan": {
-        "cid": "bafyreihyqggwwwshyvp2nwpsa2t3kmq5vrw5sq5ps6fqkr27auah4sway4",
+        "cid": "bafyreigmoq2ckdjhqsda7dxewwy5j6ir4smxwgvlwkblyagu2yjthm6zwe",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.gallery.item": {
@@ -5038,11 +5038,15 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.defs": {
-        "cid": "bafyreibh4augiecc34vq6txlak6lzhpdzaavgvdvntnru2gwzwtw32sk6q",
+        "cid": "bafyreiabmkttj7b5ayvy2vkkpfy7irjngmxsycspixvhspgcribgnowuiu",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.dismissInvite": {
         "cid": "bafyreiaqpzlgp4wcfrpgp4cztvl75bnkkgsvk37goa6m6p64efnrte5mga",
+        "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
+      },
+      "social.grain.group.getForumPosts": {
+        "cid": "bafyreibopssteho72iyqjgunnu4ojardhyiyyyibcmknuiqhqpgxcg7cae",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.getFounderAdmission": {
@@ -5082,7 +5086,7 @@
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.setGalleryMode": {
-        "cid": "bafyreiapiej4b47liciubhih52pttowavv4akqbtmh2yrmjn4h7uhe6we4",
+        "cid": "bafyreieynmwttmc3fowlir7siztrdc43qno6decgjackfaf5xreami7wiy",
         "did": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
       },
       "social.grain.group.submission": {
@@ -7530,38 +7534,6 @@
         "cid": "bafyreias4w6ij2hxr7gngmzwafuloftuxqgwprq6oz443zm72pxoaoqkmy",
         "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
       },
-      "fm.plyr.stg.authFullApp": {
-        "cid": "bafyreidpzzuwc5vt6g6itix6mdgocbpoqbkl27uuhdzewksk4hlwfjssiu",
-        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
-      },
-      "fm.plyr.stg.jam": {
-        "cid": "bafyreia3gxqlmndg5wj7zunnzlacwctr67z42zs2y44v3ad5n7yywt2idu",
-        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
-      },
-      "fm.plyr.stg.jamState": {
-        "cid": "bafyreihrxl2ujp3gcd26col3sf2jwurpzj5plkdob262wxsxi6lhzsqpbe",
-        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
-      },
-      "fm.plyr.stg.preference": {
-        "cid": "bafyreiggqmm3uj5osm3zkhmyiiy3w27g7f547xokwj2k4yoxuxne7lno3e",
-        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
-      },
-      "fm.plyr.stg.preferences": {
-        "cid": "bafyreida7jolhs7sld4noepkxepn75for3nhem2f24p2gp5xsgo32ccaam",
-        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
-      },
-      "fm.plyr.stg.privateMedia": {
-        "cid": "bafyreibsk5w4vlbrbzlbcvot7loocpsqdiczp3bxb2x2bokji2s7sqthim",
-        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
-      },
-      "fm.plyr.stg.privateMediaAccess": {
-        "cid": "bafyreihkshh73hmcc7gxt4aozmdxdgo5route4rg37dxoprgg6q6gmt6ai",
-        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
-      },
-      "fm.plyr.stg.track": {
-        "cid": "bafyreifjtd2bcrnvhi2ezhdyt4km5qxeqlq7aif7eifskxcludcz7lvsei",
-        "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
-      },
       "fm.plyr.track": {
         "cid": "bafyreihiyz625p5bdihwhczpy3eownmzug2ac5ktcxqd3kxlz74ulhheq4",
         "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
@@ -9365,7 +9337,7 @@
     },
     "stream.place": {
       "place.stream.authFull": {
-        "cid": "bafyreidh6acodzh6j2epcxymkdkn5iltal4npsp2rdsftzjmpf5yzpxble",
+        "cid": "bafyreibl3zilgeio4gbhwjafzjfc3232bsapgf4r3pblbbmolnamk4jrjy",
         "did": "did:plc:rbvrr34edl5ddpuwcubjiost"
       },
       "place.stream.badge.def": {
@@ -9429,7 +9401,7 @@
         "did": "did:plc:rbvrr34edl5ddpuwcubjiost"
       },
       "place.stream.broadcast.getBroadcaster": {
-        "cid": "bafyreihstjv3cdggehbo6mtniqo6ygcynnm5g7vnzt63ewf2lzzfcb5eqi",
+        "cid": "bafyreifjn5vc5gw75gu47sjipas2zpbuxuk2ra6zldwbkt2wicn4cgk4oa",
         "did": "did:plc:rbvrr34edl5ddpuwcubjiost"
       },
       "place.stream.broadcast.getSyndication": {
@@ -9573,7 +9545,7 @@
         "did": "did:plc:rbvrr34edl5ddpuwcubjiost"
       },
       "place.stream.livestream": {
-        "cid": "bafyreid6xkwqfqw374stldddzmbuk675k6jfykvpb3jypzki2622ju4vbu",
+        "cid": "bafyreid4jxvsm2yz3v3wt7ha4fdp6l37xeoaz7he2hdeq73rjof52crzmi",
         "did": "did:plc:rbvrr34edl5ddpuwcubjiost"
       },
       "place.stream.local.deleteRecord": {
@@ -9745,7 +9717,7 @@
         "did": "did:plc:rbvrr34edl5ddpuwcubjiost"
       },
       "place.stream.playback.getVideoManifest": {
-        "cid": "bafyreiguadok65dj3rpfrmycggukztih5pe6o6fhvpagjh7s2zteozljmi",
+        "cid": "bafyreidzrajyvd5lvhflthbdd4ay7voeztgutayaro6cjdaxys62spimry",
         "did": "did:plc:rbvrr34edl5ddpuwcubjiost"
       },
       "place.stream.playback.getVideoPlaylist": {
@@ -10021,7 +9993,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.appviewAccess": {
-        "cid": "bafyreif2zvstk4od7t7qy776gml5gwdtdfua7yjz4vkkwrgrlvssrrtpfq",
+        "cid": "bafyreiciyculzl2uk4yjprkhsvlwr73wrhnzcu7w2sl4nqplehc2re6vwe",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.beginPrivateSpaceMigration": {
@@ -10057,7 +10029,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.createReport": {
-        "cid": "bafyreiec5ztjy5rowqiwjdrffk53xrokkezgoopkaoglo4ts6y2m6lwti4",
+        "cid": "bafyreiai3hsjwoh4yrgx5oym67ijpzt2y4u65nmzetmiuqugttqnofd52q",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.createSsoTicket": {
@@ -10112,6 +10084,14 @@
         "cid": "bafyreibestptwllz2bpbc2hght5v32c4ug7b3g6dyldcuh3mwcmorba2hy",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
+      "com.suibari.nagi.emojiExplanation": {
+        "cid": "bafyreigpirqyaxtbwqfhzgwfwnkvyts2v5wm4qg2vnllz7nmmfyjzltgca",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.emojiExplanationComment": {
+        "cid": "bafyreidg6cfopu4ombdl7cdb5sii6rzemitqsvk6fd5j554rii2hgfxfwa",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
       "com.suibari.nagi.ensureRecord": {
         "cid": "bafyreihnsadv7p3nttgzhe2tbcfg5lttttbzowz46gegxitgvtmk3gv5ry",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
@@ -10121,7 +10101,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.generatePostAssist": {
-        "cid": "bafyreignmphum7h7z2nk3yuxzi3jm4uupzaorca4ndnmc3q5fw2jx5omym",
+        "cid": "bafyreifrhtkw2jwmqqkwzyeknxbvjitov63twvec34avmpkxnanieyqwxy",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.generateTrilinesAssist": {
@@ -10212,8 +10192,20 @@
         "cid": "bafyreicl7zgo7es65qqzlosqo3oz5wl3bnofjezprmn2zgztd536dovq3i",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
+      "com.suibari.nagi.getEmojiCard": {
+        "cid": "bafyreigvwun7xgvkk6p4xkkfpol7ak4qqoxwwlhtikxv26cgcubqpnpqf4",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.getEmojiComments": {
+        "cid": "bafyreian5cbyllvp6izlmxtpxgctxavz74voq75znti262roovlfypldie",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
+      "com.suibari.nagi.getEmojiExplanationHistory": {
+        "cid": "bafyreic2zltvwqiyvcnqmjq37ye2fpwn3ooh5t6es3jbtxzjvkky765o54",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
       "com.suibari.nagi.getEmojiExplanations": {
-        "cid": "bafyreibxshyom2foaq5mx3joec6d7hlif34qhauza7homrsmwknyev76fq",
+        "cid": "bafyreiaq7tkhzmriaumwknx5yfodzopntyzpuczl4jylnbm2ger5hwoipu",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getEmojiGenerations": {
@@ -10560,6 +10552,10 @@
         "cid": "bafyreieqaz7eh3p64lrgn7f35lggir33kedirrqpp5h7tild27ajwdm35i",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
+      "com.suibari.nagi.suggestEmojis": {
+        "cid": "bafyreid7xnybvextk5f7ts3b3r7ygboggiybvygos46635iy3sag62baza",
+        "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
+      },
       "com.suibari.nagi.syncPrivateSpace": {
         "cid": "bafyreicqm27jvomuplye6zj57l7t6tp4f2c3jmmwtdrqsikewowdjtlpyu",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
@@ -10577,7 +10573,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.translatePosts": {
-        "cid": "bafyreibsqtzzqo7ltws74eih32xs4l2azz3s62plxl4azvz3rzls7n37dm",
+        "cid": "bafyreih5tjpzqf6toix6ypexer7iryikilcradcpcd4ob6qtx4ne67hgfm",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.updateSeen": {
@@ -12034,7 +12030,7 @@
     "coves.social": "2026-12-10",
     "craftsky.social": "2026-11-13",
     "currents.is": "2026-11-13",
-    "dailygame.space": "2026-12-02",
+    "dailygame.space": "2026-12-22",
     "delve.town": "2026-12-20",
     "destinationcharged.com": "2026-11-13",
     "dracome.social": "2026-12-15",
@@ -12044,7 +12040,7 @@
     "gainforest.app": "2026-12-13",
     "gamesgamesgamesgames.games": "2026-12-09",
     "gamethesky.com": "2026-11-13",
-    "grain.social": "2026-12-21",
+    "grain.social": "2026-12-22",
     "hypercerts.org": "2026-11-17",
     "jgs.me": "2026-11-13",
     "keytrace.dev": "2026-12-09",
@@ -12067,7 +12063,7 @@
     "opnshelf.xyz": "2026-11-13",
     "pckt.blog": "2026-11-13",
     "pinkleap.social": "2026-11-13",
-    "plyr.fm": "2026-12-19",
+    "plyr.fm": "2026-12-22",
     "podping.at": "2026-11-13",
     "postgame.at": "2026-11-29",
     "professorbutts.com": "2026-12-04",
@@ -12086,9 +12082,9 @@
     "sprk.so": "2026-11-13",
     "standard-reader.app": "2026-11-13",
     "standard.site": "2026-11-13",
-    "stream.place": "2026-12-11",
+    "stream.place": "2026-12-22",
     "substratum.cloud": "2026-12-20",
-    "suibari.com": "2026-12-21",
+    "suibari.com": "2026-12-22",
     "sylvanus.garden": "2026-11-13",
     "syui.ai": "2026-11-13",
     "tangled.org": "2026-11-13",

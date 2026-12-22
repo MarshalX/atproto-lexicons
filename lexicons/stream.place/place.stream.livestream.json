@@ -76,6 +76,10 @@
             "format": "uri",
             "description": "The primary URL where this livestream can be viewed, if available."
           },
+          "endedByTeleport": {
+            "type": "boolean",
+            "description": "True when a teleport ended this livestream."
+          },
           "idleTimeoutSeconds": {
             "type": "integer",
             "description": "Time in seconds after which this livestream should be automatically ended if idle. Zero means no timeout."
