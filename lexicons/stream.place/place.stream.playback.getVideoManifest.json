@@ -138,6 +138,10 @@
             "type": "integer"
           }
         },
+        "frameRate": {
+          "type": "integer",
+          "description": "Approximate frames per second (video tracks)."
+        },
         "timescale": {
           "type": "integer"
         },

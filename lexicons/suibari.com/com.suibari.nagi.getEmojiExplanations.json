@@ -85,7 +85,8 @@
       "properties": {
         "uri": {
           "type": "string",
-          "format": "at-uri"
+          "format": "at-uri",
+          "description": "The blue.moji.collection.item URI of the emoji."
         },
         "long": {
           "ref": "#longText",
@@ -94,6 +95,11 @@
         "short": {
           "ref": "#shortText",
           "type": "ref"
+        },
+        "record": {
+          "ref": "com.atproto.repo.strongRef",
+          "type": "ref",
+          "description": "bot-tan's com.suibari.nagi.emojiExplanation record this explanation comes from. Omitted until the AppView has indexed it."
         }
       }
     }

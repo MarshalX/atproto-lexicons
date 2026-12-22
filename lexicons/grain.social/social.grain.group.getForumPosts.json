@@ -1,0 +1,58 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "A group's posts on redth.at that share pictures, the latest first, from its forum space (at.redth.forum) as grain-serve last read it, as anyone where its policy lets anyone read it, else with the session an admin of the group gave Grain. As the forum's policy has them read: to whoever sees the group's face where it lets anyone read it, else to the group's members alone; none to anyone else, or for a group Grain reads no forum of. Those the group took down, and those of anyone no longer in it, are left out.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "cursor": {
+              "type": "string"
+            },
+            "group": {
+              "ref": "social.grain.group.defs#groupViewBasic",
+              "type": "ref"
+            },
+            "posts": {
+              "items": {
+                "ref": "social.grain.group.defs#forumPostView",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "group",
+            "posts"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "group": {
+            "format": "at-identifier",
+            "type": "string"
+          },
+          "limit": {
+            "default": 30,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "group"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "social.grain.group.getForumPosts",
+  "lexicon": 1
+}
