@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.16"
 readme = "README.md"
 dependencies = [
     # exact: the build drives the code generator of the SDK, so its output must not change between runs
-    "atproto==0.0.75",
+    "atproto==0.0.76",
     "httpx>=0.25.0,<0.29.0",
     "dnspython>=2.4.0,<3",
     "typer>=0.29.1,<1",
