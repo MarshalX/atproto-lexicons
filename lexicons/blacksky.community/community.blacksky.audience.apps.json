@@ -1,0 +1,47 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Which apps may read the audience spaces of an account, as chosen by that account. The record is kept in an audience space the account owns. When more than one of its spaces holds this record, the record with the latest createdAt applies to all of them.",
+      "key": "literal:self",
+      "record": {
+        "properties": {
+          "allow": {
+            "description": "OAuth client IDs that may read, even where a service would refuse them by default.",
+            "items": {
+              "format": "uri",
+              "type": "string"
+            },
+            "maxLength": 100,
+            "type": "array"
+          },
+          "block": {
+            "description": "OAuth client IDs that may not read.",
+            "items": {
+              "format": "uri",
+              "type": "string"
+            },
+            "maxLength": 100,
+            "type": "array"
+          },
+          "createdAt": {
+            "format": "datetime",
+            "type": "string"
+          },
+          "onlyAllowed": {
+            "default": false,
+            "description": "When true, only the apps in allow may read.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "community.blacksky.audience.apps",
+  "lexicon": 1
+}

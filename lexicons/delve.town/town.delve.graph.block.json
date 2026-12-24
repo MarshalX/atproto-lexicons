@@ -22,7 +22,7 @@
           }
         }
       },
-      "description": "Record declaring a 'block' relationship against another account. NOTE: blocks are public in Delvetown; see blog posts for details."
+      "description": "RETIRED: Delvetown's account server refuses new records of this type. To block an account, create an app.bsky.graph.block record instead. Record declaring a 'block' relationship against another account. NOTE: blocks are public in Delvetown; see blog posts for details."
     }
   },
   "$type": "com.atproto.lexicon.schema",

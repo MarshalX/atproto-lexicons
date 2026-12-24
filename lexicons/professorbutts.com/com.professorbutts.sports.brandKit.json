@@ -1,0 +1,321 @@
+{
+  "id": "com.professorbutts.sports.brandKit",
+  "defs": {
+    "logo": {
+      "type": "object",
+      "required": [
+        "image",
+        "role",
+        "alt"
+      ],
+      "properties": {
+        "alt": {
+          "type": "string",
+          "maxLength": 3000,
+          "maxGraphemes": 300
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 32,
+          "knownValues": [
+            "lockup",
+            "mark",
+            "wordmark"
+          ]
+        },
+        "image": {
+          "type": "blob",
+          "accept": [
+            "image/png",
+            "image/webp"
+          ],
+          "maxSize": 1000000
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "The surface it is made for: 'light' goes on light surfaces.",
+          "knownValues": [
+            "light",
+            "dark",
+            "mono",
+            "any"
+          ]
+        },
+        "minHeight": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Smallest height in CSS pixels it may be shown at. Below that, apps show the brand's name as text."
+        },
+        "clearSpace": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Empty space around it, as a percent of its height."
+        },
+        "aspectRatio": {
+          "ref": "#aspectRatio",
+          "type": "ref"
+        }
+      }
+    },
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "createdAt"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 1280,
+            "maxGraphemes": 128
+          },
+          "frame": {
+            "ref": "#frame",
+            "type": "ref"
+          },
+          "logos": {
+            "type": "array",
+            "items": {
+              "ref": "#logo",
+              "type": "ref"
+            },
+            "maxLength": 12
+          },
+          "motif": {
+            "ref": "#motif",
+            "type": "ref"
+          },
+          "subject": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The team, league, season or event record this kit is for."
+          },
+          "palettes": {
+            "ref": "#palettes",
+            "type": "ref"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "shortName": {
+            "type": "string",
+            "maxLength": 320,
+            "maxGraphemes": 32
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "typography": {
+            "ref": "#typeHints",
+            "type": "ref"
+          },
+          "sponsorPolicy": {
+            "ref": "#sponsorPolicy",
+            "type": "ref"
+          }
+        }
+      },
+      "description": "A brand's look, as named values: colors for light and dark, type hints, logo variants with minimum sizes, a background motif, a frame style and sponsor rules. Published in the brand's own repo, key 'self' for its main kit. Apps trust a kit only from the account that owns the brand."
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "type": "string",
+          "maxLength": 16,
+          "knownValues": [
+            "offset",
+            "solid",
+            "none"
+          ]
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Corner radius in CSS pixels."
+        }
+      }
+    },
+    "motif": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "type": "blob",
+          "accept": [
+            "image/png",
+            "image/webp"
+          ],
+          "maxSize": 1000000
+        },
+        "opacity": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 0,
+          "description": "Percent."
+        },
+        "placement": {
+          "type": "string",
+          "maxLength": 16,
+          "knownValues": [
+            "background",
+            "corner",
+            "none"
+          ]
+        }
+      },
+      "description": "A decorative pattern or shape."
+    },
+    "palette": {
+      "type": "object",
+      "required": [
+        "primary",
+        "surface",
+        "onSurface"
+      ],
+      "properties": {
+        "muted": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "As #rrggbb."
+        },
+        "accent": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "As #rrggbb."
+        },
+        "primary": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "As #rrggbb."
+        },
+        "surface": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "As #rrggbb."
+        },
+        "onPrimary": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "Text on primary, as #rrggbb."
+        },
+        "onSurface": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "Text on surface, as #rrggbb."
+        },
+        "secondary": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "As #rrggbb."
+        }
+      },
+      "description": "Apps may darken or lighten a color to keep text readable."
+    },
+    "palettes": {
+      "type": "object",
+      "properties": {
+        "dark": {
+          "ref": "#palette",
+          "type": "ref"
+        },
+        "light": {
+          "ref": "#palette",
+          "type": "ref"
+        }
+      }
+    },
+    "typeHints": {
+      "type": "object",
+      "properties": {
+        "case": {
+          "type": "string",
+          "maxLength": 16,
+          "knownValues": [
+            "upper",
+            "title",
+            "none"
+          ]
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "weight": {
+          "type": "integer",
+          "maximum": 900,
+          "minimum": 100
+        },
+        "display": {
+          "type": "string",
+          "maxLength": 32,
+          "knownValues": [
+            "condensed",
+            "grotesk",
+            "serif",
+            "slab",
+            "rounded",
+            "mono"
+          ]
+        },
+        "trackingMilli": {
+          "type": "integer",
+          "description": "Letter spacing in thousandths of an em."
+        }
+      },
+      "description": "Hints, not font files: each app maps them to fonts it has."
+    },
+    "aspectRatio": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "sponsorPolicy": {
+      "type": "object",
+      "properties": {
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Most sponsor marks on one card."
+        },
+        "allow": {
+          "type": "boolean"
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 32,
+            "knownValues": [
+              "presentedBy",
+              "title",
+              "official",
+              "partner"
+            ]
+          },
+          "maxLength": 8
+        }
+      },
+      "description": "Whether sponsor marks may appear on this brand's event cards, and how many."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "A brand's colors, logos and layout rules."
+}

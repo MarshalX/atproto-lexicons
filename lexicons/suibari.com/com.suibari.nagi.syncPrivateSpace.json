@@ -84,6 +84,27 @@
         "changedAt": {
           "type": "string",
           "format": "datetime"
+        },
+        "settingsStorage": {
+          "type": "string",
+          "description": "botたんの自動機能の ON/OFF とアクティビティ解析の停止期間の正本。storage が space でも、設定を space へ移し終えるまでは appview。",
+          "knownValues": [
+            "appview",
+            "space"
+          ]
+        },
+        "pendingFeatureOffs": {
+          "type": "array",
+          "items": {
+            "ref": "com.suibari.nagi.getPrivateSpaceStatus#pendingFeatureOff",
+            "type": "ref"
+          },
+          "description": "space への書き込みに失敗したときに AppView が受け付けた OFF。space に反映されるまで、止めた状態を優先する。"
+        },
+        "bundledPausePeriods": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "停止期間が100を超えたため、古い側から1つに束ねた期間の数。0 なら束ねていない。"
         }
       }
     }

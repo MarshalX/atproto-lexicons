@@ -50,6 +50,17 @@
             "description": "Title of the post.",
             "maxGraphemes": 500
           },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "blob",
+              "accept": [
+                "image/*"
+              ],
+              "maxSize": 1000000
+            },
+            "description": "Images embedded in the post body, referenced from markdown content via blob:<cid>. Each blob must stay listed here to remain referenced (an unlisted blob is garbage-collected)."
+          },
           "parent": {
             "type": "string",
             "format": "at-uri",

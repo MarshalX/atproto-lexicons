@@ -90,6 +90,10 @@
           "memberEvents": {
             "type": "boolean",
             "description": "Any member may create the group's events. Otherwise only its admins and moderators do."
+          },
+          "memberCollections": {
+            "type": "boolean",
+            "description": "Any member may start the group's community collections. Otherwise only its admins and moderators do."
           }
         }
       },

@@ -1,0 +1,151 @@
+{
+  "id": "com.professorbutts.sports.season",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "leagueKey",
+          "label",
+          "updatedAt"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 1280,
+            "description": "e.g. '2026 NFL season'.",
+            "maxGraphemes": 128
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "The season as '2026' or '2026-27'."
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Last game."
+          },
+          "honors": {
+            "type": "array",
+            "items": {
+              "ref": "com.professorbutts.sports.defs#honor",
+              "type": "ref"
+            },
+            "maxLength": 64,
+            "description": "Champion (award 'winner'), runner-up and season prizes."
+          },
+          "phases": {
+            "type": "array",
+            "items": {
+              "ref": "#phase",
+              "type": "ref"
+            },
+            "maxLength": 16,
+            "description": "Parts of the season in order."
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "'live': under way, off days and breaks included. 'abandoned': started, stopped, and will not be finished. 'canceled': will not be played.",
+            "knownValues": [
+              "scheduled",
+              "live",
+              "final",
+              "abandoned",
+              "canceled"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "ref": "com.professorbutts.sports.defs#source",
+              "type": "ref"
+            },
+            "maxLength": 8,
+            "description": "Where the data came from, with licence and credit. Viewers show the attribution lines."
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "First game."
+          },
+          "gameCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Games, races or other contests in the season, when known."
+          },
+          "leagueKey": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Key of the com.professorbutts.sports.league record, lowercase, e.g. 'nfl' or 'cfb'. The same as leagueKey on game records."
+          },
+          "standings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "maxLength": 64,
+            "description": "com.professorbutts.sports.standings records for this season."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "externalIds": {
+            "type": "array",
+            "items": {
+              "ref": "com.professorbutts.sports.defs#externalId",
+              "type": "ref"
+            },
+            "maxLength": 16
+          }
+        }
+      },
+      "description": "One season of one league. Record key is '<league key>-<label>', lowercase, e.g. 'nfl-2026', 'epl-2026-27', 'ozumo-2026'; games carry it as seasonKey. A season never lists its games: games point up at it."
+    },
+    "phase": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "maxLength": 32,
+          "knownValues": [
+            "preseason",
+            "regular",
+            "postseason",
+            "qualifying",
+            "group",
+            "knockout",
+            "final",
+            "exhibition",
+            "all-star"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 640,
+          "description": "e.g. 'Playoffs'.",
+          "maxGraphemes": 64
+        },
+        "endsAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "startsAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      },
+      "description": "One part of a season."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

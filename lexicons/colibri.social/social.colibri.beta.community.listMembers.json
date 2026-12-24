@@ -54,7 +54,7 @@
           "limit": {
             "type": "integer",
             "default": 50,
-            "maximum": 100,
+            "maximum": 1000,
             "minimum": 1,
             "description": "The maximum number of results to return."
           },

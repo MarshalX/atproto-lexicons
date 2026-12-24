@@ -1,6 +1,26 @@
 {
   "$type": "com.atproto.lexicon.schema",
   "defs": {
+    "link": {
+      "description": "A link shown on an account's profile.",
+      "properties": {
+        "title": {
+          "description": "What to call it. Left out, readers show its address's domain.",
+          "maxGraphemes": 40,
+          "maxLength": 320,
+          "type": "string"
+        },
+        "url": {
+          "description": "Where it goes: an https address. Readers leave out any other, and a URL shortener's.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "type": "object"
+    },
     "main": {
       "description": "A declaration of a basic account profile.",
       "key": "literal:self",
@@ -29,6 +49,15 @@
             "maxGraphemes": 64,
             "maxLength": 640,
             "type": "string"
+          },
+          "links": {
+            "description": "Links shown on the profile, in display order: a website, a shop, other accounts.",
+            "items": {
+              "ref": "#link",
+              "type": "ref"
+            },
+            "maxLength": 10,
+            "type": "array"
           },
           "visibility": {
             "description": "Who sees what the account posts from now on: public, everyone, as any record; followers, only the followers it approves, each post kept in its social.grain.actor.private space. Left out, public. What it posted while public stays public, and what it posted while private stays in the space.",

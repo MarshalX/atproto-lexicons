@@ -1,0 +1,44 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Get an account's current audience space, if the caller may read it. Requires auth.",
+      "errors": [
+        {
+          "name": "NotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "ref": "community.blacksky.audience.defs#spaceView",
+          "type": "ref"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "actor": {
+            "format": "did",
+            "type": "string"
+          },
+          "audience": {
+            "default": "mutuals",
+            "knownValues": [
+              "mutuals",
+              "close-friends",
+              "lists"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "community.blacksky.audience.getSpace",
+  "lexicon": 1
+}

@@ -1,0 +1,56 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "spaceRef": {
+      "description": "A whole audience space, as the subject of a moderation action.",
+      "properties": {
+        "space": {
+          "description": "The space, as a space-ref.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "space"
+      ],
+      "type": "object"
+    },
+    "spaceView": {
+      "properties": {
+        "audience": {
+          "knownValues": [
+            "mutuals",
+            "close-friends",
+            "lists"
+          ],
+          "type": "string"
+        },
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "did": {
+          "format": "did",
+          "type": "string"
+        },
+        "managingApp": {
+          "description": "The service that decides access to the space.",
+          "type": "string"
+        },
+        "space": {
+          "description": "The space, as a space-ref.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "space",
+        "did",
+        "audience",
+        "managingApp",
+        "createdAt"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "community.blacksky.audience.defs",
+  "lexicon": 1
+}

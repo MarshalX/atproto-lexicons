@@ -1,0 +1,47 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Register the caller's audience space as their current one. Safe to repeat. Requires auth.",
+      "errors": [
+        {
+          "name": "InvalidSpace"
+        },
+        {
+          "description": "The space was replaced by a newer one and cannot be used again.",
+          "name": "RetiredSpace"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "managingApp": {
+              "description": "The service named in the space's policy.",
+              "type": "string"
+            },
+            "space": {
+              "description": "The caller's space, as a space-ref.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "space",
+            "managingApp"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "ref": "community.blacksky.audience.defs#spaceView",
+          "type": "ref"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "community.blacksky.audience.ensure",
+  "lexicon": 1
+}

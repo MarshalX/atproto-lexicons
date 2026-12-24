@@ -270,6 +270,12 @@
           "type": "string",
           "format": "at-uri",
           "description": "AT-URI of an app.zeens.post / app.bsky.feed.post record on the owner's repo."
+        },
+        "image": {
+          "type": "integer",
+          "maximum": 19,
+          "minimum": 0,
+          "description": "Which of the post's photos, 0-based, for a post of several. Absent means the first."
         }
       },
       "description": "A reference to one of the owner's own posts, used wherever a block stores picked photos — the About page, page heroes, and Featured Work. Named for its first use; kept under that name because renaming a def would orphan the records already pointing at it."

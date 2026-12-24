@@ -29,7 +29,20 @@
         },
         "encoding": "application/json"
       },
-      "description": "AppView が持つ本人の非公開データを、space にそのまま書けるレコードの形で返す。移行中のときだけ使える。"
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "description": "省略は all。",
+            "knownValues": [
+              "all",
+              "settings"
+            ]
+          }
+        }
+      },
+      "description": "AppView が持つ本人の非公開データを、space にそのまま書けるレコードの形で返す。移行中のときだけ使える。scope が settings のときは、保存先が space で設定をまだ移していない人の、botたんの自動機能の設定だけを返す。"
     },
     "record": {
       "type": "object",

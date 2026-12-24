@@ -25,7 +25,7 @@
           }
         }
       },
-      "description": "Record declaring a social 'follow' relationship of another account. Duplicate follows will be ignored by the AppView."
+      "description": "RETIRED: Delvetown's account server refuses new records of this type. To follow an account, create an app.bsky.graph.follow record instead. Record declaring a social 'follow' relationship of another account. Duplicate follows will be ignored by the AppView."
     }
   },
   "$type": "com.atproto.lexicon.schema",

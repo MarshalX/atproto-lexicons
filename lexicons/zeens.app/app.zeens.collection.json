@@ -17,10 +17,15 @@
             "maxLength": 100,
             "description": "Display name for the collection."
           },
+          "group": {
+            "type": "string",
+            "format": "did",
+            "description": "Community collections in the Zeens community account's repo only: the group that runs it. Ignored on any other record."
+          },
           "rules": {
             "type": "string",
             "maxLength": 3000,
-            "description": "Community collections only: the theme and rules a photo has to meet. Shown on the collection page; a declined submission means the photo did not meet them."
+            "description": "Legacy: a community collection's guidelines as text, one per line. Read only when `guidelines` is absent; Zeens replaces it with `guidelines` the next time the collection is edited."
           },
           "theme": {
             "type": "string",
@@ -35,11 +40,34 @@
             "maxLength": 200,
             "description": "Long-form display title shown in the story layout. Falls back to `name` when unset."
           },
+          "endsAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Community collections only: when it stops taking photos. Absent means it runs indefinitely. It stays visible after."
+          },
+          "openTo": {
+            "type": "string",
+            "description": "Community collections only: who may add photos. 'members' (the default when absent) is the group's members; 'anyone' is anyone signed in to Zeens.",
+            "knownValues": [
+              "members",
+              "anyone"
+            ]
+          },
+          "creator": {
+            "type": "string",
+            "format": "did",
+            "description": "Community collections only: who created it. Besides the group's admins and moderators, they may edit, close and reopen it, and add anyone's photo to it."
+          },
           "gridGap": {
             "type": "integer",
             "maximum": 16,
             "minimum": 0,
             "description": "Gap in pixels between photos when gridLayout='grid'. Allowed: 0, 4, 8, or 16. Default 8."
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Community collections only: closed early by the group, and taking no more photos. Removed when reopened."
           },
           "showExif": {
             "type": "boolean",
@@ -60,7 +88,7 @@
           },
           "community": {
             "type": "boolean",
-            "description": "A community collection: owned by the Zeens account, open to submissions. Only honoured on collections in the configured community account's repo; anyone else setting it changes nothing."
+            "description": "A community collection: a theme people add their own photos to. Honoured on a collection in a Zeens group's repo (other than its feed), and on one in the Zeens community account's repo that names a `group`; anyone else setting it changes nothing."
           },
           "createdAt": {
             "type": "string",
@@ -89,6 +117,15 @@
               "grid"
             ]
           },
+          "guidelines": {
+            "type": "array",
+            "items": {
+              "ref": "#guideline",
+              "type": "ref"
+            },
+            "maxLength": 20,
+            "description": "Community collections only: the theme and guidelines a photo has to meet, in order. Shown on the collection page; the group's admins and moderators remove a photo that doesn't."
+          },
           "showCredit": {
             "type": "boolean",
             "description": "Show each photo's photographer credit. Defaults to TRUE when absent. Only ever written as false."
@@ -104,10 +141,6 @@
           "app.zeens.v": {
             "type": "integer",
             "description": "Zeens marker so the firehose / lua filters can identify our records."
-          },
-          "autoApprove": {
-            "type": "boolean",
-            "description": "Community collections only: approve every submission at once, whatever the photographer's standing."
           },
           "coverPhotos": {
             "type": "array",
@@ -198,6 +231,24 @@
         }
       },
       "description": "One photo of one of this collection's items."
+    },
+    "guideline": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "What it means in practice."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The guideline in a few words."
+        }
+      }
     },
     "coverPhoto": {
       "type": "object",

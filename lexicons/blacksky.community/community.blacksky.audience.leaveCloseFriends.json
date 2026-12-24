@@ -1,0 +1,39 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Leave an account's close friends, or undo leaving. While the caller has left, a choice of them by that account does not count. Requires auth.",
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "actor": {
+              "description": "The account whose close friends the caller leaves.",
+              "format": "did",
+              "type": "string"
+            },
+            "left": {
+              "default": true,
+              "description": "True to leave. False to undo leaving, after which a choice by that account counts again.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "actor"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {},
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "community.blacksky.audience.leaveCloseFriends",
+  "lexicon": 1
+}

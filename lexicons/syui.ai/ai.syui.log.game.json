@@ -1,0 +1,57 @@
+{
+  "id": "ai.syui.log.game",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "url",
+          "publishedAt"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The page the game is played on (https://)."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "Title of the game.",
+            "maxGraphemes": 500
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Timestamp of the game's last update."
+          },
+          "coverImage": {
+            "type": "blob",
+            "accept": [
+              "image/*"
+            ],
+            "maxSize": 1000000,
+            "description": "Picture of the game. Less than 1MB."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 30000,
+            "description": "A brief description of the game.",
+            "maxGraphemes": 3000
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Timestamp of the game's publish time."
+          }
+        }
+      },
+      "description": "Record containing a game that is played on a web page."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

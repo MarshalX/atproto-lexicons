@@ -1,0 +1,64 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "app": {
+      "properties": {
+        "clientId": {
+          "description": "The app's OAuth client ID.",
+          "type": "string"
+        },
+        "grantedAt": {
+          "description": "The time from which the app has been allowed to read.",
+          "format": "datetime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "clientId",
+        "grantedAt"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "List the apps that were allowed to read the caller's audience spaces and still are. Requires auth.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "apps": {
+              "items": {
+                "ref": "#app",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "cursor": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "apps"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "community.blacksky.audience.listApps",
+  "lexicon": 1
+}

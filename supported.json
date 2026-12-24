@@ -99,12 +99,12 @@
     {
       "domain": "atcr.io",
       "status": "partial",
-      "lexicons": 28,
-      "generated": 28,
+      "lexicons": 29,
+      "generated": 29,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 12,
-        "query": 3,
+        "query": 5,
         "procedure": 9,
         "subscription": 1
       },
@@ -231,13 +231,13 @@
     {
       "domain": "blacksky.community",
       "status": "full",
-      "lexicons": 4,
-      "generated": 4,
+      "lexicons": 17,
+      "generated": 17,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 3,
-        "query": 0,
-        "procedure": 0,
+        "record": 5,
+        "query": 6,
+        "procedure": 3,
         "subscription": 0
       },
       "skipped_lexicons": [],
@@ -1067,11 +1067,11 @@
     {
       "domain": "professorbutts.com",
       "status": "full",
-      "lexicons": 29,
-      "generated": 29,
+      "lexicons": 38,
+      "generated": 38,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 26,
+        "record": 31,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -1349,13 +1349,13 @@
     {
       "domain": "stream.place",
       "status": "full",
-      "lexicons": 128,
-      "generated": 122,
+      "lexicons": 137,
+      "generated": 131,
       "provided_by_sdk": 6,
       "kinds": {
-        "record": 31,
-        "query": 42,
-        "procedure": 36,
+        "record": 33,
+        "query": 44,
+        "procedure": 39,
         "subscription": 1
       },
       "skipped_lexicons": [],
@@ -1381,11 +1381,11 @@
     {
       "domain": "suibari.com",
       "status": "full",
-      "lexicons": 163,
-      "generated": 163,
+      "lexicons": 165,
+      "generated": 165,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 38,
+        "record": 40,
         "query": 69,
         "procedure": 50,
         "subscription": 0
@@ -1413,11 +1413,11 @@
     {
       "domain": "syui.ai",
       "status": "full",
-      "lexicons": 12,
-      "generated": 12,
+      "lexicons": 13,
+      "generated": 13,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 12,
+        "record": 13,
         "query": 0,
         "procedure": 0,
         "subscription": 0

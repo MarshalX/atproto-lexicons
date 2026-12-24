@@ -1,0 +1,162 @@
+{
+  "id": "com.professorbutts.sports.biathlon",
+  "defs": {
+    "stage": {
+      "type": "object",
+      "required": [
+        "misses"
+      ],
+      "properties": {
+        "misses": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Targets left standing after any spare rounds."
+        },
+        "position": {
+          "type": "string",
+          "maxLength": 16,
+          "knownValues": [
+            "prone",
+            "standing"
+          ]
+        },
+        "sparesUsed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "One shooting stage, or one position added up over a relay team."
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "leg": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Leg this member skied."
+        },
+        "misses": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Targets left standing over all stages."
+        },
+        "legRank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shooting": {
+          "type": "array",
+          "items": {
+            "ref": "#stage",
+            "type": "ref"
+          },
+          "maxLength": 16,
+          "description": "Shooting stages in order. For a relay team, as the source adds them up: usually one entry for prone and one for standing."
+        },
+        "courseRank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sparesUsed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rangeTimeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "courseTimeMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Skiing time without the range and penalty loops."
+        },
+        "shootingTimeMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Shooting and skiing detail of one entrant or relay member, for defs#entrant stats and defs#member stats."
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "leg": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Leg being skied by the leader."
+        },
+        "legs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gender": {
+          "type": "string",
+          "maxLength": 16,
+          "knownValues": [
+            "men",
+            "women",
+            "mixed"
+          ]
+        },
+        "penalty": {
+          "type": "string",
+          "maxLength": 8,
+          "knownValues": [
+            "loop",
+            "time"
+          ]
+        },
+        "finished": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "starters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shootings": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Shooting stages in the race, or in one leg of a relay."
+        },
+        "discipline": {
+          "type": "string",
+          "maxLength": 32,
+          "knownValues": [
+            "individual",
+            "short-individual",
+            "sprint",
+            "pursuit",
+            "mass-start",
+            "relay",
+            "mixed-relay",
+            "single-mixed-relay",
+            "super-sprint"
+          ]
+        },
+        "spareRounds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Spare rounds per stage (relays)."
+        },
+        "distanceMeters": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Per athlete or per leg."
+        },
+        "penaltySeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "penaltyLoopMeters": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "What kind of race it is and how far along, for com.professorbutts.sports.leaderboard progress."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "Biathlon detail for leaderboard records."
+}

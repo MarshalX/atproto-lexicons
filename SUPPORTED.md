@@ -1,6 +1,6 @@
 # Supported services
 
-2917 of 2946 lexicons are packaged. Another 17 ship with the SDK itself.
+2952 of 2981 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -16,7 +16,7 @@
 | `agroconnect.nl` | Full | 49 of 49 | 40 | 0 | 0 |  |  |
 | `anisota.net` | Full | 13 of 13 | 11 | 0 | 0 |  |  |
 | `astro-colibri.science` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
-| `atcr.io` | Partial | 28 of 28 | 12 | 3 | 9 |  | 1 |
+| `atcr.io` | Partial | 29 of 29 | 12 | 5 | 9 |  | 1 |
 | `atmo.rsvp` | Full | 31 of 31 | 0 | 14 | 14 |  |  |
 | `atmosynth.at` | Full | 16 of 16 | 13 | 0 | 0 |  |  |
 | `atmowx.net` | Full | 5 of 5 | 2 | 2 | 0 |  |  |
@@ -24,7 +24,7 @@
 | `atpcraft.at` | Partial | 5 of 5 | 4 | 0 | 0 |  | 1 |
 | `atpota.to` | Full | 8 of 8 | 7 | 0 | 0 |  |  |
 | `atstore.fyi` | Full | 14 of 14 | 6 | 5 | 0 |  |  |
-| `blacksky.community` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
+| `blacksky.community` | Full | 17 of 17 | 5 | 6 | 3 |  |  |
 | `blampow.app` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `bluefeed.app` | Not supported | 0 of 1 | 1 | 0 | 0 | 1 |  |
 | `bookhive.buzz` | Partial | 41 of 44 | 4 | 20 | 18 | 3 |  |
@@ -73,7 +73,7 @@
 | `plyr.fm` | Full | 6 of 6 | 1 | 0 | 0 |  |  |
 | `podping.at` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `postgame.at` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
-| `professorbutts.com` | Full | 29 of 29 | 26 | 0 | 0 |  |  |
+| `professorbutts.com` | Full | 38 of 38 | 31 | 0 | 0 |  |  |
 | `publicdomainrelay.com` | Partial | 38 of 38 | 25 | 1 | 11 |  | 11 |
 | `pythonplayer123.dev` | Full | 5 of 5 | 5 | 0 | 0 |  |  |
 | `rcape.org` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
@@ -89,11 +89,11 @@
 | `sprk.so` | Full | 89 of 89 | 12 | 42 | 11 |  |  |
 | `standard-reader.app` | Partial | 71 of 71 | 13 | 35 | 19 | 1 |  |
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
-| `stream.place` | Full | 128 of 128 | 31 | 42 | 36 |  |  |
+| `stream.place` | Full | 137 of 137 | 33 | 44 | 39 |  |  |
 | `substratum.cloud` | Full | 20 of 20 | 1 | 2 | 0 |  |  |
-| `suibari.com` | Full | 163 of 163 | 38 | 69 | 50 |  |  |
+| `suibari.com` | Full | 165 of 165 | 40 | 69 | 50 |  |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
-| `syui.ai` | Full | 12 of 12 | 12 | 0 | 0 |  |  |
+| `syui.ai` | Full | 13 of 13 | 13 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |
 | `teal.fm` | Full | 18 of 18 | 4 | 11 | 0 |  |  |
 | `tokimeki.tech` | Partial | 29 of 30 | 23 | 0 | 0 | 1 |  |

@@ -1,0 +1,65 @@
+{
+  "id": "place.stream.access.createGrant",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "subject",
+            "role"
+          ],
+          "properties": {
+            "note": {
+              "type": "string",
+              "maxLength": 1000,
+              "maxGraphemes": 100
+            },
+            "role": {
+              "ref": "place.stream.access.defs#role",
+              "type": "ref"
+            },
+            "subject": {
+              "type": "string",
+              "description": "The account to grant to, as a DID or a handle. Handles are resolved to DIDs before the grant is written."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "Unauthorized",
+          "description": "The caller is not an admin."
+        },
+        {
+          "name": "InvalidSubject",
+          "description": "The subject is neither a valid DID nor a resolvable handle."
+        },
+        {
+          "name": "InvalidRole",
+          "description": "The role is not one this node knows about."
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "grant"
+          ],
+          "properties": {
+            "grant": {
+              "ref": "place.stream.access.defs#grantView",
+              "type": "ref"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Grant a role to an account. Requires the admin role. Idempotent: granting a role an account already holds returns the existing grant."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

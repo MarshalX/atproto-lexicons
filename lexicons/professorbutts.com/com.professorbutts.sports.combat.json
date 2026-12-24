@@ -1,0 +1,91 @@
+{
+  "id": "com.professorbutts.sports.combat",
+  "defs": {
+    "bout": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Day of the tournament."
+        },
+        "away": {
+          "ref": "#corner",
+          "type": "ref"
+        },
+        "home": {
+          "ref": "#corner",
+          "type": "ref"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Bout number that day or on the card."
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Time in the round or bout it ended, e.g. '4:12'."
+        },
+        "division": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Division or weight class, e.g. 'Makuuchi', 'Lightweight', '-73 kg'."
+        },
+        "endRound": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Round it ended in."
+        },
+        "titleBout": {
+          "type": "boolean"
+        },
+        "methodLocal": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The winning technique in its own script, e.g. '押し出し'. The game's result.method has it in Latin letters."
+        },
+        "scheduledRounds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "One bout (sumo, judo, boxing, MMA, wrestling, fencing), for com.professorbutts.sports.game stats. The game has the two people as home and away; in sumo, east is home. Who won and how is in the game's result."
+    },
+    "corner": {
+      "type": "object",
+      "properties": {
+        "rank": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Rank as written, e.g. 'Yokozuna 1 East'."
+        },
+        "side": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Corner or side as the sport names it.",
+          "knownValues": [
+            "east",
+            "west",
+            "red",
+            "blue",
+            "white"
+          ]
+        },
+        "record": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Record in this tournament after the bout, e.g. '14-1' or '10-3-2'."
+        },
+        "weightGrams": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "What the bout adds about one side."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "Detail for bouts between two people."
+}
