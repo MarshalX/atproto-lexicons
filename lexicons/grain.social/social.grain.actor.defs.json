@@ -121,6 +121,31 @@
       "maxLength": 16,
       "type": "string"
     },
+    "linkView": {
+      "description": "A link on an account's profile.",
+      "properties": {
+        "domain": {
+          "description": "Its address's domain, less a leading www., to show where it has no title.",
+          "maxLength": 253,
+          "type": "string"
+        },
+        "title": {
+          "maxGraphemes": 40,
+          "maxLength": 320,
+          "type": "string"
+        },
+        "url": {
+          "description": "Where it goes: an https address.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "domain"
+      ],
+      "type": "object"
+    },
     "liveStories": {
       "description": "How many stories an account has up now, as social.grain.story.getAuthors counts them.",
       "properties": {
@@ -496,6 +521,15 @@
             "ref": "com.atproto.label.defs#label",
             "type": "ref"
           },
+          "type": "array"
+        },
+        "links": {
+          "description": "The links on its profile, in display order, less any that is not https or hides where it goes behind a URL shortener. Absent where there is none.",
+          "items": {
+            "ref": "#linkView",
+            "type": "ref"
+          },
+          "maxLength": 10,
           "type": "array"
         },
         "messageMe": {

@@ -9,7 +9,8 @@
           "required": [
             "repository",
             "userDid",
-            "manifestDigest"
+            "manifestDigest",
+            "manifest"
           ],
           "properties": {
             "tag": {
@@ -24,34 +25,22 @@
             },
             "manifest": {
               "ref": "#manifestInfo",
-              "type": "ref",
-              "description": "The pushed manifest. Required for 'push'; absent for 'pull' and 'visibility'."
+              "type": "ref"
             },
             "operation": {
               "type": "string",
               "default": "push",
               "maxLength": 16,
-              "description": "Operation type (defaults to 'push' for backward compatibility). 'visibility' records a new visibility for an already pushed manifest and does nothing else; it carries no manifest body and moves no counter.",
+              "description": "Operation type (defaults to 'push' for backward compatibility)",
               "knownValues": [
                 "push",
-                "pull",
-                "visibility"
+                "pull"
               ]
             },
             "repository": {
               "type": "string",
               "maxLength": 256,
               "description": "Image repository name"
-            },
-            "visibility": {
-              "type": "string",
-              "default": "public",
-              "maxLength": 16,
-              "description": "Visibility of the sailor repository this manifest belongs to. The hold records it against the manifest and enforces it on OCI blob reads: a layer or image config blob named only by private manifests is served to the hold's owner and crew only, even on a public hold. Absent means public. Re-sending the notification with a different value is how a repository is flipped. Honoured on a push only; ignored on a pull, whose token belongs to the puller rather than the repository owner.",
-              "knownValues": [
-                "public",
-                "private"
-              ]
             },
             "manifestDigest": {
               "type": "string",
@@ -112,7 +101,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "Notify hold about a manifest push, pull or visibility change. For pushes: records the repository's visibility and the manifest's blobs, creates layer records and optionally posts to Bluesky. For pulls: just increments stats. Pushes and pulls always increment the matching count. For visibility changes: records the new visibility and nothing else, so no counter moves and no manifest body is needed."
+      "description": "Notify hold about a manifest push or pull operation. For pushes: creates layer records and optionally posts to Bluesky. For pulls: just increments stats. Always increments pull/push counts."
     },
     "blobInfo": {
       "type": "object",

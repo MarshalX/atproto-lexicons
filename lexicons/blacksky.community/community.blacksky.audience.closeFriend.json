@@ -1,0 +1,42 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "A mutual that the author shares close friends posts with. The record is kept in a space that only the author can read. The record key is the subject's DID. The record counts only while both follow records it names exist.",
+      "key": "any",
+      "record": {
+        "properties": {
+          "createdAt": {
+            "format": "datetime",
+            "type": "string"
+          },
+          "follow": {
+            "description": "The author's follow of the subject.",
+            "format": "at-uri",
+            "type": "string"
+          },
+          "followedBy": {
+            "description": "The subject's follow of the author.",
+            "format": "at-uri",
+            "type": "string"
+          },
+          "subject": {
+            "description": "The account chosen as a close friend.",
+            "format": "did",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "follow",
+          "followedBy",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "community.blacksky.audience.closeFriend",
+  "lexicon": 1
+}

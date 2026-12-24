@@ -1,0 +1,55 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "List the accounts the caller follows that follow them back, newest follow first. Requires auth.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "count": {
+              "description": "How many mutuals the caller has.",
+              "type": "integer"
+            },
+            "cursor": {
+              "type": "string"
+            },
+            "mutuals": {
+              "items": {
+                "ref": "app.bsky.actor.defs#profileView",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "mutuals"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q": {
+            "description": "Only accounts whose handle or display name contains this text.",
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "community.blacksky.audience.getMutuals",
+  "lexicon": 1
+}

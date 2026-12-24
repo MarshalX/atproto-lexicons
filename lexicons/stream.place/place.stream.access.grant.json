@@ -1,0 +1,41 @@
+{
+  "id": "place.stream.access.grant",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "role",
+          "createdAt"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Free-form reminder of why the grant exists.",
+            "maxGraphemes": 100
+          },
+          "role": {
+            "ref": "place.stream.access.defs#role",
+            "type": "ref"
+          },
+          "subject": {
+            "type": "string",
+            "format": "did",
+            "description": "The account receiving the role."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "Grants one role to one account on a node. Lives in the node's access-control space (space type place.stream.access.control, skey self, authority = the broadcaster DID) and is authored by the admin who created it; until real spaces ship, the node stores it in statedb addressed by its at:space URI."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

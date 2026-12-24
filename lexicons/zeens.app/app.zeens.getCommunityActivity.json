@@ -9,7 +9,6 @@
       "parameters": {
         "type": "params",
         "required": [
-          "owner",
           "actor"
         ],
         "properties": {
@@ -27,11 +26,15 @@
           "owner": {
             "type": "string",
             "format": "did",
-            "description": "The community account."
+            "description": "Legacy: the community account alone, with standing in the output. Removed once every caller sends `owners`."
+          },
+          "owners": {
+            "type": "string",
+            "description": "Comma-separated DIDs, up to 100: the owners of the community collections."
           }
         }
       },
-      "description": "What `owner` did with `actor`'s photos: items added to a community collection and rejections, newest first, plus the actor's auto-approve standing.",
+      "description": "What `owners` (the groups and the community account whose community collections these are) did with `actor`'s photos: the items they hold for them and removals, newest first.",
       "target_collection": "app.zeens.collectionItem"
     }
   },

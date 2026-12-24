@@ -222,10 +222,19 @@
           "ref": "#point",
           "type": "ref"
         },
+        "background": {
+          "description": "A tab of paper behind the words, as #rrggbb: 0.3 of their size wider each side, 0.08 above and 0.02 below a line their size tall.",
+          "maxLength": 7,
+          "type": "string"
+        },
         "color": {
           "description": "As #rrggbb; black where there is none.",
           "maxLength": 7,
           "type": "string"
+        },
+        "shadow": {
+          "description": "Whether a soft dark shadow is under the words, as words laid over a photo have.",
+          "type": "boolean"
         },
         "size": {
           "description": "The size of the type, in ten-thousandths of the sheet's width.",
@@ -237,6 +246,10 @@
           "maxGraphemes": 100,
           "maxLength": 1000,
           "type": "string"
+        },
+        "upright": {
+          "description": "Whether the words' letters are stacked down the sheet, each upright, a letter under a letter, each on a line as tall as their size, centred on a column as wide as their size. A reader that does not know it sets them in a line.",
+          "type": "boolean"
         },
         "vertical": {
           "description": "Whether the words run down the sheet, turned a quarter clockwise.",

@@ -1,0 +1,146 @@
+{
+  "id": "com.professorbutts.sports.event",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "sport",
+          "updatedAt"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "'edition': one holding of a multi-sport games or world championships. 'meeting': a race weekend or athletics meet. 'series': a run of games between the same sides. 'group': a division or pool of the event above.",
+            "knownValues": [
+              "tournament",
+              "edition",
+              "tour",
+              "meeting",
+              "series",
+              "group",
+              "round"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 1280,
+            "description": "e.g. 'November 2026 Basho', 'London Chess Classic 2026'.",
+            "maxGraphemes": 128
+          },
+          "sport": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Same values as com.professorbutts.sports.league sport."
+          },
+          "venue": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "format": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "e.g. '15-day round robin', 'Swiss', 'knockout'."
+          },
+          "honors": {
+            "type": "array",
+            "items": {
+              "ref": "com.professorbutts.sports.defs#honor",
+              "type": "ref"
+            },
+            "maxLength": 64,
+            "description": "Winners and special prizes."
+          },
+          "parent": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The com.professorbutts.sports.event this is part of."
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Scheduled rounds or days."
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "'abandoned': started, stopped, and will not be finished. 'canceled': will not be played.",
+            "knownValues": [
+              "scheduled",
+              "live",
+              "final",
+              "postponed",
+              "abandoned",
+              "canceled"
+            ]
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "maxLength": 64,
+            "description": "com.professorbutts.sports.standings or com.professorbutts.sports.leaderboard records that hold the results."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "ref": "com.professorbutts.sports.defs#source",
+              "type": "ref"
+            },
+            "maxLength": 8,
+            "description": "Where the data came from, with licence and credit. Viewers show the attribution lines."
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "venueRef": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "com.professorbutts.sports.venue record."
+          },
+          "leagueKey": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Key of the com.professorbutts.sports.league record, lowercase, e.g. 'nfl' or 'cfb'. The same as leagueKey on game records. Leave out when the event belongs to no single league."
+          },
+          "seasonKey": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Key of the com.professorbutts.sports.season record, e.g. 'ozumo-2026'."
+          },
+          "successor": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The event record that replaces this one. This record stays, so links keep resolving. Readers stop following after a few hops or on a cycle."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "externalIds": {
+            "type": "array",
+            "items": {
+              "ref": "com.professorbutts.sports.defs#externalId",
+              "type": "ref"
+            },
+            "maxLength": 16
+          }
+        }
+      },
+      "description": "A tournament, basho, tour, meeting or race weekend: something named that holds games or leaderboards. They point up at it with eventRef; it never lists them. Record key is '<league key>-<source id or slug>', e.g. 'ozumo-202611', or '<source>-<id>' for an event outside any league."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

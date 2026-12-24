@@ -1,0 +1,164 @@
+{
+  "id": "com.professorbutts.sports.chess",
+  "defs": {
+    "game": {
+      "type": "object",
+      "required": [
+        "white"
+      ],
+      "properties": {
+        "eco": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "Opening code, e.g. 'C54'."
+        },
+        "away": {
+          "ref": "#player",
+          "type": "ref"
+        },
+        "home": {
+          "ref": "#player",
+          "type": "ref"
+        },
+        "moves": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "The moves in standard notation (SAN) separated by spaces, without move numbers: 'e4 e5 Nf3'."
+        },
+        "plies": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Half-moves played."
+        },
+        "round": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Round and board as written, e.g. '9.2'."
+        },
+        "white": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "Which side has the white pieces.",
+          "knownValues": [
+            "home",
+            "away"
+          ]
+        },
+        "opening": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Leave out for 'standard'.",
+          "knownValues": [
+            "standard",
+            "chess960"
+          ]
+        },
+        "finalFen": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Position at the end."
+        },
+        "movesUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 1024,
+          "description": "The game at the source."
+        },
+        "startFen": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Starting position, when it is not the usual one."
+        },
+        "timeClass": {
+          "type": "string",
+          "maxLength": 32,
+          "knownValues": [
+            "classical",
+            "rapid",
+            "blitz",
+            "bullet",
+            "armageddon",
+            "correspondence"
+          ]
+        },
+        "timeControl": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "As the source writes it, e.g. '15+10' or '40/7200:3600'."
+        }
+      },
+      "description": "One chess game, for com.professorbutts.sports.game stats. A win is score 1 to 0; a draw is 0 to 0 with result outcome 'draw' and scoreDisplay '½' on both sides."
+    },
+    "player": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "e.g. 'GM', 'WGM'."
+        },
+        "rating": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "federation": {
+          "type": "string",
+          "maxLength": 3,
+          "description": "FIDE federation code."
+        }
+      },
+      "description": "What the game adds about one player."
+    },
+    "situation": {
+      "type": "object",
+      "properties": {
+        "fen": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Current position."
+        },
+        "plies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mateIn": {
+          "type": "integer",
+          "description": "Moves to mate; negative when black mates."
+        },
+        "toMove": {
+          "type": "string",
+          "maxLength": 8,
+          "knownValues": [
+            "white",
+            "black"
+          ]
+        },
+        "lastMove": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "In standard notation, e.g. 'Nxg4'."
+        },
+        "blackClockMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "whiteClockMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evalCentipawns": {
+          "type": "integer",
+          "description": "Engine evaluation from white's view."
+        }
+      },
+      "description": "Live chess detail, for com.professorbutts.sports.game situation."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "Chess detail for game records."
+}

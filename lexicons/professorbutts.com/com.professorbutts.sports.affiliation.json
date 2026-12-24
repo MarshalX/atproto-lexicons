@@ -52,6 +52,11 @@
             "type": "string",
             "maxLength": 32
           },
+          "seasonKey": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Key of the com.professorbutts.sports.season record, e.g. 'nfl-2026' or 'epl-2026-27'. The same for every game of the season; the older season field is a display label such as '2026 Week 10'."
+          },
           "updatedAt": {
             "type": "string",
             "format": "datetime"

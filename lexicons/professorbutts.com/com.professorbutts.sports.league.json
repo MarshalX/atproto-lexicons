@@ -58,6 +58,17 @@
             "format": "at-uri",
             "description": "Wider league this is part of, e.g. 'cfb-fcs' points at 'cfb'. Teams that move between divisions keep their slug under the parent code."
           },
+          "status": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Same values as team.status. Leave out (or 'active') when current; 'superseded' means another record replaces this one, see successor.",
+            "knownValues": [
+              "active",
+              "inactive",
+              "retired",
+              "superseded"
+            ]
+          },
           "aliases": {
             "type": "array",
             "items": {
@@ -106,6 +117,11 @@
             "type": "string",
             "maxLength": 32,
             "description": "e.g. 'FCS'."
+          },
+          "successor": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The league record that replaces this one. This record stays, so links keep resolving. Readers stop following after a few hops or on a cycle."
           },
           "updatedAt": {
             "type": "string",

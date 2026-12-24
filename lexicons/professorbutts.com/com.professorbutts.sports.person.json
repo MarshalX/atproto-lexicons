@@ -19,6 +19,26 @@
             "type": "string",
             "maxLength": 64
           },
+          "status": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Same values as team.status. Leave out (or 'active') when current; 'superseded' means another record replaces this one, see successor.",
+            "knownValues": [
+              "active",
+              "inactive",
+              "retired",
+              "superseded"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "maxLength": 16,
+            "description": "Other names: earlier ring names, birth names, other spellings."
+          },
           "country": {
             "type": "string",
             "maxLength": 3
@@ -36,9 +56,19 @@
             "type": "string",
             "format": "datetime"
           },
+          "nameLocal": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Name in its own script, e.g. '大の里 泰輝'."
+          },
           "shortName": {
             "type": "string",
             "maxLength": 32
+          },
+          "successor": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "The person record that replaces this one. This record stays, so links keep resolving. Readers stop following after a few hops or on a cycle."
           },
           "updatedAt": {
             "type": "string",

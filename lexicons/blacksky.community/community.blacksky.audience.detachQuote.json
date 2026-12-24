@@ -1,0 +1,42 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Detach the caller's post from an audience post that quotes it, or attach it again. Requires auth.",
+      "errors": [
+        {
+          "name": "NotFound"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "detached": {
+              "default": true,
+              "type": "boolean"
+            },
+            "post": {
+              "description": "The audience post that quotes the caller's post.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "post"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {},
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "community.blacksky.audience.detachQuote",
+  "lexicon": 1
+}

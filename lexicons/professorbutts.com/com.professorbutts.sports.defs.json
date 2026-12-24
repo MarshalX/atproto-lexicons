@@ -1,6 +1,53 @@
 {
   "id": "com.professorbutts.sports.defs",
   "defs": {
+    "honor": {
+      "type": "object",
+      "required": [
+        "award",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "The person or team, as shown."
+        },
+        "award": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Shared titles are one entry per winner.",
+          "knownValues": [
+            "winner",
+            "runner-up",
+            "gold",
+            "silver",
+            "bronze",
+            "most-valuable-player",
+            "player-of-the-series",
+            "shukun-sho",
+            "kanto-sho",
+            "gino-sho"
+          ]
+        },
+        "teamRef": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "com.professorbutts.sports.team record."
+        },
+        "division": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "When each division has its own winner, e.g. 'Makuuchi'."
+        },
+        "personRef": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "com.professorbutts.sports.person record."
+        }
+      },
+      "description": "One winner or prize of a season or event."
+    },
     "member": {
       "type": "object",
       "required": [
@@ -14,6 +61,17 @@
         "score": {
           "type": "string",
           "maxLength": 16
+        },
+        "stats": {
+          "type": "array",
+          "items": {
+            "refs": [
+              "com.professorbutts.sports.biathlon#result"
+            ],
+            "type": "union",
+            "description": "Sport-specific detail for this member, e.g. a relay leg's shooting. Open."
+          },
+          "maxLength": 4
         },
         "points": {
           "type": "integer",
@@ -64,6 +122,79 @@
         }
       }
     },
+    "result": {
+      "type": "object",
+      "required": [
+        "outcome"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 1280,
+          "description": "The result line as shown, e.g. 'Perth Scorchers won by 6 wickets (36 balls left)'.",
+          "maxGraphemes": 128
+        },
+        "margin": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Winning margin in marginUnit, e.g. 6 with 'wickets'. Left out when nobody won or a tiebreaker decided it."
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "How it was decided, in the sport's own vocabulary, lowercase: 'runs', 'wickets', 'innings-and-runs', 'dls', 'super-over', 'oshidashi', 'fusen', 'checkmate', 'resignation', 'agreement', 'ko', 'penalties', 'forfeit'. 'tie' goes with outcome 'draw', only in a sport where a tie and a draw are different results (cricket: scores finished level)."
+        },
+        "outcome": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Who won, or that nobody did. 'draw': finished without a winner, whatever the sport calls it (draw, tie, halved); 'tie' is never an outcome. 'no-result': started but not decided, e.g. abandoned or no contest. 'void': played but struck from the record.",
+          "knownValues": [
+            "home",
+            "away",
+            "draw",
+            "no-result",
+            "void"
+          ]
+        },
+        "marginUnit": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "'runs', 'wickets', 'points', 'goals'. 'An innings and 177 runs' is method 'innings-and-runs', margin 177, unit 'runs'."
+        }
+      },
+      "description": "How a game, match or bout was decided. When the score finished level and a tiebreaker settled it (penalties, super over), outcome is the side that won the tiebreaker and method names the tiebreaker. The outcome is this game's own: going through on aggregate or on other results does not count."
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512,
+          "description": "Page or API the data came from."
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Short id of the source, lowercase, e.g. 'espn', 'cricsheet', 'lichess', 'sumo-api'."
+        },
+        "license": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "SPDX id when there is one, e.g. 'CC0-1.0', 'ODC-By-1.0'."
+        },
+        "attribution": {
+          "type": "string",
+          "maxLength": 1280,
+          "description": "Credit line viewers should show with this data.",
+          "maxGraphemes": 128
+        }
+      },
+      "description": "Where data came from and how to credit it."
+    },
     "entrant": {
       "type": "object",
       "required": [
@@ -89,6 +220,18 @@
           "maxLength": 4,
           "description": "Golf: holes completed this round, 'F' when done."
         },
+        "award": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Medal or prize for this result.",
+          "knownValues": [
+            "gold",
+            "silver",
+            "bronze",
+            "winner",
+            "runner-up"
+          ]
+        },
         "color": {
           "type": "string",
           "maxLength": 7,
@@ -113,6 +256,17 @@
             "dsq"
           ]
         },
+        "stats": {
+          "type": "array",
+          "items": {
+            "refs": [
+              "com.professorbutts.sports.biathlon#result"
+            ],
+            "type": "union",
+            "description": "Sport-specific detail. Open: viewers skip types they don't know."
+          },
+          "maxLength": 4
+        },
         "toPar": {
           "type": "integer",
           "description": "Golf: total relative to par."
@@ -126,6 +280,11 @@
           "type": "string",
           "maxLength": 16,
           "description": "Secondary figure as shown, e.g. golf 'Thru 14', race '72 laps', a time '1:12.345'."
+        },
+        "nation": {
+          "type": "string",
+          "maxLength": 3,
+          "description": "IOC code the entrant represents, as shown on results, e.g. 'GER'. country keeps the ISO code (DEU)."
         },
         "number": {
           "type": "string",
@@ -145,6 +304,11 @@
           },
           "maxLength": 6,
           "description": "Golf: strokes per completed round."
+        },
+        "timeMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Finish or current time in milliseconds."
         },
         "country": {
           "type": "string",
@@ -175,6 +339,11 @@
           "format": "at-uri",
           "description": "com.professorbutts.sports.team record (constructor or race team)."
         },
+        "behindMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Gap to the leader in milliseconds."
+        },
         "photoUrl": {
           "type": "string",
           "format": "uri",
@@ -203,10 +372,24 @@
           },
           "maxLength": 16
         },
+        "recordMarks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "maxLength": 8,
+          "description": "Records set, e.g. 'WR', 'OR', 'NR', 'PB'."
+        },
         "positionLabel": {
           "type": "string",
           "maxLength": 8,
           "description": "Place as shown, e.g. 'T3', 'CUT', 'DNF'."
+        },
+        "qualifyingMark": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "Qualification mark as shown, e.g. 'Q', 'q', 'LL'."
         }
       },
       "description": "One player, driver or team in a leaderboard."
@@ -271,6 +454,12 @@
             "canceled"
           ]
         },
+        "lastPlay": {
+          "type": "string",
+          "maxLength": 1400,
+          "description": "The latest play when the post was made.",
+          "maxGraphemes": 140
+        },
         "awayScore": {
           "type": "integer",
           "minimum": 0
@@ -293,6 +482,16 @@
         "capturedAt": {
           "type": "string",
           "format": "datetime"
+        },
+        "awayScoreDisplay": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Same as competitor.scoreDisplay, for the away side."
+        },
+        "homeScoreDisplay": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Same as competitor.scoreDisplay, for the home side."
         }
       },
       "description": "Copy of the game state when a post was made. Game records are overwritten as the game goes on, so the post carries its own copy."
@@ -353,6 +552,11 @@
           "minimum": 1,
           "description": "Poll ranking (college), e.g. 5 for #5."
         },
+        "seed": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Seed in a bracket or draw."
+        },
         "color": {
           "type": "string",
           "maxLength": 7,
@@ -367,11 +571,29 @@
           "maxLength": 16,
           "description": "Season record, e.g. '6-3'."
         },
+        "winner": {
+          "type": "boolean",
+          "description": "True on the side that won, tiebreaker included. Left out on both sides when nobody won; see result."
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 3,
+          "description": "ISO 3166-1 alpha-3, for a flag."
+        },
         "logoUrl": {
           "type": "string",
           "format": "uri",
           "maxLength": 512,
           "description": "Team logo image URL. Viewers may use it when there's no logo blob."
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "ref": "#member",
+            "type": "ref"
+          },
+          "maxLength": 8,
+          "description": "The people on this side when it is a pair or a small team, e.g. tennis doubles. Not for lineups."
         },
         "profile": {
           "type": "string",
@@ -382,6 +604,11 @@
           "type": "string",
           "format": "at-uri",
           "description": "com.professorbutts.sports.team record for this side."
+        },
+        "personRef": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "com.professorbutts.sports.person record, when this side is one person (chess, sumo, tennis singles, MMA). name is then the person's name."
         },
         "externalIds": {
           "type": "array",
@@ -394,6 +621,11 @@
         "abbreviation": {
           "type": "string",
           "maxLength": 8
+        },
+        "scoreDisplay": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The score as the sport writes it, when a whole number does not say it: '384 & 329/8d', '½', '13.11 (89)'. score keeps the number. Neither includes a shootout or super over."
         },
         "secondaryColor": {
           "type": "string",
@@ -475,6 +707,57 @@
         }
       },
       "description": "A team's league level, conference and division for one season. A list of these keeps the history across realignment, while the team's record key never changes."
+    },
+    "playByPlay": {
+      "type": "object",
+      "required": [
+        "file",
+        "format"
+      ],
+      "properties": {
+        "file": {
+          "type": "blob",
+          "accept": [
+            "application/gzip",
+            "application/zstd",
+            "application/json"
+          ],
+          "maxSize": 5000000,
+          "description": "The file. A corrected file replaces this one, and the server drops the old file."
+        },
+        "format": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Layout after decompression. 'cfu-bundle/0.2': one JSON object in the Competition Format - Universal (CFU), holding the event, segments, participants, actions and stats.",
+          "knownValues": [
+            "cfu-bundle/0.2"
+          ]
+        },
+        "actions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of plays, balls, moves or laps in the file."
+        },
+        "hasText": {
+          "type": "boolean",
+          "description": "True when plays carry the source's own descriptions."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "ref": "#source",
+            "type": "ref"
+          },
+          "maxLength": 8,
+          "description": "Where the plays came from. Viewers show the attribution lines."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the file was made."
+        }
+      },
+      "description": "A game's full play-by-play as an attached file. Files do not travel on the firehose, only their fingerprint does."
     },
     "periodScore": {
       "type": "object",
@@ -562,6 +845,75 @@
         }
       },
       "description": "Motorsport race progress."
+    },
+    "scoringEvent": {
+      "type": "object",
+      "required": [
+        "side",
+        "homeScore",
+        "awayScore"
+      ],
+      "properties": {
+        "side": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "Which side the points count for.",
+          "knownValues": [
+            "home",
+            "away"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 3000,
+          "description": "The play as the source describes it.",
+          "maxGraphemes": 300
+        },
+        "clock": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Game clock or match minute as shown, e.g. '4:12' or \"67'\"."
+        },
+        "period": {
+          "ref": "#period",
+          "type": "ref"
+        },
+        "playId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "The play's ID at the source. A play record, when there is one, has the key '<game record key>-<playId>'."
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Points this play added."
+        },
+        "awayScore": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Away score after the play."
+        },
+        "homeScore": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Home score after the play."
+        },
+        "scoreType": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Kind of score, same values as com.professorbutts.sports.play scoreType, e.g. 'touchdown', 'goal', 'home-run'."
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "ref": "com.professorbutts.sports.play#participant",
+            "type": "ref"
+          },
+          "maxLength": 6,
+          "description": "Players credited, scorer first."
+        }
+      },
+      "description": "One scoring play in a game's scoring list. Overturned plays are left out."
     },
     "hockeySituation": {
       "type": "object",

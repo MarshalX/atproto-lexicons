@@ -1,0 +1,32 @@
+{
+  "id": "place.stream.access.policy",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "roles",
+          "updatedAt"
+        ],
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "ref": "place.stream.access.defs#roleMode",
+              "type": "ref"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      },
+      "description": "The node's access policy: the mode of each role. A single record authored by the space authority in the node's access-control space. Roles absent from the record use the node's defaults."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

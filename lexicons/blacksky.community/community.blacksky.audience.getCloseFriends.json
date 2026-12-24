@@ -1,0 +1,76 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "List the caller's mutuals who can be chosen as close friends, newest follow first. Each entry says whether the account is a close friend. Requires auth.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "count": {
+              "description": "How many close friend records the caller has.",
+              "type": "integer"
+            },
+            "cursor": {
+              "type": "string"
+            },
+            "mutuals": {
+              "items": {
+                "ref": "#mutual",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "mutuals"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q": {
+            "description": "Only accounts whose handle or display name contains this text.",
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "mutual": {
+      "properties": {
+        "actor": {
+          "ref": "app.bsky.actor.defs#profileView",
+          "type": "ref"
+        },
+        "closeFriend": {
+          "description": "Whether the account is a close friend of the caller now.",
+          "type": "boolean"
+        },
+        "record": {
+          "description": "The URI of the caller's close friend record for the account, if there is one.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor",
+        "closeFriend"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "community.blacksky.audience.getCloseFriends",
+  "lexicon": 1
+}

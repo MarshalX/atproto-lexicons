@@ -2,7 +2,7 @@
   "$type": "com.atproto.lexicon.schema",
   "defs": {
     "main": {
-      "detail": "Post and interact in Blacksky permissioned feeds",
+      "detail": "Control the audience your post reaches",
       "permissions": [
         {
           "authority": "*",
@@ -16,6 +16,37 @@
           ],
           "resource": "space",
           "spaceType": "community.blacksky.feed",
+          "type": "permission"
+        },
+        {
+          "collection": [
+            "app.bsky.feed.post",
+            "app.bsky.feed.like",
+            "app.bsky.feed.repost",
+            "app.bsky.feed.threadgate",
+            "app.bsky.feed.postgate",
+            "com.atproto.label.record",
+            "community.blacksky.audience.apps",
+            "community.blacksky.audience.closeFriend"
+          ],
+          "manage": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "resource": "space",
+          "spaceType": "community.blacksky.audience",
+          "type": "permission"
+        },
+        {
+          "authority": "*",
+          "collection": [
+            "app.bsky.feed.post",
+            "app.bsky.feed.like",
+            "app.bsky.feed.repost"
+          ],
+          "resource": "space",
+          "spaceType": "community.blacksky.audience",
           "type": "permission"
         }
       ],

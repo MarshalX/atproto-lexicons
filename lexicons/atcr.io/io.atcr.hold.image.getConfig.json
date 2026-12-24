@@ -1,0 +1,31 @@
+{
+  "id": "io.atcr.hold.image.getConfig",
+  "defs": {
+    "main": {
+      "type": "query",
+      "output": {
+        "schema": {
+          "ref": "io.atcr.hold.image.config",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "digest"
+        ],
+        "properties": {
+          "digest": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Manifest digest (e.g., sha256:abc123...)"
+          }
+        }
+      },
+      "description": "Returns the OCI image config record for a specific manifest digest."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
