@@ -17,7 +17,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "atproto>=0.0.75",
+    "atproto>=0.0.76",
 ]
 
 [project.urls]
