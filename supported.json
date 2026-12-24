@@ -34,9 +34,9 @@
     },
     {
       "domain": "aesthetic.computer",
-      "status": "partial",
+      "status": "full",
       "lexicons": 9,
-      "generated": 8,
+      "generated": 9,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 8,
@@ -44,17 +44,15 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "computer.aesthetic.space"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
     {
       "domain": "agroconnect.nl",
-      "status": "partial",
+      "status": "full",
       "lexicons": 49,
-      "generated": 46,
+      "generated": 49,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 40,
@@ -62,19 +60,15 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "nl.agroconnect.codelist.space",
-        "nl.agroconnect.ecrop.farm",
-        "nl.agroconnect.ecrop.footprint"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
     {
       "domain": "anisota.net",
-      "status": "partial",
+      "status": "full",
       "lexicons": 13,
-      "generated": 12,
+      "generated": 13,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 11,
@@ -82,9 +76,7 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "net.anisota.private"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -108,7 +100,7 @@
       "domain": "atcr.io",
       "status": "partial",
       "lexicons": 28,
-      "generated": 26,
+      "generated": 28,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 12,
@@ -116,10 +108,7 @@
         "procedure": 9,
         "subscription": 1
       },
-      "skipped_lexicons": [
-        "io.atcr.hold.space",
-        "io.atcr.repo.private"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": [
         "io.atcr.hold.listTiers"
@@ -127,9 +116,9 @@
     },
     {
       "domain": "atmo.rsvp",
-      "status": "partial",
+      "status": "full",
       "lexicons": 31,
-      "generated": 30,
+      "generated": 31,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 0,
@@ -137,17 +126,15 @@
         "procedure": 14,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "rsvp.atmo.dev.space"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
     {
       "domain": "atmosynth.at",
-      "status": "partial",
+      "status": "full",
       "lexicons": 16,
-      "generated": 14,
+      "generated": 16,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 13,
@@ -155,10 +142,7 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "at.atmosynth.band",
-        "at.atmosynth.sketchbook"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -392,7 +376,7 @@
       "domain": "colibri.social",
       "status": "partial",
       "lexicons": 239,
-      "generated": 231,
+      "generated": 239,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 41,
@@ -400,16 +384,7 @@
         "procedure": 98,
         "subscription": 2
       },
-      "skipped_lexicons": [
-        "social.colibri.beta.actor.preferences",
-        "social.colibri.beta.channel.text",
-        "social.colibri.beta.channel.thread",
-        "social.colibri.beta.channel.voice",
-        "social.colibri.beta.community.configuration",
-        "social.colibri.beta.community.members",
-        "social.colibri.beta.community.moderation",
-        "social.colibri.beta.community.profile"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [
         "social.colibri.actor.getData",
         "social.colibri.channel.getReadCursor"
@@ -436,9 +411,9 @@
     },
     {
       "domain": "cosmik.network",
-      "status": "partial",
+      "status": "full",
       "lexicons": 10,
-      "generated": 8,
+      "generated": 10,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 6,
@@ -446,10 +421,7 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "network.cosmik.collectionSpace",
-        "network.cosmik.library"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -519,9 +491,9 @@
     },
     {
       "domain": "delve.town",
-      "status": "partial",
+      "status": "full",
       "lexicons": 221,
-      "generated": 218,
+      "generated": 221,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 23,
@@ -529,11 +501,7 @@
         "procedure": 64,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "town.delve.agent.inbox",
-        "town.delve.space.agent",
-        "town.delve.space.feed"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -672,9 +640,9 @@
     },
     {
       "domain": "grain.social",
-      "status": "partial",
+      "status": "full",
       "lexicons": 167,
-      "generated": 158,
+      "generated": 162,
       "provided_by_sdk": 5,
       "kinds": {
         "record": 14,
@@ -682,12 +650,7 @@
         "procedure": 41,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "social.grain.actor.private",
-        "social.grain.chat.convo",
-        "social.grain.closeFriends",
-        "social.grain.group.pool"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -757,9 +720,9 @@
     },
     {
       "domain": "knotless.dev",
-      "status": "partial",
+      "status": "full",
       "lexicons": 194,
-      "generated": 192,
+      "generated": 194,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 32,
@@ -767,10 +730,7 @@
         "procedure": 89,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "dev.knotless.orgSpace",
-        "dev.knotless.space"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -792,9 +752,9 @@
     },
     {
       "domain": "lexicon.community",
-      "status": "partial",
+      "status": "full",
       "lexicons": 39,
-      "generated": 37,
+      "generated": 39,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 19,
@@ -802,18 +762,15 @@
         "procedure": 2,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "community.lexicon.calendar.collection",
-        "community.lexicon.workspace"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
     {
       "domain": "lichen.wiki",
-      "status": "partial",
+      "status": "full",
       "lexicons": 13,
-      "generated": 12,
+      "generated": 13,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 5,
@@ -821,9 +778,7 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "wiki.lichen.space"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -877,9 +832,9 @@
     },
     {
       "domain": "marque.at",
-      "status": "partial",
+      "status": "full",
       "lexicons": 16,
-      "generated": 14,
+      "generated": 16,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 5,
@@ -887,10 +842,7 @@
         "procedure": 1,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "at.marque.portfolio",
-        "at.marque.zone"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1018,9 +970,9 @@
     },
     {
       "domain": "opnshelf.xyz",
-      "status": "partial",
+      "status": "full",
       "lexicons": 15,
-      "generated": 10,
+      "generated": 15,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 8,
@@ -1028,13 +980,7 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "xyz.opnshelf.library",
-        "xyz.opnshelf.lists",
-        "xyz.opnshelf.notes",
-        "xyz.opnshelf.settings",
-        "xyz.opnshelf.watches"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1072,9 +1018,9 @@
     },
     {
       "domain": "plyr.fm",
-      "status": "partial",
+      "status": "full",
       "lexicons": 6,
-      "generated": 5,
+      "generated": 6,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 1,
@@ -1082,9 +1028,7 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "fm.plyr.privateMedia"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1274,9 +1218,9 @@
     },
     {
       "domain": "sequential.work",
-      "status": "partial",
+      "status": "full",
       "lexicons": 21,
-      "generated": 20,
+      "generated": 21,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 14,
@@ -1284,9 +1228,7 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "work.sequential.actor.personal"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1406,9 +1348,9 @@
     },
     {
       "domain": "stream.place",
-      "status": "partial",
+      "status": "full",
       "lexicons": 128,
-      "generated": 121,
+      "generated": 122,
       "provided_by_sdk": 6,
       "kinds": {
         "record": 31,
@@ -1416,9 +1358,7 @@
         "procedure": 36,
         "subscription": 1
       },
-      "skipped_lexicons": [
-        "place.stream.space.personal"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1440,9 +1380,9 @@
     },
     {
       "domain": "suibari.com",
-      "status": "partial",
+      "status": "full",
       "lexicons": 163,
-      "generated": 160,
+      "generated": 163,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 38,
@@ -1450,11 +1390,7 @@
         "procedure": 50,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "com.suibari.attrpg.space",
-        "com.suibari.meyasuat.box",
-        "com.suibari.nagi.private"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1526,7 +1462,7 @@
       "domain": "tokimeki.tech",
       "status": "partial",
       "lexicons": 30,
-      "generated": 26,
+      "generated": 29,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 23,
@@ -1535,10 +1471,7 @@
         "subscription": 0
       },
       "skipped_lexicons": [
-        "tech.tokimeki.forum.public",
-        "tech.tokimeki.forum.server",
-        "tech.tokimeki.kaku.preference",
-        "tech.tokimeki.space.personal"
+        "tech.tokimeki.kaku.preference"
       ],
       "skipped_methods": [],
       "weakened_lexicons": []
@@ -1579,7 +1512,7 @@
       "domain": "turtleme.at",
       "status": "partial",
       "lexicons": 22,
-      "generated": 20,
+      "generated": 21,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 4,
@@ -1588,7 +1521,6 @@
         "subscription": 0
       },
       "skipped_lexicons": [
-        "at.turtleme.chat.clan",
         "at.turtleme.game.defs"
       ],
       "skipped_methods": [
@@ -1743,9 +1675,9 @@
     },
     {
       "domain": "zeens.app",
-      "status": "partial",
+      "status": "full",
       "lexicons": 74,
-      "generated": 73,
+      "generated": 74,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 26,
@@ -1753,9 +1685,7 @@
         "procedure": 0,
         "subscription": 0
       },
-      "skipped_lexicons": [
-        "app.zeens.groupSpace"
-      ],
+      "skipped_lexicons": [],
       "skipped_methods": [],
       "weakened_lexicons": []
     },
@@ -1798,63 +1728,13 @@
     "Skipped app.offprint.actor.profile.json: defs.main.record.key: Value error, Record key must be 'any', 'nsid', 'tid' or 'literal:<record key>'",
     "Skipped app.offprint.block.horizontalRule.json: defs.main.object.properties: Input should be a valid dictionary",
     "Skipped app.offprint.richtext.facet.json: defs.bold.object.properties: Input should be a valid dictionary; defs.code.object.properties: Input should be a valid dictionary; defs.italic.object.properties: Input should be a valid dictionary; defs.underline.object.properties: Input should be a valid dictionary; defs.strikethrough.object.properties: Input should be a valid dictionary",
-    "Skipped app.zeens.groupSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped at.atmosynth.band.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped at.atmosynth.sketchbook.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped at.marque.portfolio.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped at.marque.zone.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped at.turtleme.chat.clan.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped at.turtleme.game.defs.json: defs.mark.object.properties.at: Input tag 'number' found using 'type' does not match any of the expected tags: 'unknown', 'cid-link', 'bytes', 'boolean', 'integer', 'string', 'ref', 'union', 'array', 'blob', 'object'",
     "Skipped buzz.bookhive.getPersonalBookCover.json: defs.main.query.output.encoding: Value error, Encoding must be a single MIME type without parameters",
     "Skipped buzz.bookhive.getPersonalBookFile.json: defs.main.query.output.encoding: Value error, Encoding must be a single MIME type without parameters",
     "Skipped buzz.bookhive.uploadPersonalBook.json: defs.main.procedure.input.encoding: Value error, Encoding must be a single MIME type without parameters",
-    "Skipped com.suibari.attrpg.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped com.suibari.meyasuat.box.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped com.suibari.nagi.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped community.lexicon.calendar.collection.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped community.lexicon.workspace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped computer.aesthetic.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped dev.knotless.orgSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped dev.knotless.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped fm.plyr.privateMedia.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped io.atcr.hold.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped io.atcr.repo.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped net.anisota.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped network.cosmik.collectionSpace.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped network.cosmik.library.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped nl.agroconnect.codelist.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped nl.agroconnect.ecrop.farm.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped nl.agroconnect.ecrop.footprint.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped place.stream.space.personal.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped place.wisp.fs.json: defs.main.record.key: Field required",
     "Skipped place.wisp.subfs.json: defs.main.record.key: Field required",
-    "Skipped rsvp.atmo.dev.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.colibri.beta.actor.preferences.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.colibri.beta.channel.text.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.colibri.beta.channel.thread.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.colibri.beta.channel.voice.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.colibri.beta.community.configuration.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.colibri.beta.community.members.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.colibri.beta.community.moderation.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.colibri.beta.community.profile.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.grain.actor.private.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.grain.chat.convo.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.grain.closeFriends.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped social.grain.group.pool.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped tech.tokimeki.forum.public.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped tech.tokimeki.forum.server.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Skipped tech.tokimeki.kaku.preference.json: defs.main.record.key: Value error, Record key must be 'any', 'nsid', 'tid' or 'literal:<record key>'",
-    "Skipped tech.tokimeki.space.personal.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped town.delve.agent.inbox.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped town.delve.space.agent.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped town.delve.space.feed.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped wiki.lichen.space.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped work.sequential.actor.personal.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped xyz.opnshelf.library.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped xyz.opnshelf.lists.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped xyz.opnshelf.notes.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped xyz.opnshelf.settings.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
-    "Skipped xyz.opnshelf.watches.json: defs.main: Input tag 'space' found using 'type' does not match any of the expected tags: 'blob', 'array', 'token', 'object', 'record', 'subscription', 'query', 'procedure', 'permission-set', 'boolean', 'integer', 'string', 'bytes', 'cid-link'",
     "Unresolved reference 'network.attested.signature#signatures' in com.fedproxy.temp.xrpc.getRegistrationNonce: 'network.attested.signature' (model 'Signatures') is referenced but not found in the lexicons being generated or the installed 'atproto_client' package. Add its lexicon to the lexicon directory.",
     "Unresolved reference 'app.rocksky.artist.defs#recentListenerView' in app.rocksky.artist.getArtistRecentListeners: 'app.rocksky.artist.defs#recentListenerView' names a definition that 'app.rocksky.artist.defs' does not have.",
     "Unresolved reference 'app.rocksky.feed.defs#storiesView' in app.rocksky.feed.getStories: 'app.rocksky.feed.defs#storiesView' names a definition that 'app.rocksky.feed.defs' does not have.",
