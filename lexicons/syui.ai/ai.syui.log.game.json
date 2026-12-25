@@ -17,6 +17,25 @@
             "format": "uri",
             "description": "The page the game is played on (https://)."
           },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 1280,
+              "maxGraphemes": 128
+            },
+            "maxLength": 10,
+            "description": "Short words about the game, such as what it runs on. Do not prepend hashtags."
+          },
+          "langs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "language"
+            },
+            "maxLength": 3,
+            "description": "Indicates human language of the title and description."
+          },
           "title": {
             "type": "string",
             "maxLength": 5000,
@@ -46,10 +65,45 @@
             "type": "string",
             "format": "datetime",
             "description": "Timestamp of the game's publish time."
+          },
+          "translations": {
+            "ref": "#translationMap",
+            "type": "ref",
+            "description": "Translations of the title and description in other languages."
           }
         }
       },
       "description": "Record containing a game that is played on a web page."
+    },
+    "translation": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 5000,
+          "maxGraphemes": 500
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 30000,
+          "maxGraphemes": 3000
+        }
+      },
+      "description": "A translation of a game's title and description."
+    },
+    "translationMap": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "ref": "#translation",
+          "type": "ref"
+        },
+        "ja": {
+          "ref": "#translation",
+          "type": "ref"
+        }
+      },
+      "description": "Map of language codes to translations."
     }
   },
   "$type": "com.atproto.lexicon.schema",
