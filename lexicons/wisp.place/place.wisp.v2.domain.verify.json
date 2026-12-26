@@ -1,0 +1,88 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Run DNS verification for a custom domain owned by the authenticated DID and update its verified status.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "name": "InvalidDomain"
+        },
+        {
+          "name": "NotFound"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "description": "Custom domain FQDN to verify (for example, example.com).",
+              "maxLength": 253,
+              "minLength": 3,
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "cnameFound": {
+              "description": "The CNAME target observed during verification, if any.",
+              "type": "string"
+            },
+            "domain": {
+              "type": "string"
+            },
+            "error": {
+              "description": "Human-readable reason verification did not pass (when not verified).",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "custom"
+              ],
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "pendingVerification",
+                "verified"
+              ],
+              "type": "string"
+            },
+            "txtFound": {
+              "description": "The TXT value observed during verification, if any.",
+              "type": "string"
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "warning": {
+              "description": "Non-fatal advisory (for example, CNAME could not be confirmed due to flattening).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain",
+            "kind",
+            "status",
+            "verified"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.domain.verify",
+  "lexicon": 1
+}

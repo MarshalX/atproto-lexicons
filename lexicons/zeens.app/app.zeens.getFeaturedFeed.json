@@ -18,6 +18,15 @@
             "maximum": 100,
             "minimum": 1
           },
+          "order": {
+            "type": "string",
+            "default": "indexed",
+            "description": "Sort key. `featuredAt` orders by the featuredItem record's createdAt (when it was featured) instead of when the AppView indexed it.",
+            "knownValues": [
+              "indexed",
+              "featuredAt"
+            ]
+          },
           "cursor": {
             "type": "string"
           },

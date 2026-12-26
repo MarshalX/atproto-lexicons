@@ -1,0 +1,70 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "domainSubject": {
+      "properties": {
+        "domain": {
+          "description": "A wisp subdomain or custom domain the sender holds.",
+          "maxLength": 253,
+          "minLength": 3,
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "type": "object"
+    },
+    "offerView": {
+      "description": "An offer to hand a domain or private site to another account.",
+      "properties": {
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "expiresAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "recipient": {
+          "format": "did",
+          "type": "string"
+        },
+        "sender": {
+          "format": "did",
+          "type": "string"
+        },
+        "subject": {
+          "closed": true,
+          "refs": [
+            "place.wisp.v2.transfer.defs#domainSubject",
+            "place.wisp.v2.transfer.defs#privateSiteSubject"
+          ],
+          "type": "union"
+        }
+      },
+      "required": [
+        "subject",
+        "sender",
+        "recipient",
+        "createdAt",
+        "expiresAt"
+      ],
+      "type": "object"
+    },
+    "privateSiteSubject": {
+      "properties": {
+        "siteId": {
+          "format": "record-key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "siteId"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "place.wisp.v2.transfer.defs",
+  "lexicon": 1
+}

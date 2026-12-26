@@ -1,0 +1,50 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Get a short-lived, single-use link that signs the owner in to an owned private site.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "name": "NotFound"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "siteId": {
+              "format": "record-key",
+              "type": "string"
+            }
+          },
+          "required": [
+            "siteId"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "url": {
+              "description": "Open it promptly: it expires within minutes and works once.",
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.privateSite.open",
+  "lexicon": 1
+}

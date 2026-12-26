@@ -1,0 +1,83 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Accept a live offer made to the caller. The subject changes owner at once. A custom domain moves only when its _wisp TXT record already names the recipient; it may name both accounts during the move.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "description": "No live offer to the caller, or the sender no longer holds the subject.",
+          "name": "NotFound"
+        },
+        {
+          "name": "DomainLimitReached"
+        },
+        {
+          "description": "The site named by siteRkey is still being processed.",
+          "name": "SiteNotReady"
+        },
+        {
+          "description": "The custom domain's _wisp TXT record does not name the caller yet; the message names the record to add.",
+          "name": "OwnershipNotProven"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "siteRkey": {
+              "description": "Domains only: map the domain to this site of the caller on arrival.",
+              "format": "record-key",
+              "type": "string"
+            },
+            "subject": {
+              "closed": true,
+              "refs": [
+                "place.wisp.v2.transfer.defs#domainSubject",
+                "place.wisp.v2.transfer.defs#privateSiteSubject"
+              ],
+              "type": "union"
+            }
+          },
+          "required": [
+            "subject"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "sender": {
+              "format": "did",
+              "type": "string"
+            },
+            "siteRkey": {
+              "format": "record-key",
+              "type": "string"
+            },
+            "subject": {
+              "closed": true,
+              "refs": [
+                "place.wisp.v2.transfer.defs#domainSubject",
+                "place.wisp.v2.transfer.defs#privateSiteSubject"
+              ],
+              "type": "union"
+            }
+          },
+          "required": [
+            "subject",
+            "sender"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.transfer.accept",
+  "lexicon": 1
+}

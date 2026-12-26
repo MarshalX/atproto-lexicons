@@ -1,0 +1,61 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Make one of the caller's wisp subdomains the default address for their sites. Sites that have not chosen a subdomain of their own move to it; their previous address redirects.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "name": "InvalidRequest"
+        },
+        {
+          "name": "InvalidDomain"
+        },
+        {
+          "name": "NotFound"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "description": "A wisp subdomain the caller holds, such as bunny.wisp.place.",
+              "maxLength": 253,
+              "minLength": 3,
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "sitesHost": {
+              "description": "The host site addresses of the default subdomain are under, such as sites.wisp.place for my-blog--bunny.sites.wisp.place.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain",
+            "sitesHost"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.domain.setDefault",
+  "lexicon": 1
+}

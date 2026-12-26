@@ -68,6 +68,10 @@
           "cameraModel": {
             "type": "string",
             "description": "Filter by camera model (e.g. A7R V, X-T5)."
+          },
+          "categoryAny": {
+            "type": "string",
+            "description": "Several category names joined by '|'. A post matches when any of them is one of its postMeta categories or hashtags, case-insensitively."
           }
         }
       },

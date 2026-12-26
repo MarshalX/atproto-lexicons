@@ -1625,13 +1625,13 @@
     {
       "domain": "wisp.place",
       "status": "partial",
-      "lexicons": 7,
-      "generated": 5,
+      "lexicons": 42,
+      "generated": 40,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 3,
-        "query": 0,
-        "procedure": 0,
+        "record": 5,
+        "query": 11,
+        "procedure": 21,
         "subscription": 0
       },
       "skipped_lexicons": [

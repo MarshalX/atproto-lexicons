@@ -1,0 +1,68 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Choose which of the caller's wisp subdomains a site answers at (<siteRkey>--<label>.sites.<base host>/). Every other subdomain of the caller, and the shared sites host path, redirect there.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "name": "InvalidRequest"
+        },
+        {
+          "name": "InvalidDomain"
+        },
+        {
+          "description": "The domain is not a wisp subdomain held by the caller.",
+          "name": "NotFound"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "description": "A wisp subdomain the caller holds, such as bunny.wisp.place. Omit to follow the account's default subdomain.",
+              "maxLength": 253,
+              "minLength": 3,
+              "type": "string"
+            },
+            "siteRkey": {
+              "description": "The caller's place.wisp.fs record key. The site does not have to be cached yet.",
+              "format": "record-key",
+              "type": "string"
+            }
+          },
+          "required": [
+            "siteRkey"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "address": {
+              "description": "Where the site now answers. Absent only when the domain was omitted and the caller holds no wisp subdomain.",
+              "ref": "place.wisp.v2.site.getList#siteAddress",
+              "type": "ref"
+            },
+            "siteRkey": {
+              "format": "record-key",
+              "type": "string"
+            }
+          },
+          "required": [
+            "siteRkey"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.site.setAddress",
+  "lexicon": 1
+}

@@ -1,0 +1,150 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "List owned sites and the domains currently mapped to each site.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "sites": {
+              "items": {
+                "ref": "#siteSummary",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "sites"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "fresh": {
+            "description": "Read the primary database instead of a replica, for a client waiting to see its own change.",
+            "type": "boolean"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "siteAddress": {
+      "properties": {
+        "domain": {
+          "description": "The wisp subdomain the site answers under, such as bunny.wisp.place.",
+          "type": "string"
+        },
+        "pinned": {
+          "description": "True when the site chose this subdomain itself; false when it follows the account default.",
+          "type": "boolean"
+        },
+        "siteRkey": {
+          "format": "record-key",
+          "type": "string"
+        },
+        "url": {
+          "description": "The site's canonical URL, such as https://my-blog--bunny.sites.wisp.place/.",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "siteRkey",
+        "domain",
+        "url",
+        "pinned"
+      ],
+      "type": "object"
+    },
+    "siteDomain": {
+      "properties": {
+        "domain": {
+          "maxLength": 253,
+          "minLength": 3,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "wisp",
+            "custom"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pendingVerification",
+            "verified"
+          ],
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "domain",
+        "kind",
+        "status",
+        "verified"
+      ],
+      "type": "object"
+    },
+    "siteSummary": {
+      "properties": {
+        "address": {
+          "description": "Where the site answers on a wisp subdomain. Absent when the caller holds no wisp subdomain; the site is then served at sites.<base host>/<did>/<siteRkey>/ only.",
+          "ref": "#siteAddress",
+          "type": "ref"
+        },
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "displayName": {
+          "maxLength": 200,
+          "type": "string"
+        },
+        "domains": {
+          "items": {
+            "ref": "#siteDomain",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "needsAttention": {
+          "description": "True when the host gave up fetching some of the site's files; it answers 503 for them until the site is deployed again.",
+          "type": "boolean"
+        },
+        "recordCid": {
+          "description": "CID of the place.wisp.fs record the cached site was built from, so a client can tell when its own deploy has landed.",
+          "format": "cid",
+          "type": "string"
+        },
+        "siteRkey": {
+          "format": "record-key",
+          "type": "string"
+        },
+        "updatedAt": {
+          "format": "datetime",
+          "type": "string"
+        }
+      },
+      "required": [
+        "siteRkey",
+        "domains"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "place.wisp.v2.site.getList",
+  "lexicon": 1
+}

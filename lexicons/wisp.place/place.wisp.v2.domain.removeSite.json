@@ -1,0 +1,74 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Unmap an owned domain from its site. The domain stays claimed and serves nothing until it is mapped again.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "name": "InvalidDomain"
+        },
+        {
+          "name": "NotFound"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "description": "Fully-qualified domain to unmap.",
+              "maxLength": 253,
+              "minLength": 3,
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "wisp",
+                "custom"
+              ],
+              "type": "string"
+            },
+            "mapped": {
+              "const": false,
+              "type": "boolean"
+            },
+            "status": {
+              "enum": [
+                "pendingVerification",
+                "verified"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain",
+            "kind",
+            "status",
+            "mapped"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.domain.removeSite",
+  "lexicon": 1
+}

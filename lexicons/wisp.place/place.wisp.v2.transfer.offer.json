@@ -1,0 +1,56 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Offer a domain or private site the caller holds to another account. A new offer for the same subject replaces the old one; offers expire after 7 days.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "description": "The recipient is the caller.",
+          "name": "InvalidRequest"
+        },
+        {
+          "description": "The caller does not hold the subject.",
+          "name": "NotFound"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "recipient": {
+              "description": "The account to offer it to; not the caller.",
+              "format": "did",
+              "type": "string"
+            },
+            "subject": {
+              "closed": true,
+              "refs": [
+                "place.wisp.v2.transfer.defs#domainSubject",
+                "place.wisp.v2.transfer.defs#privateSiteSubject"
+              ],
+              "type": "union"
+            }
+          },
+          "required": [
+            "subject",
+            "recipient"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "ref": "place.wisp.v2.transfer.defs#offerView",
+          "type": "ref"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.transfer.offer",
+  "lexicon": 1
+}

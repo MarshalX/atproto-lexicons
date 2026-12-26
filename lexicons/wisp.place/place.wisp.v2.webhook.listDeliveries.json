@@ -1,0 +1,96 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "delivery": {
+      "properties": {
+        "cid": {
+          "description": "CID of the record the event carried; absent for deletes.",
+          "type": "string"
+        },
+        "deliveredAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "eventCollection": {
+          "format": "nsid",
+          "type": "string"
+        },
+        "eventDid": {
+          "format": "did",
+          "type": "string"
+        },
+        "eventKind": {
+          "description": "create, update or delete.",
+          "type": "string"
+        },
+        "eventRkey": {
+          "type": "string"
+        },
+        "rkey": {
+          "description": "The place.wisp.v2.wh record that made the delivery.",
+          "format": "record-key",
+          "type": "string"
+        },
+        "status": {
+          "description": "The delivery outcome as the webhook service recorded it.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Where the delivery was sent.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rkey",
+        "url",
+        "eventKind",
+        "eventDid",
+        "eventCollection",
+        "eventRkey",
+        "status",
+        "deliveredAt"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "The caller's most recent webhook deliveries, newest first.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "deliveries": {
+              "items": {
+                "ref": "#delivery",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "deliveries"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "limit": {
+            "default": 100,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "place.wisp.v2.webhook.listDeliveries",
+  "lexicon": 1
+}
