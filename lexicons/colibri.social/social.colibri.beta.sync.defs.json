@@ -629,6 +629,32 @@
       },
       "description": "A channel was created, changed, or deleted."
     },
+    "historyEvent": {
+      "type": "object",
+      "required": [
+        "channel",
+        "oldest",
+        "newest"
+      ],
+      "properties": {
+        "newest": {
+          "type": "string",
+          "format": "tid",
+          "description": "The highest record key among the imported messages."
+        },
+        "oldest": {
+          "type": "string",
+          "format": "tid",
+          "description": "The lowest record key among the imported messages."
+        },
+        "channel": {
+          "type": "string",
+          "format": "space-ref",
+          "description": "The channel or thread it happened in."
+        }
+      },
+      "description": "A bridge imported earlier messages into a subscribed channel. The imported messages don't get a messageEvent each. Clients that hold part of the range fetch it again with listMessages, without marking the channel unread. A long import sends several of these."
+    },
     "messageEvent": {
       "type": "object",
       "required": [

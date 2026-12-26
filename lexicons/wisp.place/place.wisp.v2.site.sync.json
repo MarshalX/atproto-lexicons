@@ -1,0 +1,46 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Queue every place.wisp.fs record on the caller's PDS that the host is missing or holds at an older CID. Records are listed through the caller's public repo; the host then fetches the files as it does for any update.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "description": "The caller synced moments ago; try again shortly.",
+          "name": "RateLimitExceeded"
+        },
+        {
+          "description": "The caller's PDS could not be resolved or did not answer.",
+          "name": "UpstreamFailure"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "found": {
+              "description": "place.wisp.fs records found on the caller's PDS.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "queued": {
+              "description": "Sites handed to the host to fetch.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "found",
+            "queued"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.site.sync",
+  "lexicon": 1
+}

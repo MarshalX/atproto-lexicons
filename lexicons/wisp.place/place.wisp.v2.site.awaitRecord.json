@@ -1,0 +1,111 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Read deployment progress for one public site revision. With after, wait up to five seconds for the snapshot to change. An unchanged result is not a failure.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "name": "InvalidRequest"
+        },
+        {
+          "name": "Overloaded"
+        },
+        {
+          "name": "Unavailable"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "cid": {
+              "description": "Manifest CID returned by the PDS write.",
+              "format": "cid",
+              "type": "string"
+            },
+            "filesCompleted": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "filesTotal": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "pendingEdges": {
+              "items": {
+                "maxLength": 32,
+                "type": "string"
+              },
+              "maxLength": 32,
+              "type": "array"
+            },
+            "reason": {
+              "description": "Stable reason for rejection, without upstream error text.",
+              "maxLength": 64,
+              "type": "string"
+            },
+            "revision": {
+              "description": "Opaque change cursor for this URI and CID.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "status": {
+              "description": "Only live confirms that all configured edges applied the update.",
+              "knownValues": [
+                "waiting",
+                "processing",
+                "propagating",
+                "live",
+                "rejected",
+                "superseded"
+              ],
+              "type": "string"
+            },
+            "uri": {
+              "description": "The caller's place.wisp.fs record URI, with a DID authority.",
+              "format": "at-uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "uri",
+            "cid",
+            "status",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "after": {
+            "description": "Revision from the previous response. Omit for an immediate snapshot.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cid": {
+            "description": "Manifest CID returned by the PDS write.",
+            "format": "cid",
+            "type": "string"
+          },
+          "uri": {
+            "description": "The caller's place.wisp.fs record URI, with a DID authority.",
+            "format": "at-uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uri",
+          "cid"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "place.wisp.v2.site.awaitRecord",
+  "lexicon": 1
+}

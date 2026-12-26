@@ -2200,11 +2200,11 @@
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.sync.defs": {
-        "cid": "bafyreihfv52u3aryrgvtg6fc3whppyxkbvlgr7vswdkikrxkqedvuzidza",
+        "cid": "bafyreieid6hu76i2muroeblj6o7v6velljobdyjxvn2ec2pxe64xcq7qsi",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.sync.subscribeEvents": {
-        "cid": "bafyreihxfdoxhzy45cbyexqxludfbhr7ub4xw27mqmpcgdplldw736eh4u",
+        "cid": "bafyreifq7ur3r4qpnnfufx6jffj4t2ypo22x4hjcydwxglkatdbrfiqyuy",
         "did": "did:plc:mprdjqjluoswa7awzggaggj3"
       },
       "social.colibri.beta.thread": {
@@ -11725,6 +11725,146 @@
       "place.wisp.subfs": {
         "cid": "bafyreifsunwlyfmda4v2db77wgntcx735cux2go744wjekfn334erso2h4",
         "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.account.getStatus": {
+        "cid": "bafyreiae3bfo6yrgw2gb5zjkf34j7jgojxml32wxdsuhkikbf5lwyigrum",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.addSite": {
+        "cid": "bafyreiefo3lazuqt3exaphfgjaryrbrx6x7yfqosdisowlpmqztycnjynm",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.claim": {
+        "cid": "bafyreidqxjehjckwhb3hl253wanae44yrgtmlk2tgumnquvlvpygw67zmu",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.claimSubdomain": {
+        "cid": "bafyreih5ccvqzhkhwkl2eaocaxkdtabclauk2hpvncuen6bthgsgddzmdm",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.delete": {
+        "cid": "bafyreiext356etkqfn3tafjkatl3qbwbh4clqcvqwaqn46fki7s45vbhta",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.getList": {
+        "cid": "bafyreihjw6cscf2mcz46bk27bmhyc6thqvrdu3cfe33zv7sr6trjpf4dsi",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.getStatus": {
+        "cid": "bafyreic2hxt3ecymyrtcq7kpv3dxjbj57vyfo43zxlqvlo3giwzlv3ccze",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.removeSite": {
+        "cid": "bafyreicexly667kbf6lm4kzmpmffl7yegwvjnw7sweso7gt23zahqfwcse",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.setDefault": {
+        "cid": "bafyreigso463ck2nq5p232ry7tdrukqq44ls4zivwmecutsbptmwqi337u",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domain.verify": {
+        "cid": "bafyreiaib6gzleg2ckmsgwyr2bghn5ftqkoqkq5ttc2s76glgtj35b5ssa",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.domains": {
+        "cid": "bafyreihqts5qqsq3kg5rnkdqqbuehamlfzqb3xfzgswzinrkudgcg6d5q4",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.privateSite.create": {
+        "cid": "bafyreiftc4mg5bfl6zsrdqj4qhn2ejltzlavucoug5o47uhdztd4aknxn4",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.privateSite.createShare": {
+        "cid": "bafyreido3e2ls6st3kuwgbntbxtxu46sktzjn3vbsrepxwjyiy4yxqtt6u",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.privateSite.delete": {
+        "cid": "bafyreiec3eh4afgfpoqxiyd6hupgqirovyztuxssdymlo3vycx33s5e4we",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.privateSite.list": {
+        "cid": "bafyreidozyntvbblrobwugtb5db4mvhftse2wwfguuojk6pxhsxqgxvt7u",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.privateSite.listShares": {
+        "cid": "bafyreie22i4dwkbypw4cnq7g4k4pu6q6bzdk6ancn5zkvypcj22566tczq",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.privateSite.open": {
+        "cid": "bafyreige3y7flornxflychli7uca52ppycaocmox43toxj7lyewj5zmjmu",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.privateSite.revokeShare": {
+        "cid": "bafyreig2yc2wkkvhdct4flayrggmy3d3hlaeop6btok5ogw3lrelm5yr7m",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.secret.create": {
+        "cid": "bafyreie3qh2qszauc6c66syw6fnb5qhsqkib3jpmfzbwzsvxyvkse3abwq",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.secret.delete": {
+        "cid": "bafyreidonqp2nowj33jmmnfwsr6efse3km5vrqxxbc7wqu6lv7qktsf4sq",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.secret.list": {
+        "cid": "bafyreid5bat5aghwftsvz3ch3e6v7vbyf4nbpirvljmaxlsuaky3h2arq4",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.secret.rotate": {
+        "cid": "bafyreigebya7nf5j4f6ycu5ciy5taj3g6wiacpcq6tnk5oloet7td3jzra",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.site.awaitRecord": {
+        "cid": "bafyreibcqqhduqdjno5wyd7ajd2wurszoie3hzolmn57yccfryqoglzcmm",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.site.delete": {
+        "cid": "bafyreibgs3qmpms7ta7s2sefgmvzipvn5rulgkvc7fs76blptdx4l43upm",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.site.getDomains": {
+        "cid": "bafyreig366bgfpubkjg455zndfstbyvxccsqluumjplwup77egursxde3m",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.site.getList": {
+        "cid": "bafyreidt3jlsegsjmg3gqpqi7jxf42pcpqvzbrays4kyr2eqeji4rfszoy",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.site.setAddress": {
+        "cid": "bafyreihvsasanlla6cp6z7qwug4nvpopv6tp4c2zgd2pj5vcoosqb6n3sy",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.site.sync": {
+        "cid": "bafyreifh2mtjocck5g34bs5pnm3cb6ax2czueo34algnnnd62p64asmj6q",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.transfer.accept": {
+        "cid": "bafyreieaqvylcf2qja3jpcnuclluwnnbeusxbwsi2hoaap6m46ryvtyqle",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.transfer.cancel": {
+        "cid": "bafyreifspp7nl746td24wxruoeqv3dx3jlwxhqr7cfih3h3cjtk5msawqa",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.transfer.defs": {
+        "cid": "bafyreiendojrp7q5wrzupwmfhmmvcft7smnmldfvv4ze6zv3l3zavuslky",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.transfer.list": {
+        "cid": "bafyreifenw7eu4hpdtnzgoucvmfvfokcms7dnnjmrku2khcze2yfntcqpy",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.transfer.offer": {
+        "cid": "bafyreiaadook74taydgdhoekck6wcsvc3hyjgkwewzk3s7wfq4hxdgr35i",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.webhook.listDeliveries": {
+        "cid": "bafyreiezu6pbyoht7nq2t55kuz5tfbewqg4ccxogbahnnarxhqofmcpqi4",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
+      },
+      "place.wisp.v2.wh": {
+        "cid": "bafyreidbjwg3i4doccxpmj7b75y3kzr3i3ziv2k6q4ksn7pjijn7ehadau",
+        "did": "did:plc:7puq73yz2hkvbcpdhnsze2qw"
       }
     },
     "witchsky.app": {
@@ -11789,7 +11929,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.discussion": {
-        "cid": "bafyreid5vg5v7tnieub7mhu6parmvds2efdyqyxtu7utufirrfs6t7db6u",
+        "cid": "bafyreihga7c45gcb6jqbtpyliux4lpq25hfah6j376mlknrajgk256g6cq",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.discussionLike": {
@@ -11917,7 +12057,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getFeaturedFeed": {
-        "cid": "bafyreift76nfjm6uselhfrnug7h6zzmfaqv2hkums5igoux6fon7k6xnf4",
+        "cid": "bafyreiftkrtz343qghdztevsdehth4go5mvsdgegj3rowsjhoyvuojtbg4",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getFilmFacets": {
@@ -11937,7 +12077,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getHotFeed": {
-        "cid": "bafyreifvb6ifn3dxnobbsibmqv3up4towshjbekafuhmtgn37opmaq3g5u",
+        "cid": "bafyreidicudgihp3ppbmiupmc4k3searb22zwkbbzzxudkhxr4xtgmpyty",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getMemberFollowers": {
@@ -11957,7 +12097,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getPhotoFeed": {
-        "cid": "bafyreicgxsnhssvm3ysqwotqn7wbpqacur3qazfdix5am35ipckwdi6lhu",
+        "cid": "bafyreigwmu6lvmiyb7v4avjep4p2db733pmfgsfu32gxqmeel24tgdj3hy",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getPhotoMeta": {
@@ -12134,9 +12274,7 @@
       }
     }
   },
-  "unreachable": [
-    "rcape.org"
-  ],
+  "unreachable": [],
   "unresolved": [
     "app.rocksky.mirror.defs",
     "app.rocksky.song.defs.songViewBasic",
@@ -12167,7 +12305,7 @@
     "certified.app": "2026-11-13",
     "chavatar.app": "2026-11-13",
     "cocore.dev": "2026-11-13",
-    "colibri.social": "2026-12-24",
+    "colibri.social": "2026-12-26",
     "cosmik.network": "2026-11-13",
     "coves.social": "2026-12-10",
     "craftsky.social": "2026-11-13",
@@ -12239,10 +12377,10 @@
     "vmx.cx": "2026-11-13",
     "wafrn.net": "2026-11-13",
     "winesky.app": "2026-11-13",
-    "wisp.place": "2026-12-25",
+    "wisp.place": "2026-12-26",
     "witchsky.app": "2026-11-13",
     "xptracker.app": "2026-11-13",
-    "zeens.app": "2026-12-24",
+    "zeens.app": "2026-12-26",
     "zelk.space": "2026-11-13",
     "zzstoatzz.io": "2026-11-13"
   }

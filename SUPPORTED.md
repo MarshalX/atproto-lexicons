@@ -1,6 +1,6 @@
 # Supported services
 
-2952 of 2981 lexicons are packaged. Another 17 ship with the SDK itself.
+2987 of 3016 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -104,7 +104,7 @@
 | `vmx.cx` | Full | 1 of 1 | 1 | 0 | 0 |  |  |
 | `wafrn.net` | Full | 4 of 4 | 4 | 0 | 0 |  |  |
 | `winesky.app` | Full | 8 of 8 | 7 | 0 | 0 |  |  |
-| `wisp.place` | Partial | 5 of 7 | 3 | 0 | 0 | 2 |  |
+| `wisp.place` | Partial | 40 of 42 | 5 | 11 | 21 | 2 |  |
 | `witchsky.app` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
 | `xptracker.app` | Full | 2 of 2 | 1 | 0 | 0 |  |  |
 | `zeens.app` | Full | 74 of 74 | 26 | 45 | 0 |  |  |

@@ -1,0 +1,80 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "List private sites owned by the authenticated account. Only ever returns the caller's own sites.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "sites": {
+              "items": {
+                "ref": "#privateSiteSummary",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "sites"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "query"
+    },
+    "privateSiteSummary": {
+      "properties": {
+        "createdAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "expired": {
+          "type": "boolean"
+        },
+        "expiresAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "fileCount": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shareCount": {
+          "description": "Number of share links that currently grant access.",
+          "type": "integer"
+        },
+        "siteId": {
+          "format": "record-key",
+          "type": "string"
+        },
+        "totalBytes": {
+          "type": "integer"
+        },
+        "url": {
+          "description": "Owner-facing URL. Opening it needs an owner session; place.wisp.v2.privateSite.open returns a link that starts one.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "siteId",
+        "name",
+        "fileCount",
+        "totalBytes",
+        "createdAt",
+        "shareCount",
+        "expired"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "place.wisp.v2.privateSite.list",
+  "lexicon": 1
+}

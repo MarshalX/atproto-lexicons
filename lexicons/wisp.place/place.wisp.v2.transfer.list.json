@@ -1,0 +1,42 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Live offers made to and by the caller. Offers whose sender no longer holds the subject are left out.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "incoming": {
+              "items": {
+                "ref": "place.wisp.v2.transfer.defs#offerView",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "outgoing": {
+              "items": {
+                "ref": "place.wisp.v2.transfer.defs#offerView",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "incoming",
+            "outgoing"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "query"
+    }
+  },
+  "id": "place.wisp.v2.transfer.list",
+  "lexicon": 1
+}

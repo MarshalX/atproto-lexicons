@@ -1,0 +1,79 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "List domains currently mapped to a specific site.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domains": {
+              "items": {
+                "ref": "#siteDomain",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "domains"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "did": {
+            "format": "did",
+            "type": "string"
+          },
+          "rkey": {
+            "format": "record-key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "did",
+          "rkey"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    },
+    "siteDomain": {
+      "properties": {
+        "domain": {
+          "maxLength": 253,
+          "minLength": 3,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "wisp",
+            "custom"
+          ],
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pendingVerification",
+            "verified"
+          ],
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "domain",
+        "kind",
+        "status",
+        "verified"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "place.wisp.v2.site.getDomains",
+  "lexicon": 1
+}

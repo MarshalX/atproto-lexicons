@@ -19,6 +19,16 @@
             "type": "ref",
             "description": "A poll on this post, its text the question."
           },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300,
+              "maxGraphemes": 30
+            },
+            "maxLength": 3,
+            "description": "Up to three tags the author chose, such as Question or Critique wanted."
+          },
           "text": {
             "type": "string",
             "maxLength": 30000,

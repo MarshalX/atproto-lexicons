@@ -1,0 +1,106 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Claim a custom domain for the authenticated DID. Returns DNS setup instructions.",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "name": "InvalidDomain"
+        },
+        {
+          "name": "AlreadyClaimed"
+        },
+        {
+          "name": "DomainLimitReached"
+        },
+        {
+          "name": "RateLimitExceeded"
+        }
+      ],
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "description": "Custom domain FQDN to claim (for example, example.com).",
+              "maxLength": 253,
+              "minLength": 3,
+              "type": "string"
+            },
+            "siteRkey": {
+              "description": "Optional place.wisp.fs rkey to map immediately after claim.",
+              "format": "record-key",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "type": "object"
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "challengeId": {
+              "description": "Identifier used to construct DNS challenge targets for custom domains.",
+              "maxLength": 64,
+              "minLength": 8,
+              "type": "string"
+            },
+            "cnameTarget": {
+              "description": "Advisory CNAME target (custom domains).",
+              "maxLength": 253,
+              "minLength": 3,
+              "type": "string"
+            },
+            "domain": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "custom"
+              ],
+              "type": "string"
+            },
+            "siteRkey": {
+              "format": "record-key",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "alreadyClaimed",
+                "pendingVerification",
+                "verified"
+              ],
+              "type": "string"
+            },
+            "txtName": {
+              "description": "TXT hostname to set for ownership proof (custom domains).",
+              "maxLength": 253,
+              "minLength": 3,
+              "type": "string"
+            },
+            "txtValue": {
+              "description": "TXT value to set for ownership proof (custom domains).",
+              "format": "did",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain",
+            "status"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "procedure"
+    }
+  },
+  "id": "place.wisp.v2.domain.claim",
+  "lexicon": 1
+}

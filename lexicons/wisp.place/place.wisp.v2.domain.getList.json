@@ -1,0 +1,130 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "domainSummary": {
+      "description": "Summary of a claimed domain for list views.",
+      "properties": {
+        "challengeId": {
+          "description": "Custom domains only: identifier used to construct the DNS challenge targets.",
+          "maxLength": 64,
+          "minLength": 8,
+          "type": "string"
+        },
+        "cnameTarget": {
+          "description": "Custom domains only: advisory CNAME target.",
+          "maxLength": 253,
+          "minLength": 3,
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "Custom domains only: when the domain was claimed.",
+          "format": "datetime",
+          "type": "string"
+        },
+        "domain": {
+          "maxLength": 253,
+          "minLength": 3,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "wisp",
+            "custom"
+          ],
+          "type": "string"
+        },
+        "lastCheckedAt": {
+          "format": "datetime",
+          "type": "string"
+        },
+        "siteRkey": {
+          "format": "record-key",
+          "type": "string"
+        },
+        "sitesDefault": {
+          "description": "Wisp subdomains only: whether this is the default address for the caller's sites.",
+          "type": "boolean"
+        },
+        "sitesHost": {
+          "description": "Wisp subdomains only: the host its site addresses are under, such as sites.wisp.place for my-blog--bunny.sites.wisp.place.",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pendingVerification",
+            "verified"
+          ],
+          "type": "string"
+        },
+        "txtName": {
+          "description": "Custom domains only: TXT hostname to set for ownership proof.",
+          "maxLength": 253,
+          "minLength": 3,
+          "type": "string"
+        },
+        "txtValue": {
+          "description": "Custom domains only: TXT value to set for ownership proof.",
+          "format": "did",
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "warning": {
+          "description": "Custom domains only: the warning stored by the last DNS check, such as extra TXT records.",
+          "maxLength": 1000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain",
+        "kind",
+        "status",
+        "verified"
+      ],
+      "type": "object"
+    },
+    "main": {
+      "description": "List domains for the authenticated DID (wisp subdomains + custom).",
+      "errors": [
+        {
+          "name": "AuthenticationRequired"
+        },
+        {
+          "name": "InvalidRequest"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domains": {
+              "description": "Domains owned by the caller DID.",
+              "items": {
+                "ref": "#domainSummary",
+                "type": "ref"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "domains"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "fresh": {
+            "description": "Read the primary database instead of a replica, for a client waiting to see its own change.",
+            "type": "boolean"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "place.wisp.v2.domain.getList",
+  "lexicon": 1
+}

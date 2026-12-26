@@ -1,0 +1,71 @@
+{
+  "$type": "com.atproto.lexicon.schema",
+  "defs": {
+    "main": {
+      "description": "Get current claim and verification status for a domain.",
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "wisp",
+                "custom"
+              ],
+              "type": "string"
+            },
+            "lastCheckedAt": {
+              "format": "datetime",
+              "type": "string"
+            },
+            "lastError": {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            "siteRkey": {
+              "format": "record-key",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "unclaimed",
+                "pendingVerification",
+                "verified",
+                "alreadyClaimed"
+              ],
+              "type": "string"
+            },
+            "verified": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "domain",
+            "status"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "domain": {
+            "description": "Domain to inspect (FQDN, lowercase preferred).",
+            "maxLength": 253,
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "place.wisp.v2.domain.getStatus",
+  "lexicon": 1
+}
