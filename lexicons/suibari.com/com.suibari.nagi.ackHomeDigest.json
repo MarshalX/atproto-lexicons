@@ -1,0 +1,48 @@
+{
+  "id": "com.suibari.nagi.ackHomeDigest",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "digestId",
+            "coveredUntil"
+          ],
+          "properties": {
+            "digestId": {
+              "type": "string"
+            },
+            "coveredUntil": {
+              "type": "string",
+              "format": "datetime"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "AuthRequired"
+        },
+        {
+          "name": "InvalidRequest"
+        },
+        {
+          "name": "home_digest_updated"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {}
+        },
+        "encoding": "application/json"
+      },
+      "description": "本人がおるすばんbotたん（ホームの要約）を見て「わかった」を押した。表示した要約の digestId と coveredUntil を送る。要約がその後に作り直されていたら home_digest_updated（409）を返し、見ていない分を既読にしない。"
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

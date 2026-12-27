@@ -1,0 +1,35 @@
+{
+  "id": "io.atcr.crew.guest",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "repository",
+          "member",
+          "addedAt"
+        ],
+        "properties": {
+          "member": {
+            "type": "string",
+            "format": "did"
+          },
+          "addedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "repository": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "The name of the repository."
+          }
+        }
+      },
+      "description": "One person added to a single private repository by hand, who keeps that access when they leave the crew. Lives only in the account's io.atcr.crew space. The key is the hex SHA-256 of the repository name, a zero byte and the DID."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -1,6 +1,6 @@
 # Supported services
 
-2987 of 3016 lexicons are packaged. Another 17 ship with the SDK itself.
+2998 of 3027 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -16,7 +16,7 @@
 | `agroconnect.nl` | Full | 49 of 49 | 40 | 0 | 0 |  |  |
 | `anisota.net` | Full | 13 of 13 | 11 | 0 | 0 |  |  |
 | `astro-colibri.science` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
-| `atcr.io` | Partial | 29 of 29 | 12 | 5 | 9 |  | 1 |
+| `atcr.io` | Partial | 35 of 35 | 15 | 6 | 10 |  | 1 |
 | `atmo.rsvp` | Full | 31 of 31 | 0 | 14 | 14 |  |  |
 | `atmosynth.at` | Full | 16 of 16 | 13 | 0 | 0 |  |  |
 | `atmowx.net` | Full | 5 of 5 | 2 | 2 | 0 |  |  |
@@ -84,14 +84,14 @@
 | `sequential.work` | Full | 21 of 21 | 14 | 0 | 0 |  |  |
 | `shelf.cafe` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
 | `shelfcheck.org` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
-| `sifa.id` | Full | 37 of 37 | 29 | 1 | 0 |  |  |
+| `sifa.id` | Full | 38 of 38 | 29 | 1 | 0 |  |  |
 | `skyblur.uk` | Full | 8 of 8 | 2 | 0 | 5 |  |  |
 | `sprk.so` | Full | 89 of 89 | 12 | 42 | 11 |  |  |
 | `standard-reader.app` | Partial | 71 of 71 | 13 | 35 | 19 | 1 |  |
 | `standard.site` | Full | 8 of 8 | 5 | 0 | 0 |  |  |
-| `stream.place` | Full | 137 of 137 | 33 | 44 | 39 |  |  |
+| `stream.place` | Full | 138 of 138 | 33 | 44 | 39 |  |  |
 | `substratum.cloud` | Full | 20 of 20 | 1 | 2 | 0 |  |  |
-| `suibari.com` | Full | 165 of 165 | 40 | 69 | 50 |  |  |
+| `suibari.com` | Full | 168 of 168 | 40 | 70 | 52 |  |  |
 | `sylvanus.garden` | Full | 6 of 6 | 6 | 0 | 0 |  |  |
 | `syui.ai` | Full | 13 of 13 | 13 | 0 | 0 |  |  |
 | `tangled.org` | Full | 64 of 64 | 18 | 11 | 17 |  |  |

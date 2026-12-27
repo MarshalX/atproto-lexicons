@@ -94,7 +94,7 @@
         },
         "ratio": {
           "type": "string",
-          "description": "Reshape the photo's frame (width:height), the largest of that shape inside the space its slot gives it; `fit` then says how the photo sits in it. Not on the cover, which always runs to the edges. Absent: on a slide of one or two, the photo's own shape; in the grid, the whole cell.",
+          "description": "Reshape the photo's frame (width:height), the largest of that shape inside the space its slot gives it; `fit` then says how the photo sits in it. Not on the cover, which always runs to the edges. Absent: on a slide of one or two, the photo's own shape; in the grid, the whole cell; on a templated Zine's page, the template's box.",
           "knownValues": [
             "1:1",
             "4:5",
@@ -152,28 +152,48 @@
         "align": {
           "type": "string",
           "maxLength": 16,
-          "description": "How a 'text' or 'photoText' slide's heading and running text are set. Left when unset or unknown.",
+          "description": "How a 'text' or 'photoText' slide's heading and running text are set, and where a 'type' cover sets its title ('left' or 'center'). Left when unset or unknown.",
           "knownValues": [
             "left",
             "center",
             "right"
           ]
         },
+        "cover": {
+          "ref": "#coverDesign",
+          "type": "ref",
+          "description": "A template cover's own words and colors. Only on a 'cover' slide whose `layout` is a template."
+        },
         "layout": {
           "type": "string",
           "maxLength": 32,
-          "description": "The arrangement within the kind. A Zine's cover: 'square' (a square photo over the title), 'framed' (the title on a photo with a margin), 'bottom' or 'top' (the photo to the edges, the title at its foot or head; 'bottom' when absent). 'photoText': the photo's shape, width to height ('3:2' when absent). Ignored elsewhere.",
+          "description": "The arrangement within the kind. A Zine's cover: 'square' (a square photo over the title), 'framed' (the title on a photo with a margin), 'bottom' or 'top' (the photo to the edges, the title at its foot or head; 'bottom' when absent), or a template, which also names the Zine's template and so how its other slides are drawn: 'band' (Portraits: the title on a band across a photo to the edges), 'band-framed' (Vistas: the title on a band under a framed photo), 'side-band' (Reportage: the title up a band on the left of a photo to the edges), 'inset' (People: a large title over the foot of a photo set in), 'script' (Meow: a script title low on a photo to the edges), 'noir' (Chiaroscuro: a title in boxes over the left edge of a framed photo), 'shapes' (the title up a band beside three photos), 'yellowcab' (a large title in the accent over a photo to the edges, the byline on an arrow). 'type', 'pair' and 'poster' are earlier templates, now drawn as 'bottom'. A template's words are in `cover`. A reader that does not know a template draws 'bottom'. 'photoText': the photo's shape, width to height ('3:2' when absent). 'three' in a templated Zine: 'stack' (one over another, the default) or 'mixed' (two side by side over one). 'text' in a templated Zine: 'plain' sets the heading in the text's colour rather than the template's. Ignored elsewhere.",
           "knownValues": [
             "square",
             "framed",
             "bottom",
             "top",
+            "band",
+            "band-framed",
+            "side-band",
+            "inset",
+            "script",
+            "noir",
+            "shapes",
+            "yellowcab",
+            "type",
+            "pair",
+            "poster",
             "2:1",
             "16:9",
             "3:2",
             "4:3",
             "5:4",
-            "1:1"
+            "1:1",
+            "7:8",
+            "stack",
+            "mixed",
+            "plain"
           ]
         },
         "photos": {
@@ -215,6 +235,25 @@
           "maxLength": 4,
           "description": "Per slot: show the camera settings (or film stock) line under the photo. Parallel to `photos`. Absent or false shows nothing."
         },
+        "pageColor": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "This page's own color, as #rrggbb, over the Zine's. Its text follows it, readable on it, unless `textColor` is set. On a Zine only."
+        },
+        "textColor": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "This page's own text color, as #rrggbb, over the Zine's. On a Zine only."
+        },
+        "bodyStyles": {
+          "type": "array",
+          "items": {
+            "ref": "#textStyle",
+            "type": "ref"
+          },
+          "maxLength": 100,
+          "description": "Words picked out in `body`, on a templated Zine's page. The body stays plain text: a reader that does not know these shows it as it is."
+        },
         "showLocation": {
           "type": "array",
           "items": {
@@ -234,6 +273,21 @@
         "palette"
       ],
       "properties": {
+        "ratio": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "The page's shape, width to height: 'a' an A-series sheet (absent means 'a'), or '3:4', '4:5' or '1:1'.",
+          "knownValues": [
+            "a",
+            "3:4",
+            "4:5",
+            "1:1"
+          ]
+        },
+        "motion": {
+          "type": "boolean",
+          "description": "When true, each page's photos settle from zoomed in as the page arrives in a slideshow. Absent or false: the pages only slide."
+        },
         "palette": {
           "type": "string",
           "maxLength": 64,
@@ -247,6 +301,16 @@
             "sans",
             "serif"
           ]
+        },
+        "pageColor": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "A page color for every page, over the palette's, as #rrggbb. One color, so the Zine looks the same in either theme. Text and headings not picked follow it, readable on it."
+        },
+        "textColor": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "Running text on every page, as #rrggbb, over the palette's. A page with its own `pageColor` does not take it."
         },
         "titleFont": {
           "type": "string",
@@ -265,9 +329,124 @@
             "cormorant",
             "space-grotesk"
           ]
+        },
+        "headingColor": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "Titles and headings on every page, as #rrggbb, over the palette's. A page with its own `pageColor` does not take it."
         }
       },
       "description": "A Zine's look. An id a reader does not know falls back to its own default."
+    },
+    "coverText": {
+      "type": "object",
+      "required": [
+        "slot",
+        "text"
+      ],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Where the words go: 'subtitle' under the title, 'note' a second small line, 'issue' an issue mark (\"N.01\"), 'byline' the author's name, 'foot' a line at the foot.",
+          "knownValues": [
+            "subtitle",
+            "note",
+            "issue",
+            "byline",
+            "foot"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 200,
+          "maxGraphemes": 100
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "required": [
+        "byteStart",
+        "byteEnd",
+        "style"
+      ],
+      "properties": {
+        "style": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "'bold': bold, in the text's colour. 'accent': bold, in the Zine's accent colour. 'small': each paragraph the run reaches set smaller. A reader that does not know a style ignores it.",
+          "knownValues": [
+            "bold",
+            "accent",
+            "small"
+          ]
+        },
+        "byteEnd": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byteStart": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "A run of a slide's `body` in a style, as app.bsky.richtext.facet marks a post's text: UTF-8 byte offsets, start inclusive, end exclusive."
+    },
+    "coverColor": {
+      "type": "object",
+      "required": [
+        "role",
+        "color"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "The part recolored: 'ground' the page, 'title', 'text' the smaller words, 'accent' a rule or issue mark.",
+          "knownValues": [
+            "ground",
+            "title",
+            "text",
+            "accent"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "An opaque color as #rrggbb."
+        }
+      }
+    },
+    "coverDesign": {
+      "type": "object",
+      "properties": {
+        "texts": {
+          "type": "array",
+          "items": {
+            "ref": "#coverText",
+            "type": "ref"
+          },
+          "maxLength": 8,
+          "description": "Words besides the gallery's title. A slot the template does not use is ignored."
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "ref": "#coverColor",
+            "type": "ref"
+          },
+          "maxLength": 8,
+          "description": "Colors the author picked, on earlier covers. A templated cover now takes its template's colors and the Zine's page and accent; these are not written."
+        },
+        "titleTop": {
+          "type": "integer",
+          "maximum": 1600,
+          "minimum": 0,
+          "description": "On a cover whose title can be moved ('band' with the words above and below its band, 'noir'): the title's top, in 1600ths of the page's height. Absent: the template's place. Zeens keeps it where everything still fits on the page."
+        }
+      },
+      "description": "What the author put into a cover template. The template itself (where each part sits) is Zeens', not the record's."
     }
   },
   "$type": "com.atproto.lexicon.schema",

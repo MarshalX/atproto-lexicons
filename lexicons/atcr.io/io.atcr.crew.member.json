@@ -1,0 +1,33 @@
+{
+  "id": "io.atcr.crew.member",
+  "defs": {
+    "main": {
+      "key": "any",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "member",
+          "addedAt"
+        ],
+        "properties": {
+          "member": {
+            "type": "string",
+            "format": "did"
+          },
+          "addedAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "removing": {
+            "type": "boolean",
+            "description": "Taken off the crew, and still to be taken off the member lists of the private repositories. Any site may finish that, and deletes the record then."
+          }
+        }
+      },
+      "description": "One person in the account's crew. Lives only in the account's io.atcr.crew space, never in its public repo. The key is the person's DID, or, when that is no valid record key, '~' and the unpadded base64url of it."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

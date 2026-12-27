@@ -1,0 +1,56 @@
+{
+  "id": "place.stream.media.subscribeViewCounts",
+  "defs": {
+    "main": {
+      "type": "subscription",
+      "errors": [
+        {
+          "name": "VideoNotFound",
+          "description": "No record indexed at the supplied AT-URI."
+        }
+      ],
+      "message": {
+        "schema": {
+          "refs": [
+            "#viewCounts"
+          ],
+          "type": "union"
+        }
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "uri"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the place.stream.video record."
+          }
+        }
+      },
+      "description": "Follow a video's view counts as they change. Sends a #viewCounts on connect, then another each time the node indexes a new place.stream.media.viewCount record for the video. Messages are JSON text frames."
+    },
+    "viewCounts": {
+      "type": "object",
+      "required": [
+        "uri",
+        "viewCounts"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "viewCounts": {
+          "ref": "place.stream.media.getVideo#viewCountSummary",
+          "type": "ref"
+        }
+      },
+      "description": "A video's current view counts: the whole totals, not a change to them."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

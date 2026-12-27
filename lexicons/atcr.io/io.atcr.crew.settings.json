@@ -1,0 +1,24 @@
+{
+  "id": "io.atcr.crew.settings",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "newRepositoriesPrivate"
+        ],
+        "properties": {
+          "newRepositoriesPrivate": {
+            "type": "boolean",
+            "description": "A repository created by a push starts private."
+          }
+        }
+      },
+      "description": "The account's settings for private repositories. Lives only in the account's io.atcr.crew space."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
