@@ -1,0 +1,18 @@
+{
+  "id": "io.atcr.crew",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "Registry crew",
+      "collections": [
+        "io.atcr.crew.member",
+        "io.atcr.crew.guest",
+        "io.atcr.crew.settings"
+      ],
+      "description": "One account's crew: the people who can pull every private container repository it has. The account is the space authority, the only writer and the only reader: the member list stays empty. Registry sites the account signs in to read it and change it through the account's OAuth session, and copy the people into the member list of each private repository (io.atcr.repo.private). There is one such space per account, with the key 'self'."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

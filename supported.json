@@ -99,13 +99,13 @@
     {
       "domain": "atcr.io",
       "status": "partial",
-      "lexicons": 29,
-      "generated": 29,
+      "lexicons": 35,
+      "generated": 35,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 12,
-        "query": 5,
-        "procedure": 9,
+        "record": 15,
+        "query": 6,
+        "procedure": 10,
         "subscription": 1
       },
       "skipped_lexicons": [],
@@ -1267,8 +1267,8 @@
     {
       "domain": "sifa.id",
       "status": "full",
-      "lexicons": 37,
-      "generated": 37,
+      "lexicons": 38,
+      "generated": 38,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 29,
@@ -1349,14 +1349,14 @@
     {
       "domain": "stream.place",
       "status": "full",
-      "lexicons": 137,
-      "generated": 131,
+      "lexicons": 138,
+      "generated": 132,
       "provided_by_sdk": 6,
       "kinds": {
         "record": 33,
         "query": 44,
         "procedure": 39,
-        "subscription": 1
+        "subscription": 2
       },
       "skipped_lexicons": [],
       "skipped_methods": [],
@@ -1381,13 +1381,13 @@
     {
       "domain": "suibari.com",
       "status": "full",
-      "lexicons": 165,
-      "generated": 165,
+      "lexicons": 168,
+      "generated": 168,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 40,
-        "query": 69,
-        "procedure": 50,
+        "query": 70,
+        "procedure": 52,
         "subscription": 0
       },
       "skipped_lexicons": [],

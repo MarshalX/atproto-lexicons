@@ -2,7 +2,7 @@
   "id": "io.atcr.manifest",
   "defs": {
     "main": {
-      "key": "tid",
+      "key": "any",
       "type": "record",
       "record": {
         "type": "object",

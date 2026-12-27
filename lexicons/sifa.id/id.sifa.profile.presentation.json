@@ -43,11 +43,11 @@
           "createdAt": {
             "type": "string",
             "format": "datetime",
-            "description": "Client-declared timestamp when this record was originally created."
+            "description": "Client-declared timestamp when this record was originally created. Set it once when you create the record and keep it unchanged on every update. Do not use a future time: readers order entries and pick the primary entry by this value."
           },
           "isPrimary": {
             "type": "boolean",
-            "description": "Whether this is the user's primary talk, surfaced in profile Highlights. Only reusable talks (not one-off sessions) may be primary."
+            "description": "Whether this is the user's primary talk, surfaced in profile Highlights. Only reusable talks (not one-off sessions) may be primary. At most one record in this collection should set this. When you set it, clear it on the others. If several records set it, readers use the one with the latest createdAt (highest rkey on a tie)."
           },
           "coverImage": {
             "type": "blob",
@@ -97,7 +97,7 @@
           }
         }
       },
-      "description": "Record representing a single reusable presentation (the content), distinct from the occasions on which it is delivered.",
+      "description": "Record representing a single reusable presentation (the content), distinct from the occasions on which it is delivered. To update, read the current record, change only the fields you mean to change, and write the whole record back. Keep fields you do not recognize: other apps may have set them.",
       "x-skos:note": "Neither term carries the \"reusable, deliverable more than once\" semantics of the Sifa record.",
       "x-skos:closeMatch": [
         "bibo:Slideshow",

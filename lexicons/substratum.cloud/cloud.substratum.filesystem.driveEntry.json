@@ -28,6 +28,11 @@
         },
         "receiptCid": {
           "type": "string"
+        },
+        "size": {
+          "description": "Place-computed file byte length; omitted for directories (ADR 159)",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "required": [
