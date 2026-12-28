@@ -124,7 +124,7 @@
       "description": "The directory's README: the first file whose name starts with `readme`, ignoring case.",
       "properties": {
         "html": {
-          "description": "A Markdown README, made into HTML: raw HTML shown as text, and links made relative to the directory.",
+          "description": "A Markdown README, made into HTML: raw HTML shown as text but for a few plain elements, and links made relative to the directory.",
           "type": "string"
         },
         "name": {

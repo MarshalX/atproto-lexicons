@@ -55,7 +55,7 @@
               "ref": "id.sifa.defs#externalRecordRef",
               "type": "ref"
             },
-            "maxLength": 20,
+            "maxLength": 500,
             "description": "Public records that back the verification, such as the organization's id.sifa.org.employmentAttestation. Never private evidence."
           },
           "position": {

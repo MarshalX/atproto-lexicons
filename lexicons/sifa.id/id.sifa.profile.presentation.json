@@ -17,8 +17,23 @@
               "ref": "id.sifa.defs#presentationLink",
               "type": "ref"
             },
-            "maxLength": 20,
+            "maxLength": 500,
             "description": "Canonical links for this content, such as slides or a recording."
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "refs": [
+                "id.sifa.defs#mediaImage",
+                "id.sifa.defs#mediaVideo",
+                "id.sifa.defs#mediaDocument"
+              ],
+              "type": "union"
+            },
+            "description": "Media for the content of this presentation, stored as blobs in the record owner's repository, in display order: typically the slides as an id.sifa.defs#mediaDocument, plus images. A recording of one occasion belongs on that id.sifa.profile.presentationDelivery. coverImage stays the talk-page hero and OpenGraph image and is not part of media. The union is open: consumers ignore items whose $type they do not recognize, and an app that updates this record reads it first and carries over media it did not write or does not recognize. No count cap in the lexicon; apps set their own upload and display limits.",
+            "x-skos:closeMatch": [
+              "schema:associatedMedia"
+            ]
           },
           "title": {
             "type": "string",
@@ -52,12 +67,9 @@
           "coverImage": {
             "type": "blob",
             "accept": [
-              "image/png",
-              "image/jpeg",
-              "image/webp"
+              "image/*"
             ],
-            "maxSize": 2000000,
-            "description": "Optional cover image for the presentation. Rendered as the talk-page hero and OpenGraph image. Max 2 MB, PNG, JPEG, or WebP.",
+            "description": "Optional cover image for the presentation. Rendered as the talk-page hero and OpenGraph image. Any image type. No size cap in the lexicon: the repository's blob limit applies and the blob reference carries size and MIME type. Consumers check mimeType before rendering and treat the blob as untrusted content.",
             "x-skos:exactMatch": [
               "schema:image",
               "foaf:depiction"
@@ -89,7 +101,7 @@
               "maxLength": 1000,
               "maxGraphemes": 100
             },
-            "maxLength": 20,
+            "maxLength": 500,
             "description": "Intended audiences for this presentation, open text (e.g. 'Engineering leaders', 'Beginners').",
             "x-skos:closeMatch": [
               "schema:audience"

@@ -594,7 +594,7 @@
             "ref": "#projectEventView",
             "type": "ref"
           },
-          "maxLength": 200,
+          "maxLength": 500,
           "description": "Events this project organized or hosted (from the record's events field), with display fields resolved from the referenced event records."
         },
         "sameAs": {

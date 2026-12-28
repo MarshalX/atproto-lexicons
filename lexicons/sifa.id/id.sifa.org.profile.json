@@ -14,11 +14,9 @@
           "logo": {
             "type": "blob",
             "accept": [
-              "image/png",
-              "image/jpeg"
+              "image/*"
             ],
-            "maxSize": 1000000,
-            "description": "Organization logo image."
+            "description": "Organization logo image. Any image type. No size cap in the lexicon: the repository's blob limit applies and the blob reference carries size and MIME type. Consumers check mimeType before rendering and treat the blob as untrusted content."
           },
           "name": {
             "type": "string",
@@ -33,7 +31,7 @@
               "ref": "#orgLink",
               "type": "ref"
             },
-            "maxLength": 20,
+            "maxLength": 500,
             "description": "Featured links surfaced on the org page, owner-edited. Each link's url MUST be an http(s) URL."
           },
           "labels": {
@@ -50,7 +48,7 @@
               "maxLength": 2000,
               "maxGraphemes": 200
             },
-            "maxLength": 20,
+            "maxLength": 500,
             "description": "Alternative names and acronyms the organization is known by (\"also known as\"), owner-declared."
           },
           "contact": {
@@ -73,7 +71,7 @@
               "ref": "#orgAddress",
               "type": "ref"
             },
-            "maxLength": 20,
+            "maxLength": 500,
             "description": "Physical locations for the organization (headquarters, offices), owner-edited on the org page. Each entry mirrors community.lexicon.location.address, but every field is optional and country is NOT ISO-gated at the lexicon layer; Sifa applies country handling and length caps at the app layer. Distinct from id.sifa.profile.location, which is a person's own location record."
           },
           "createdAt": {
@@ -87,7 +85,7 @@
               "type": "string",
               "format": "uri"
             },
-            "maxLength": 20,
+            "maxLength": 500,
             "description": "Canonical external entity identifiers this account represents: Wikidata Q-ID URIs (http://www.wikidata.org/entity/Q...), ROR URIs, or LEI URIs. Self-declared; downstream validation (registry match) confirms or fails each binding."
           },
           "industries": {
@@ -96,7 +94,7 @@
               "ref": "id.sifa.defs#industryDomain",
               "type": "ref"
             },
-            "maxLength": 10,
+            "maxLength": 500,
             "description": "Industry/domain pairs the organization operates in, owner-declared. Each entry has a required industry and an optional domain refinement. Mirrors the person profile's industries field (same id.sifa.defs#industryDomain shape). Self-declared: registry-sourced industry classifications are layered separately by AppViews."
           },
           "companySize": {

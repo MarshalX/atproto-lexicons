@@ -5688,7 +5688,7 @@
         "did": "did:plc:yqsg7znbbhfmj3a2nrpnaerk"
       },
       "dev.knotless.defs": {
-        "cid": "bafyreie25be23m2ketuw7dj2xafzbsehci7bfozku5snpuevv4sia4hske",
+        "cid": "bafyreicy2lnrpuyzol5lpiwunwsa5p7iufqd5iz56klonf2zjwd2ruhlzq",
         "did": "did:plc:yqsg7znbbhfmj3a2nrpnaerk"
       },
       "dev.knotless.delegateWrites": {
@@ -5920,7 +5920,7 @@
         "did": "did:plc:yqsg7znbbhfmj3a2nrpnaerk"
       },
       "dev.knotless.getTree": {
-        "cid": "bafyreigj2z2ejqzdydz44kfp27l5y2ybvpaxy3rqo2w4m3urp6rby55kne",
+        "cid": "bafyreicavgadudik5nqnfe7ozn4wg54w43ofeaahxpybpczz5ysnlsnnru",
         "did": "did:plc:yqsg7znbbhfmj3a2nrpnaerk"
       },
       "dev.knotless.getUnreadCount": {
@@ -6200,7 +6200,7 @@
         "did": "did:plc:yqsg7znbbhfmj3a2nrpnaerk"
       },
       "dev.knotless.renderMarkdown": {
-        "cid": "bafyreibqgwuqskhgktn25caj7v7lxe6h6nabn5mfj6whfdmacut7ls5svm",
+        "cid": "bafyreiazf2puwk372aay2w67nncdaeamkt2flsft5hcrh7p4nwnzf4lube",
         "did": "did:plc:yqsg7znbbhfmj3a2nrpnaerk"
       },
       "dev.knotless.repo": {
@@ -8594,6 +8594,10 @@
         "cid": "bafyreiham6c2tvoshdumenybq7mw6vtommzjgkxnjfyeidt3yafcgyu5ta",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
+      "id.sifa.authEndorse": {
+        "cid": "bafyreify5rsea3jqlqgtlefbxfytuicsdl3igfgumk4sbmuv3jxvxy22ti",
+        "did": "did:plc:2f2ahswozqy4v5lvu676375y"
+      },
       "id.sifa.authFollow": {
         "cid": "bafyreihuvhifmbxa3q6yblvuxwockkp4zvinkfnkwl52sxt4rzvjwvlun4",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
@@ -8623,7 +8627,7 @@
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.defs": {
-        "cid": "bafyreiac6qafz7rlqgeqah3xl22qn7o5d3mwoxkyvsy6525su5uok2j2lq",
+        "cid": "bafyreicqrued52tnq5dqqhs6a3o3e6tm3yxbt24fhifvpjoyx5nyjqa2xu",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.endorsement": {
@@ -8635,11 +8639,11 @@
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.getProfileView": {
-        "cid": "bafyreicjioqahygd2dsgqypatp3nazshmiccp3voabcwrivpzbknzo3jxa",
+        "cid": "bafyreidbklnsggaxakrdgk7p5jcp3x7rxyysmqexx5gggcfap5u3xal2wm",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.graph.connection": {
-        "cid": "bafyreia2bpx5b3takwv7iylgsuuknewc5dd3fkgybnn26uvnera5gaxgpa",
+        "cid": "bafyreifhxscawjw4dsvglbbsbwdvk2e7zrvnwwwovnw72xcuvtrmze46qu",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.graph.follow": {
@@ -8655,7 +8659,7 @@
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.org.profile": {
-        "cid": "bafyreih5arqcpf2vhw4c6ikqxixrkmzf7dhxl2bemi5d32pkfuinyjja4a",
+        "cid": "bafyreia5bl46fycii6t36exipjdnd3togjl2djt227ik6wmrskq3cc5x2u",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.certification": {
@@ -8667,7 +8671,7 @@
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.education": {
-        "cid": "bafyreidasuxa6b4cizh3qa6gposddhpfdskpj7segth2p26eyv6bsedjyu",
+        "cid": "bafyreibng3es3l6jcy4njynocqqpz75rkl5cxiufwgypqyengszerez7fe",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.externalAccount": {
@@ -8675,15 +8679,15 @@
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.honor": {
-        "cid": "bafyreies6yfsufhp66roziv3g5rikif3s43roviprlnpvm74r2flyzk6vy",
+        "cid": "bafyreifelrvvljcale65nkfl23btq6mt2p7kceschbsn2y3qc675xvmt4y",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.investment": {
-        "cid": "bafyreiam6ex5qactu7tkugme24swlimdcknejifdzn4d5a6klq2truoe24",
+        "cid": "bafyreieus7auwyr5xleceizzbvwzmebqkywwmz4hwjx5gcyodrip4dce2m",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.involvement": {
-        "cid": "bafyreifxoj2ff2gyqla32epw4v6t2aa64lhmgfnok653ae5ekz2qelicri",
+        "cid": "bafyreid2koytzkqqcfqfh6s75pcrsydt7abophlatgjdcmjo6ymvaiczrq",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.language": {
@@ -8695,31 +8699,31 @@
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.position": {
-        "cid": "bafyreihhjallfcfroc3tberazah5dhg4j3fjb7s5tyyycfysb3rxxglvla",
+        "cid": "bafyreid6buw5ablxafqu3oi3jjpcder6wayzefampzmqeh3bz7fyynrk6i",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.presentation": {
-        "cid": "bafyreiffw4fcvcfo5ujtkxcu4mvsfck2f6teh46imr4hoycqr7pkjuxhli",
+        "cid": "bafyreichk6wl72ytomiwgynrobwt52tmrjzm5agmjxoveug7ymand7owz4",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.presentationDelivery": {
-        "cid": "bafyreiakoxbg7zrzhucmltgutlfswh5b5wvyzg6teuw4erowvd2pduxob4",
+        "cid": "bafyreicihlxyxuez36rpmllrimaohbludrbe26p26mpc65nk5s2xf2a57u",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.project": {
-        "cid": "bafyreihbxzu5joma2w7myd6tynztxbdfarcmm2qc7a3apmz2d37fkas4dy",
+        "cid": "bafyreiggkknsbnkodc7asudob733mfqgsxdky5fdspicoelcav75liyweq",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.publication": {
-        "cid": "bafyreidembtuhpnsx7rjg3cwc7frrjhy2kaxbwsoizfw7fp4sgzb6upe3q",
+        "cid": "bafyreihbjpch3qjotrbrbuctlsdaqjz57xbizqafpje24u7qfhuye5tcji",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.self": {
-        "cid": "bafyreicgvohibqrhfwuv637hqfbofegcknj4n5kfhc43s37xe3kh2zwk7q",
+        "cid": "bafyreigi4jfk3bsnriusrybt6otqmadi3t5ip5qs4rmc35cl66qg7knuvi",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.skill": {
-        "cid": "bafyreiga5ysoqjzb44hr5rgo6mu3pq2cw7sggtm4wqhmcw2shg6ujd7r6a",
+        "cid": "bafyreihs2ovbpydxyjzie3uxwk2eahba536mpyhuf6in4pe7pmj3u6catq",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.profile.volunteering": {
@@ -8735,11 +8739,11 @@
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.project.self": {
-        "cid": "bafyreiedymve4yq434raaxeqnbpebi2wbcxwqsyrbabnixrg52ui76hyfm",
+        "cid": "bafyreiavlolafxtg7tva36rssogmrm2iif547gnlij57gxhyem77f5ngru",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       },
       "id.sifa.verification.employment": {
-        "cid": "bafyreicswq56ugw36awa2v6pwdkac4ng4e26y43fdlhc2pa7sodvht5cui",
+        "cid": "bafyreiawnhknkse4ejcunzdgjrzmbzbarcoheq56guypm73isy3gmud7ya",
         "did": "did:plc:2f2ahswozqy4v5lvu676375y"
       }
     },
@@ -10157,7 +10161,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.appviewAccess": {
-        "cid": "bafyreiciyculzl2uk4yjprkhsvlwr73wrhnzcu7w2sl4nqplehc2re6vwe",
+        "cid": "bafyreihnmvcnynmxwbrh7wz4wefvr4vv7jhijf37mpkrt33jzmaaflzvfe",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.beginPrivateSpaceMigration": {
@@ -12369,7 +12373,7 @@
     "jgs.me": "2026-11-13",
     "keytrace.dev": "2026-12-09",
     "kipclip.com": "2026-11-13",
-    "knotless.dev": "2026-12-21",
+    "knotless.dev": "2026-12-28",
     "leaflet.pub": "2026-12-15",
     "lexicon.community": "2026-12-20",
     "lichen.wiki": "2026-12-21",
@@ -12401,14 +12405,14 @@
     "sequential.work": "2026-12-07",
     "shelf.cafe": "2026-11-13",
     "shelfcheck.org": "2026-11-13",
-    "sifa.id": "2026-12-27",
+    "sifa.id": "2026-12-28",
     "skyblur.uk": "2026-11-13",
     "sprk.so": "2026-11-13",
     "standard-reader.app": "2026-11-13",
     "standard.site": "2026-11-13",
     "stream.place": "2026-12-27",
     "substratum.cloud": "2026-12-27",
-    "suibari.com": "2026-12-27",
+    "suibari.com": "2026-12-28",
     "sylvanus.garden": "2026-11-13",
     "syui.ai": "2026-12-25",
     "tangled.org": "2026-11-13",

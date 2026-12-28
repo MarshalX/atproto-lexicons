@@ -102,7 +102,7 @@
               "ref": "#author",
               "type": "ref"
             },
-            "maxLength": 50,
+            "maxLength": 10000,
             "description": "Co-authors. The record owner is always an implicit author.",
             "x-skos:note": "bibo:authorList is an ordered rdf:List and preserves author order, which schema:author does not guarantee.",
             "x-skos:exactMatch": [
@@ -162,7 +162,7 @@
               "ref": "id.sifa.defs#relatedIdentifier",
               "type": "ref"
             },
-            "maxLength": 20,
+            "maxLength": 500,
             "description": "Other versions or forms of this work, such as the published version of a preprint. A consumer can show linked versions as one publication.",
             "x-skos:closeMatch": [
               "dcterms:relation"

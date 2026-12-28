@@ -1,6 +1,6 @@
 # Supported services
 
-2998 of 3027 lexicons are packaged. Another 17 ship with the SDK itself.
+2999 of 3028 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -84,7 +84,7 @@
 | `sequential.work` | Full | 21 of 21 | 14 | 0 | 0 |  |  |
 | `shelf.cafe` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
 | `shelfcheck.org` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
-| `sifa.id` | Full | 38 of 38 | 29 | 1 | 0 |  |  |
+| `sifa.id` | Full | 39 of 39 | 29 | 1 | 0 |  |  |
 | `skyblur.uk` | Full | 8 of 8 | 2 | 0 | 5 |  |  |
 | `sprk.so` | Full | 89 of 89 | 12 | 42 | 11 |  |  |
 | `standard-reader.app` | Partial | 71 of 71 | 13 | 35 | 19 | 1 |  |

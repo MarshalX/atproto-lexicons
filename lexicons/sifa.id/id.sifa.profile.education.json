@@ -23,7 +23,7 @@
               "ref": "id.sifa.defs#toolRef",
               "type": "ref"
             },
-            "maxLength": 50,
+            "maxLength": 500,
             "description": "Tools used in this education. Each entry is a URI reference to a tool item record owned by the same DID. Consumers ignore entries that do not resolve."
           },
           "degree": {
@@ -49,7 +49,7 @@
               "ref": "id.sifa.defs#skillRef",
               "type": "ref"
             },
-            "maxLength": 50,
+            "maxLength": 500,
             "description": "Skills gained or used in this education. Each entry is a URI reference to an id.sifa.profile.skill record owned by the same DID."
           },
           "endedAt": {

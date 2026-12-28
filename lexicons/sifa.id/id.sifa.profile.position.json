@@ -23,6 +23,15 @@
               "schema:roleName"
             ]
           },
+          "tools": {
+            "type": "array",
+            "items": {
+              "ref": "id.sifa.defs#toolRef",
+              "type": "ref"
+            },
+            "maxLength": 500,
+            "description": "Tools used in this role. Each entry is a URI reference to a tool item record owned by the same DID. Consumers ignore entries that do not resolve."
+          },
           "labels": {
             "refs": [
               "com.atproto.label.defs#selfLabels"
@@ -36,7 +45,7 @@
               "ref": "id.sifa.defs#skillRef",
               "type": "ref"
             },
-            "maxLength": 50,
+            "maxLength": 500,
             "description": "Skills used in this position. Each entry is a URI reference to an id.sifa.profile.skill record owned by the same DID."
           },
           "company": {

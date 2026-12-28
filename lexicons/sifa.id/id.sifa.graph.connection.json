@@ -17,7 +17,7 @@
               "ref": "#origin",
               "type": "ref"
             },
-            "maxLength": 5,
+            "maxLength": 500,
             "description": "How the connection originated. Each side can independently set their own origins."
           },
           "subject": {

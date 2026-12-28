@@ -25,17 +25,15 @@
               "type": "string",
               "format": "language"
             },
-            "maxLength": 3,
+            "maxLength": 500,
             "description": "BCP 47 language tags indicating the user's primary professional languages."
           },
           "avatar": {
             "type": "blob",
             "accept": [
-              "image/png",
-              "image/jpeg"
+              "image/*"
             ],
-            "maxSize": 1000000,
-            "description": "Professional-context avatar image. Overrides app.bsky.actor.profile.avatar when present.",
+            "description": "Professional-context avatar image. Overrides app.bsky.actor.profile.avatar when present. Any image type. No size cap in the lexicon: the repository's blob limit applies and the blob reference carries size and MIME type. Consumers check mimeType before rendering and treat the blob as untrusted content.",
             "x-skos:exactMatch": [
               "schema:image",
               "foaf:depiction"
@@ -121,7 +119,7 @@
               "ref": "id.sifa.defs#industryDomain",
               "type": "ref"
             },
-            "maxLength": 10,
+            "maxLength": 500,
             "description": "Professional industry/domain pairs. Each entry has a required industry and optional domain refinement. Replaces the former singular industry/domain fields."
           },
           "displayName": {
@@ -206,19 +204,15 @@
                 "id.sifa.defs#remoteGlobal"
               ]
             },
-            "maxLength": 5,
+            "maxLength": 6,
             "description": "Preferred workplace arrangements. Orthogonal to openTo. Empty array or omitted means no preference. Prefer the scoped remote variants (remoteLocal, remoteRegion, remoteGlobal) over the generic 'remote' token."
           },
           "namePronunciationAudio": {
             "type": "blob",
             "accept": [
-              "audio/mp4",
-              "audio/webm",
-              "audio/mpeg",
-              "audio/ogg"
+              "audio/*"
             ],
-            "maxSize": 1048576,
-            "description": "Short audio clip (a few seconds) of the user saying their own name. Recorded in-app or uploaded. Complements the text respelling in namePronunciation."
+            "description": "Short audio clip (a few seconds) of the user saying their own name. Recorded in-app or uploaded. Complements the text respelling in namePronunciation. Any audio type. No size cap in the lexicon: the repository's blob limit applies and the blob reference carries size and MIME type. Consumers check mimeType before playing and treat the blob as untrusted content."
           }
         }
       },

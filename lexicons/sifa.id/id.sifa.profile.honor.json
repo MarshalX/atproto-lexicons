@@ -29,7 +29,7 @@
               "ref": "id.sifa.defs#artifactLink",
               "type": "ref"
             },
-            "maxLength": 50,
+            "maxLength": 500,
             "description": "Public sources for the honor (announcements, articles, certificates, result lists)."
           },
           "title": {
