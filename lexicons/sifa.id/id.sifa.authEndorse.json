@@ -1,0 +1,24 @@
+{
+  "id": "id.sifa.authEndorse",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Endorsements and confirmations",
+      "detail": "Endorse people, confirm endorsements you receive, and confirm records that name you.",
+      "permissions": [
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "id.sifa.endorsement",
+            "id.sifa.endorsement.confirmation",
+            "id.sifa.confirmation"
+          ]
+        }
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1,
+  "description": "OAuth permission set for endorsements and confirmations. Covers id.sifa.endorsement, id.sifa.endorsement.confirmation and id.sifa.confirmation, and nothing else."
+}

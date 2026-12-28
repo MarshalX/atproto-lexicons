@@ -1267,8 +1267,8 @@
     {
       "domain": "sifa.id",
       "status": "full",
-      "lexicons": 38,
-      "generated": 38,
+      "lexicons": 39,
+      "generated": 39,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 29,

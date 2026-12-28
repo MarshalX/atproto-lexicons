@@ -247,7 +247,7 @@
           "type": "string"
         },
         "html": {
-          "description": "What it says, its Markdown made into HTML: raw HTML shown as text, and links made relative to the repository.",
+          "description": "What it says, its Markdown made into HTML: raw HTML shown as text but for a few plain elements, and links made relative to the repository.",
           "type": "string"
         },
         "line": {
@@ -1200,7 +1200,7 @@
           "type": "array"
         },
         "html": {
-          "description": "`notes` made into HTML, as dev.knotless.getThread's comments are: raw HTML shown as text, and links made relative to the repository.",
+          "description": "`notes` made into HTML, as dev.knotless.getThread's comments are: raw HTML shown as text but for a few plain elements, and links made relative to the repository.",
           "type": "string"
         },
         "image": {

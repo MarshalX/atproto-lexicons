@@ -29,13 +29,36 @@
             "description": "The user's own role on the project (e.g. 'Maintainer', 'Core contributor', 'Project lead'). Roles of other people named on the project live on members.",
             "maxGraphemes": 256
           },
+          "links": {
+            "type": "array",
+            "items": {
+              "ref": "id.sifa.defs#artifactLink",
+              "type": "ref"
+            },
+            "description": "Public artifacts for this project hosted outside the repository: a repository, a demo, an article, or media on another site (kind image, video or document). Media stored as blobs goes in media instead. No count cap in the lexicon; apps decide how many to show."
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "refs": [
+                "id.sifa.defs#mediaImage",
+                "id.sifa.defs#mediaVideo",
+                "id.sifa.defs#mediaDocument"
+              ],
+              "type": "union"
+            },
+            "description": "Images, videos and documents for this project, stored as blobs in the record owner's repository, in display order. The first id.sifa.defs#mediaImage is the featured image; there is no separate field for it. The union is open: consumers ignore items whose $type they do not recognize, and an app that updates this record reads it first and carries over media it did not write or does not recognize. No count cap in the lexicon; apps set their own upload and display limits. Media hosted elsewhere goes in links.",
+            "x-skos:closeMatch": [
+              "schema:associatedMedia"
+            ]
+          },
           "tools": {
             "type": "array",
             "items": {
               "ref": "id.sifa.defs#toolRef",
               "type": "ref"
             },
-            "maxLength": 50,
+            "maxLength": 500,
             "description": "Tools used in this project. Each entry is a URI reference to a tool item record owned by the same DID. Consumers ignore entries that do not resolve."
           },
           "events": {
@@ -44,7 +67,7 @@
               "ref": "#projectEvent",
               "type": "ref"
             },
-            "maxLength": 200,
+            "maxLength": 500,
             "description": "Event occurrences this project organized or hosted, for example every edition of a conference or every meetup of a series. Each entry should reference a distinct event; consumers ignore entries that don't resolve to a community.lexicon.calendar.event. A talk the user also gave at one of these events is a separate id.sifa.profile.presentationDelivery whose eventRef points at the same event.",
             "x-skos:relatedMatch": [
               "schema:organizer"
@@ -68,7 +91,7 @@
               "ref": "id.sifa.defs#skillRef",
               "type": "ref"
             },
-            "maxLength": 50,
+            "maxLength": 500,
             "description": "Skills used in this project. Each entry is a URI reference to an id.sifa.profile.skill record owned by the same DID."
           },
           "endedAt": {
@@ -81,7 +104,7 @@
               "ref": "id.sifa.defs#projectMemberRef",
               "type": "ref"
             },
-            "maxLength": 50,
+            "maxLength": 500,
             "description": "Other people who worked on this project. Each entry is a claim by the record author and is not self-verifying: the named person supplies the other half by publishing an id.sifa.confirmation record whose subject is this record and whose relation is id.sifa.defs#projectMember. Until they do, consumers must render the entry without their display name, avatar, or profile link. Confirming never puts this record on the named person's profile: it lives in the author's repository and the author can rename it at any time. A named person who wants the project on their profile keeps their own id.sifa.profile.project record and points its projectRef here."
           },
           "position": {
