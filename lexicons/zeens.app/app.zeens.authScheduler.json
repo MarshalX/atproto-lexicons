@@ -1,0 +1,27 @@
+{
+  "id": "app.zeens.authScheduler",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Zeens scheduled posts",
+      "detail": "Read the posts you have scheduled on Zeens, and remove each one once it is published.",
+      "permissions": [
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "delete"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "app.zeens.scheduled",
+          "collection": [
+            "app.zeens.scheduledPost"
+          ]
+        }
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

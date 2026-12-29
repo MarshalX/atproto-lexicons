@@ -1,6 +1,6 @@
 # Supported services
 
-2999 of 3028 lexicons are packaged. Another 17 ship with the SDK itself.
+3010 of 3039 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -51,7 +51,7 @@
 | `hypercerts.org` | Full | 17 of 17 | 14 | 0 | 0 |  |  |
 | `jgs.me` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `keytrace.dev` | Full | 8 of 8 | 5 | 1 | 1 |  |  |
-| `kipclip.com` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
+| `kipclip.com` | Full | 3 of 3 | 2 | 0 | 0 |  |  |
 | `knotless.dev` | Full | 194 of 194 | 32 | 68 | 89 |  |  |
 | `leaflet.pub` | Full | 54 of 54 | 15 | 0 | 0 |  |  |
 | `lexicon.community` | Full | 39 of 39 | 19 | 4 | 2 |  |  |
@@ -73,7 +73,7 @@
 | `plyr.fm` | Full | 6 of 6 | 1 | 0 | 0 |  |  |
 | `podping.at` | Full | 2 of 2 | 2 | 0 | 0 |  |  |
 | `postgame.at` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
-| `professorbutts.com` | Full | 38 of 38 | 31 | 0 | 0 |  |  |
+| `professorbutts.com` | Full | 41 of 41 | 34 | 0 | 0 |  |  |
 | `publicdomainrelay.com` | Partial | 38 of 38 | 25 | 1 | 11 |  | 11 |
 | `pythonplayer123.dev` | Full | 5 of 5 | 5 | 0 | 0 |  |  |
 | `rcape.org` | Full | 3 of 3 | 3 | 0 | 0 |  |  |
@@ -107,7 +107,7 @@
 | `wisp.place` | Partial | 40 of 42 | 5 | 11 | 21 | 2 |  |
 | `witchsky.app` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
 | `xptracker.app` | Full | 2 of 2 | 1 | 0 | 0 |  |  |
-| `zeens.app` | Full | 74 of 74 | 26 | 45 | 0 |  |  |
+| `zeens.app` | Full | 81 of 81 | 27 | 46 | 0 |  |  |
 | `zelk.space` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
 | `zzstoatzz.io` | Full | 9 of 9 | 8 | 1 | 0 |  |  |
 

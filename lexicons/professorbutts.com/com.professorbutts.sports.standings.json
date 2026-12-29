@@ -29,7 +29,19 @@
             "maxLength": 64,
             "knownValues": [
               "golf",
-              "motorsport"
+              "motorsport",
+              "football",
+              "basketball",
+              "baseball",
+              "hockey",
+              "soccer",
+              "rugby",
+              "cricket",
+              "volleyball",
+              "sumo",
+              "chess",
+              "biathlon",
+              "snooker"
             ]
           },
           "table": {

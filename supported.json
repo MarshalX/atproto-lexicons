@@ -705,8 +705,8 @@
     {
       "domain": "kipclip.com",
       "status": "full",
-      "lexicons": 2,
-      "generated": 2,
+      "lexicons": 3,
+      "generated": 3,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 2,
@@ -1067,11 +1067,11 @@
     {
       "domain": "professorbutts.com",
       "status": "full",
-      "lexicons": 38,
-      "generated": 38,
+      "lexicons": 41,
+      "generated": 41,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 31,
+        "record": 34,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -1676,12 +1676,12 @@
     {
       "domain": "zeens.app",
       "status": "full",
-      "lexicons": 74,
-      "generated": 74,
+      "lexicons": 81,
+      "generated": 81,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 26,
-        "query": 45,
+        "record": 27,
+        "query": 46,
         "procedure": 0,
         "subscription": 0
       },

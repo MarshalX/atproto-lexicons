@@ -1,0 +1,31 @@
+{
+  "id": "app.zeens.directMessage",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "text",
+          "createdAt"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 12000,
+            "maxGraphemes": 3000
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared send time."
+          }
+        }
+      },
+      "description": "A private chat message, kept in the sender's app.zeens.chat space for the conversation. The space's key says which conversation, and its member list who may read it."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

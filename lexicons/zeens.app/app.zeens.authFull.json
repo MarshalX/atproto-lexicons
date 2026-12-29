@@ -38,6 +38,62 @@
             "app.zeens.discussionReply",
             "app.zeens.discussionLike"
           ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "app.zeens.library",
+          "collection": [
+            "app.zeens.media",
+            "app.zeens.draft"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "app.zeens.scheduled",
+          "collection": [
+            "app.zeens.scheduledPost"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create",
+            "update"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "app.zeens.chat",
+          "collection": [
+            "app.zeens.directMessage"
+          ]
         }
       ]
     }
