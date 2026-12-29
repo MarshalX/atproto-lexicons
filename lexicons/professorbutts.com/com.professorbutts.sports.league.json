@@ -41,12 +41,24 @@
               "golf",
               "motorsport",
               "cricket",
-              "multi"
+              "multi",
+              "volleyball",
+              "tennis",
+              "sumo",
+              "chess",
+              "softball",
+              "lacrosse",
+              "australian-football",
+              "mma",
+              "boxing",
+              "snooker",
+              "biathlon"
             ]
           },
           "gender": {
             "type": "string",
             "maxLength": 16,
+            "description": "Who plays. 'mixed': the league has both men's and women's games, or mixed sides. Each game then says in its own gender which it is.",
             "knownValues": [
               "men",
               "women",

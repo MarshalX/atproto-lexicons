@@ -1,0 +1,103 @@
+{
+  "id": "app.zeens.authTest",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Zeens",
+      "detail": "Post and manage your photos, galleries and their drafts, media library, collections, zeens, events, groups, portfolio and messages on Zeens.",
+      "permissions": [
+        {
+          "type": "permission",
+          "action": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "resource": "repo",
+          "collection": [
+            "app.zeens.post",
+            "app.zeens.postMeta",
+            "app.zeens.gallery",
+            "app.zeens.draft",
+            "app.zeens.c2pa",
+            "app.zeens.collection",
+            "app.zeens.collectionItem",
+            "app.zeens.profile",
+            "app.zeens.event",
+            "app.zeens.rsvp",
+            "app.zeens.eventPhoto",
+            "app.zeens.eventComment",
+            "app.zeens.message",
+            "app.zeens.chatPrefs",
+            "app.zeens.portfolio",
+            "app.zeens.zeen",
+            "app.zeens.scheduledPost",
+            "app.zeens.media",
+            "app.zeens.groupMembership",
+            "app.zeens.discussion",
+            "app.zeens.discussionReply",
+            "app.zeens.discussionLike"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "app.zeens.library",
+          "collection": [
+            "app.zeens.media",
+            "app.zeens.draft"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "app.zeens.scheduled",
+          "collection": [
+            "app.zeens.scheduledPost"
+          ]
+        },
+        {
+          "type": "permission",
+          "action": [
+            "read",
+            "create",
+            "update",
+            "delete"
+          ],
+          "manage": [
+            "create",
+            "update"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "app.zeens.chat",
+          "collection": [
+            "app.zeens.directMessage"
+          ]
+        }
+      ]
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -112,8 +112,16 @@
             "playstation",
             "nintendo",
             "meta",
+            "appleAppStore",
+            "googlePlay",
             "other"
           ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 640,
+          "description": "The linked page's own name, such as an app's store listing title.",
+          "maxGraphemes": 64
         }
       }
     },

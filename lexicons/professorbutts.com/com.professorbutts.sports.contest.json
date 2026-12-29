@@ -59,7 +59,9 @@
               "baseball",
               "hockey",
               "soccer",
-              "rugby"
+              "rugby",
+              "volleyball",
+              "cricket"
             ]
           },
           "format": {
@@ -205,13 +207,18 @@
         "round": {
           "type": "string",
           "maxLength": 32,
+          "description": "Named as on the game record. A play-in game, such as the First Four, is not a slot: a bracket of 64 teams has 63. For 'third-place' the sides give team and not fromSlot, which stands for a winner.",
           "knownValues": [
             "bowl",
             "first-round",
             "second-round",
             "quarterfinal",
             "semifinal",
-            "final"
+            "final",
+            "round-of-64",
+            "round-of-32",
+            "round-of-16",
+            "third-place"
           ]
         },
         "sides": {
@@ -231,7 +238,7 @@
         "startsAt": {
           "type": "string",
           "format": "datetime",
-          "description": "Kickoff, copied from the game for locking."
+          "description": "Kickoff, copied from the game for locking. Left out while the game's day isn't set. When only the time isn't set it is the last minute of that day, and picks lock earlier: when the game begins."
         }
       },
       "description": "One game or one bracket spot."

@@ -1,0 +1,16 @@
+{
+  "id": "app.zeens.scheduled",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "Scheduled posts",
+      "collections": [
+        "app.zeens.scheduledPost"
+      ],
+      "description": "A member's posts waiting to be published. Apart from app.zeens.library because reads cover a whole space: what publishes the posts while the member is away can read these and nothing else. The member is its authority, its key is self and its policy is com.atproto.personalspace.policy."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

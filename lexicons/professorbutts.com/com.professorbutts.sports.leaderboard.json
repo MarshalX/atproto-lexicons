@@ -31,7 +31,9 @@
             "maxLength": 64,
             "knownValues": [
               "golf",
-              "motorsport"
+              "motorsport",
+              "biathlon",
+              "snooker"
             ]
           },
           "venue": {
@@ -57,13 +59,16 @@
           },
           "status": {
             "type": "string",
+            "description": "As on the game record.",
             "knownValues": [
               "scheduled",
               "live",
               "suspended",
               "final",
               "postponed",
-              "canceled"
+              "canceled",
+              "delayed",
+              "interval"
             ]
           },
           "sources": {
@@ -136,7 +141,7 @@
           "statusReason": {
             "type": "string",
             "maxLength": 1280,
-            "description": "Why it was postponed, canceled or cut short.",
+            "description": "Why it was postponed, canceled or cut short. Also why it is delayed or suspended, e.g. 'Rain'.",
             "maxGraphemes": 128
           }
         }

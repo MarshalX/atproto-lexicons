@@ -1,0 +1,17 @@
+{
+  "id": "app.zeens.library",
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "type": "space",
+      "title": "Drafts and media",
+      "collections": [
+        "app.zeens.media",
+        "app.zeens.draft"
+      ],
+      "description": "A member's unpublished work on Zeens: the photos in their media library and the drafts they are still writing. The member is its authority, its key is self and its policy is com.atproto.personalspace.policy, so only they, and apps they authorize, can read it. Access control, not encryption: whoever runs the member's PDS can read it too."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
