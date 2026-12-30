@@ -1,6 +1,6 @@
 # Supported services
 
-3010 of 3039 lexicons are packaged. Another 17 ship with the SDK itself.
+3007 of 3036 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -20,7 +20,7 @@
 | `atmo.rsvp` | Full | 31 of 31 | 0 | 14 | 14 |  |  |
 | `atmosynth.at` | Full | 16 of 16 | 13 | 0 | 0 |  |  |
 | `atmowx.net` | Full | 5 of 5 | 2 | 2 | 0 |  |  |
-| `atni.me` | Full | 4 of 4 | 3 | 0 | 0 |  |  |
+| `atni.me` | Full | 0 of 0 | 0 | 0 | 0 |  |  |
 | `atpcraft.at` | Partial | 5 of 5 | 4 | 0 | 0 |  | 1 |
 | `atpota.to` | Full | 8 of 8 | 7 | 0 | 0 |  |  |
 | `atstore.fyi` | Full | 14 of 14 | 6 | 5 | 0 |  |  |
@@ -109,7 +109,7 @@
 | `xptracker.app` | Full | 2 of 2 | 1 | 0 | 0 |  |  |
 | `zeens.app` | Full | 81 of 81 | 27 | 46 | 0 |  |  |
 | `zelk.space` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
-| `zzstoatzz.io` | Full | 9 of 9 | 8 | 1 | 0 |  |  |
+| `zzstoatzz.io` | Full | 10 of 10 | 9 | 1 | 0 |  |  |
 
 "Skipped" counts lexicons that could not be parsed plus methods without a usable body.
 "Untyped refs in" counts lexicons where at least one reference could not be resolved.

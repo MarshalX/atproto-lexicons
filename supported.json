@@ -165,11 +165,11 @@
     {
       "domain": "atni.me",
       "status": "full",
-      "lexicons": 4,
-      "generated": 4,
+      "lexicons": 0,
+      "generated": 0,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 3,
+        "record": 0,
         "query": 0,
         "procedure": 0,
         "subscription": 0
@@ -1708,11 +1708,11 @@
     {
       "domain": "zzstoatzz.io",
       "status": "full",
-      "lexicons": 9,
-      "generated": 9,
+      "lexicons": 10,
+      "generated": 10,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 8,
+        "record": 9,
         "query": 1,
         "procedure": 0,
         "subscription": 0

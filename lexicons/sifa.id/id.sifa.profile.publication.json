@@ -102,7 +102,7 @@
               "ref": "#author",
               "type": "ref"
             },
-            "maxLength": 10000,
+            "maxLength": 6000,
             "description": "Co-authors. The record owner is always an implicit author.",
             "x-skos:note": "bibo:authorList is an ordered rdf:List and preserves author order, which schema:author does not guarantee.",
             "x-skos:exactMatch": [
