@@ -141,6 +141,20 @@
           ]
         },
         {
+          "type": "permission",
+          "action": [
+            "create",
+            "update",
+            "delete"
+          ],
+          "resource": "space",
+          "authority": "*",
+          "spaceType": "fm.plyr.next.jam",
+          "collection": [
+            "*"
+          ]
+        },
+        {
           "skey": "self",
           "type": "permission",
           "action": [

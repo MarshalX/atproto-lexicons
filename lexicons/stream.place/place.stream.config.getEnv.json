@@ -12,10 +12,6 @@
             "gamesEnabled": {
               "type": "boolean",
               "description": "Whether the games API is configured and available"
-            },
-            "playbackWorkerUrl": {
-              "type": "string",
-              "description": "URL of the Cloudflare playback router worker"
             }
           }
         },

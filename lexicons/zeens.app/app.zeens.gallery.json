@@ -69,6 +69,11 @@
             "type": "string",
             "format": "datetime"
           },
+          "coverImage": {
+            "ref": "app.bsky.embed.gallery#image",
+            "type": "ref",
+            "description": "A Zine's cover as a small picture, its title and words painted in, for the feeds and grids that list it. Painted again at each save. Absent on a plain gallery and on Zines from before it."
+          },
           "app.zeens.v": {
             "type": "integer",
             "description": "Zeens marker so the firehose and lua filters can identify our records."
