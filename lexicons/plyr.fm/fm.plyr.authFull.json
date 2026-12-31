@@ -155,6 +155,21 @@
           ]
         },
         {
+          "type": "permission",
+          "action": [
+            "delete"
+          ],
+          "manage": [
+            "delete"
+          ],
+          "resource": "space",
+          "authority": "self",
+          "spaceType": "fm.plyr.next.jam",
+          "collection": [
+            "fm.plyr.next.jamState"
+          ]
+        },
+        {
           "skey": "self",
           "type": "permission",
           "action": [

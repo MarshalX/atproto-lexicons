@@ -148,7 +148,7 @@
         "method": {
           "type": "string",
           "maxLength": 64,
-          "description": "How it was decided, in the sport's own vocabulary, lowercase: 'runs', 'wickets', 'innings-and-runs', 'dls', 'super-over', 'oshidashi', 'fusen', 'checkmate', 'resignation', 'agreement', 'ko', 'penalties', 'forfeit'. 'tie' goes with outcome 'draw', only in a sport where a tie and a draw are different results (cricket: scores finished level). Tennis: 'retired', 'walkover' or 'default' (disqualified); the match is 'final'."
+          "description": "How it was decided, in the sport's own vocabulary, lowercase: 'runs', 'wickets', 'innings-and-runs', 'dls', 'super-over', 'oshidashi', 'fusen', 'checkmate', 'resignation', 'agreement', 'ko', 'penalties', 'forfeit'. 'tie' goes with outcome 'draw', only in a sport where a tie and a draw are different results (cricket: scores finished level). Tennis: 'retired', 'walkover' or 'default' (disqualified); the match is 'final'. When the regular games of a chess match end level, method names what decided the match in the end: 'sudden-death' for a single last game (Armageddon too, also when it had to be repeated), 'extra-time' for a set of further games at any speed, 'drawing-lots' for a lot. When nobody won, it names the last games played for it, and is left out when there were none."
         },
         "outcome": {
           "type": "string",
@@ -266,7 +266,8 @@
           "type": "array",
           "items": {
             "refs": [
-              "com.professorbutts.sports.biathlon#result"
+              "com.professorbutts.sports.biathlon#result",
+              "com.professorbutts.sports.chess#standing"
             ],
             "type": "union",
             "description": "Sport-specific detail. Open: viewers skip types they don't know."
@@ -579,7 +580,7 @@
         "score": {
           "type": "integer",
           "minimum": 0,
-          "description": "0 before the start. In volleyball and tennis the sets won, counted from the sets themselves; the games of each tennis set are in scoreDisplay, e.g. '6 7 6 6'."
+          "description": "0 before the start. In volleyball and tennis the sets won, counted from the sets themselves; the games of each tennis set are in scoreDisplay, e.g. '6 7 6 6'. In a chess match the points rounded down, e.g. 2 with '2½' in scoreDisplay."
         },
         "record": {
           "type": "string",
@@ -1466,7 +1467,8 @@
         "progress": {
           "refs": [
             "com.professorbutts.sports.defs#golfProgress",
-            "com.professorbutts.sports.defs#raceProgress"
+            "com.professorbutts.sports.defs#raceProgress",
+            "com.professorbutts.sports.chess#progress"
           ],
           "type": "union",
           "description": "Where a leaderboard event stands. Open."

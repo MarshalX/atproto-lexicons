@@ -1202,6 +1202,15 @@
           "minLength": 1,
           "maxGraphemes": 64
         },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "ref": "at.atmosynth.defs#lineage",
+            "type": "ref"
+          },
+          "maxLength": 16,
+          "description": "The records this sample's sound came from, how, and their creators: a sample record, or a patch it was taken out of. A list, because one resampled bar may hold several people's samples, so any number of them may be a `fork`. It lives on the fill for the reason the name does: it goes with the sample, wherever the patch or the block is imported, forked or renamed, and is gone when the slot is filled anew. An entry whose record this patch's readers cannot open, such as one in its creator's own sketchbook, is a credit: the parent's creator and the relation, with no `uri`, `cid` or `within`. It is the creator's statement, like the rest of their record. Optional permanently: a fill that says nothing credits nobody, which is what every record written before samples could be credited says."
+        },
         "ownerDid": {
           "type": "string",
           "format": "did"

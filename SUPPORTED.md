@@ -1,6 +1,6 @@
 # Supported services
 
-3007 of 3036 lexicons are packaged. Another 17 ship with the SDK itself.
+2998 of 3027 lexicons are packaged. Another 17 ship with the SDK itself.
 
 | Status | Services | Meaning |
 |---|---|---|
@@ -107,7 +107,7 @@
 | `wisp.place` | Partial | 40 of 42 | 5 | 11 | 21 | 2 |  |
 | `witchsky.app` | Full | 6 of 6 | 4 | 0 | 0 |  |  |
 | `xptracker.app` | Full | 2 of 2 | 1 | 0 | 0 |  |  |
-| `zeens.app` | Full | 81 of 81 | 27 | 46 | 0 |  |  |
+| `zeens.app` | Full | 72 of 72 | 27 | 38 | 0 |  |  |
 | `zelk.space` | Full | 8 of 8 | 8 | 0 | 0 |  |  |
 | `zzstoatzz.io` | Full | 10 of 10 | 9 | 1 | 0 |  |  |
 

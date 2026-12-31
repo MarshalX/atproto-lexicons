@@ -294,7 +294,7 @@
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.ecrop.crop": {
-        "cid": "bafyreiaqovnrqidb4h2s2iini4lp3h3x5bv3c6tfgjcrpb6jvbgexeb2ea",
+        "cid": "bafyreidcu2dwi7w5mc6zjax3qpzmuk6wcn7i2kb5gnqqqqyu6jx5tsvfia",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.ecrop.defs": {
@@ -322,11 +322,11 @@
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.ecrop.inboundDeliveryByGrower": {
-        "cid": "bafyreiczupm2fgkzyvvw6vp7caxwoydbqktwmjvpdcczrzxvwakphqulsq",
+        "cid": "bafyreiayocxnn5txh3mq4fwb236asyylhoxq2ozzynlhzeqbfdaym4z26q",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.ecrop.inboundDeliveryBySupplier": {
-        "cid": "bafyreigvxolneonxsx7rmohhkf3fxa7bxpsxotnjhp6tsml422rv2fz5li",
+        "cid": "bafyreigladlnhbsrw3wqupc7bhcdgsemi5iuyxlpcldf3zuzkmfob3erga",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.ecrop.plot": {
@@ -346,7 +346,7 @@
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       },
       "nl.agroconnect.ecrop.task": {
-        "cid": "bafyreiheurpke42hocce62clgxan3gwsw6swqrgnnvghlto5yr3ykrojtu",
+        "cid": "bafyreihwgqgjti477l6mqxg3hmdocdqg7ah77dkpycgjywxrbjrwajtfvy",
         "did": "did:plc:nx3sjjz4dgur3lroujerlh3r"
       }
     },
@@ -704,7 +704,7 @@
         "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
       },
       "at.atmosynth.defs": {
-        "cid": "bafyreihks5g7zbyorhxoyoz2nwgga4eespopfwnnylzetebvyr53km4v24",
+        "cid": "bafyreihr4dxawves5aq3xip72updj7fuuexjr3ozfscutxui4sj3uoxwyy",
         "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
       },
       "at.atmosynth.like": {
@@ -724,7 +724,7 @@
         "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
       },
       "at.atmosynth.patch": {
-        "cid": "bafyreidtb2bxt2uh4c32lq5q6zkfr3d342lmb5pzdy7m57jppekptj3ebu",
+        "cid": "bafyreiein3w4mhwyyrxg7uwxxaglhbwmybad3o4elqlkgo7mfqpa3a3kmy",
         "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
       },
       "at.atmosynth.patchPresentation": {
@@ -732,7 +732,7 @@
         "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
       },
       "at.atmosynth.performance": {
-        "cid": "bafyreifb7ewbbxv5y3z3xjatyvxa7owexezqrgxbeue4zodi2be5ww6cpu",
+        "cid": "bafyreih3me5wa5q3kzktkjuktbdm2lywmrmfc5et7jbzhjgh7batefw3yy",
         "did": "did:plc:fzjkahpwapmoqxybwdjb6ysf"
       },
       "at.atmosynth.sample": {
@@ -4055,7 +4055,7 @@
         "did": "did:plc:66dyrt2bmghwlmdteyizs5l3"
       },
       "social.dracome.library.collection.item": {
-        "cid": "bafyreia6e7642etoxw7a6zpeevs6epyibenurl7r6kblqp65nbqjqr3od4",
+        "cid": "bafyreihjgdrh4k2ijcvgetvgygwhjkfbhpsun2ub2acclmnzka5uteoi64",
         "did": "did:plc:66dyrt2bmghwlmdteyizs5l3"
       },
       "social.dracome.library.defs": {
@@ -4075,7 +4075,7 @@
         "did": "did:plc:66dyrt2bmghwlmdteyizs5l3"
       },
       "social.dracome.library.state": {
-        "cid": "bafyreidk3eqsvs25hedvu3qtxuiwlqbtu53g64ehsjy2khvxvyv7gsuw44",
+        "cid": "bafyreifxpo4mjqgatlzrjva24tmnxddhacz7bgtseuv76j3rh6yrkeytjy",
         "did": "did:plc:66dyrt2bmghwlmdteyizs5l3"
       },
       "social.dracome.permissions": {
@@ -4083,7 +4083,7 @@
         "did": "did:plc:66dyrt2bmghwlmdteyizs5l3"
       },
       "social.dracome.work.defs": {
-        "cid": "bafyreidrtuk2af6bttbejx2nkeh5hhthvwinyvoa5oeojf6uss5d2tk6sa",
+        "cid": "bafyreidj2uovtpqildg5yeghrfuziwhxi3seymvrginamvd4rxsppgtxzq",
         "did": "did:plc:66dyrt2bmghwlmdteyizs5l3"
       }
     },
@@ -7582,7 +7582,7 @@
     },
     "plyr.fm": {
       "fm.plyr.authFull": {
-        "cid": "bafyreiax6vz2mtfauz2hfsn3ftdtbmeqv2h6bkgcqbrd7745mgvui4u6cu",
+        "cid": "bafyreiadzgcxx7rldjcfwxr6btrsuhaftay4v4w6iusan7xrlkuewtv3ji",
         "did": "did:plc:vs3hnzq2daqbszxlysywzy54"
       },
       "fm.plyr.authFullApp": {
@@ -7688,7 +7688,7 @@
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.chess": {
-        "cid": "bafyreicwu2gnidmvfzehrsq2twhz6xiqalnc2kacpoctsnrurjt5v5muuq",
+        "cid": "bafyreicwcgtflpjhdklnkhkjflqfdmqdwr6g63lfbs42tkdonfrixwsqda",
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.combat": {
@@ -7708,7 +7708,7 @@
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.defs": {
-        "cid": "bafyreiacpk4vh7d2ldeocqvwj5otkjqehe2h3y5nw7pdjfeosr7yfrbwv4",
+        "cid": "bafyreih3vjphbho7r6txka6itd5zt3pmyvpg6o4rb4tqbzbec42u64r2cu",
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.event": {
@@ -7724,7 +7724,7 @@
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.game": {
-        "cid": "bafyreifnmh5ufrh5zuigrnyh2fsuwmtj2becuxvnk2wf2qsfj5yb2mke6y",
+        "cid": "bafyreifaw2oe27ufn6xbrfhtzheneawfwywgp2gzsytpepyfw7lpgideye",
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.identityClaim": {
@@ -7732,7 +7732,7 @@
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.leaderboard": {
-        "cid": "bafyreia7kugjofyjizxq7xokypc4rsmtfi7loukoxqyn6d3egr22vxk44u",
+        "cid": "bafyreia567uyu7qgsxcw66hs2mh33anp45nrq6umahyga4xjex23fyxe5e",
         "did": "did:plc:x6njyeyi47bqs2kueuv3mrg5"
       },
       "com.professorbutts.sports.league": {
@@ -11959,10 +11959,6 @@
         "cid": "bafyreicbxmdrfxfqdgmoukh24z4mrvikkiv3zs6zzxc42aqw5p42hovvjm",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
-      "app.zeens.authTest": {
-        "cid": "bafyreiazuenlkcmtkvip4biruyx6phpa4emqciet2rddzi2u53parwsoje",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
       "app.zeens.c2pa": {
         "cid": "bafyreieq54ujzxrmpge5t7tdp5clhus5ziubldrgt6djfjbey3cbmoxc4i",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
@@ -12028,7 +12024,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.gallery": {
-        "cid": "bafyreicnawlac6d7tjk76kxqt5q3vy5xqant5fhwm4pyv7vtmjrcwlyiyq",
+        "cid": "bafyreihhhscsmbf66jjymrtszbhjmov5ujggj6nlqx3ygqhani7nyspxcm",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getActiveAuthors": {
@@ -12037,14 +12033,6 @@
       },
       "app.zeens.getAuthorStats": {
         "cid": "bafyreiboanxfi5nymulcvyeganh5442qk5ec6p4a64f2sedqmvx3wyajfm",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
-      "app.zeens.getChatGate": {
-        "cid": "bafyreidr7wzsskqxjlbsygfwf7bmnojr67sqvytfohnraxl6cgjo3u45vy",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
-      "app.zeens.getChatUnreadCount": {
-        "cid": "bafyreihooem7czyb5qewzryjcwpd6wuwdjrwhemswzl3pbocligzzuvyma",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getCollection": {
@@ -12072,19 +12060,11 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getCommunityActivity": {
-        "cid": "bafyreietushe5ka4npnypaknsdbs7p4xzchpohyxbcgquvfvwqwnogoqty",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
-      "app.zeens.getCommunitySubmissions": {
-        "cid": "bafyreih7frbcwrzqvnno3pr7tbvddmo2yqjvmfyiccl6z727drad64ovla",
+        "cid": "bafyreif5y6f5fz4s7lo47kk5m3qrklmbj5igkaesi2a5w7olqn2rfntrsy",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getContentFacets": {
         "cid": "bafyreifxwvnb6cxkctub7mszaeqjgdabm5mysvo2clogtcqgmwc4utjs3m",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
-      "app.zeens.getConvos": {
-        "cid": "bafyreieaffys3ml6idqkvodfcvu7ohukszjmr2ndotjk2x47skkzcotqky",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.getEngagement": {
@@ -12151,10 +12131,6 @@
         "cid": "bafyreiep7ik657ural27lbsfhi6aqbssrystnfbbuxvkcm7ovcgd6azffq",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
-      "app.zeens.getMessages": {
-        "cid": "bafyreiay6azzgqnfj2ce77whdgsqzjwmywx2pepldnjprnhib5nsfgb73e",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
       "app.zeens.getNearbyPhotos": {
         "cid": "bafyreidppjotuew6zgnqjffi6u6bizpnw67hozqwcea7pm45jqcee2kb64",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
@@ -12191,12 +12167,8 @@
         "cid": "bafyreictfhbr5dix54tdovonj4kirtmtnft6pq7htr4iieniv7v7to3p3a",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
-      "app.zeens.getZeensFeed": {
-        "cid": "bafyreifohtqbilvhmr2ftmyq2ykfxuxlgf6vmjssurgcngovwlejs2hjpq",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
       "app.zeens.group": {
-        "cid": "bafyreiaj4tvpf367wzx2xiobgdnsk56ur4nuz7nyt2nmazv7ffp2w5sqay",
+        "cid": "bafyreiaolzmccov2triilgsoe3bbfih4u2hnvo3urfzfsbyjdxolaefrti",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.groupMembership": {
@@ -12211,20 +12183,12 @@
         "cid": "bafyreigtxkxrdleq5y5qhybraemmr5bbxfki6kgnmlw2oji34sx7kftk64",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
-      "app.zeens.hideConvo": {
-        "cid": "bafyreifcatpj4kmxsvshtlh3f5rnjrh3aj4ybolbdimimcvu5oopwt4bqa",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
       "app.zeens.library": {
         "cid": "bafyreib3xmjlhrypdpok7jgev5ekwpypq6xlgxsrnjjpk3y6akbwu6hkvy",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
-      "app.zeens.markConvoSeen": {
-        "cid": "bafyreieydhvkvfbxdqse3ocdkwtx7wb53tblfv45nncgl4t4jzpq4bbrjy",
-        "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
-      },
       "app.zeens.media": {
-        "cid": "bafyreifdwxiplc2afncabmz4mv5olfortuvopo5pm3ucvuu6gp4boqwtlu",
+        "cid": "bafyreiercg5vg2wqcns4izsnw6lnhtu2yz3gxajf7lqobdkbnuefwmq4vu",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.message": {
@@ -12244,7 +12208,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.portfolio": {
-        "cid": "bafyreicwbnf2hsxisdtgp6errrqmdteiuirnow5lwnqmmfolqtkzlb2sce",
+        "cid": "bafyreibvy3ljjoose6udbnpzsueewimcknkk5u5snqrcmlfsadouey2vn4",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.post": {
@@ -12256,7 +12220,7 @@
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.profile": {
-        "cid": "bafyreihowgvirq66onpg7kyjdmgnzov3srqdwuhcy2fsrkoaa7awrskyaa",
+        "cid": "bafyreicslhbdn6apcd3zzxslrl3436ccq4zsozu6fgzpsuqgdtffludd6u",
         "did": "did:plc:pwpuqwge6g7xrjmfbw73uycw"
       },
       "app.zeens.rsvp": {
@@ -12365,12 +12329,12 @@
     "4000.radio": "2026-12-03",
     "adsb.at": "2026-11-13",
     "aesthetic.computer": "2026-12-03",
-    "agroconnect.nl": "2026-12-19",
+    "agroconnect.nl": "2026-12-31",
     "anisota.net": "2026-12-18",
     "astro-colibri.science": "2026-11-13",
     "atcr.io": "2026-12-27",
     "atmo.rsvp": "2026-11-13",
-    "atmosynth.at": "2026-12-19",
+    "atmosynth.at": "2026-12-31",
     "atmowx.net": "2026-11-13",
     "atni.me": "2026-12-30",
     "atpcraft.at": "2026-11-13",
@@ -12392,7 +12356,7 @@
     "dailygame.space": "2026-12-27",
     "delve.town": "2026-12-24",
     "destinationcharged.com": "2026-11-13",
-    "dracome.social": "2026-12-15",
+    "dracome.social": "2026-12-31",
     "fedproxy.com": "2026-11-13",
     "fisl.dev": "2026-11-13",
     "flashes.blue": "2026-11-13",
@@ -12422,10 +12386,10 @@
     "opnshelf.xyz": "2026-11-13",
     "pckt.blog": "2026-11-13",
     "pinkleap.social": "2026-11-13",
-    "plyr.fm": "2026-12-30",
+    "plyr.fm": "2026-12-31",
     "podping.at": "2026-11-13",
     "postgame.at": "2026-11-29",
-    "professorbutts.com": "2026-12-30",
+    "professorbutts.com": "2026-12-31",
     "publicdomainrelay.com": "2026-11-13",
     "pythonplayer123.dev": "2026-11-13",
     "rcape.org": "2026-11-13",
@@ -12459,7 +12423,7 @@
     "wisp.place": "2026-12-26",
     "witchsky.app": "2026-11-13",
     "xptracker.app": "2026-11-13",
-    "zeens.app": "2026-12-30",
+    "zeens.app": "2026-12-31",
     "zelk.space": "2026-11-13",
     "zzstoatzz.io": "2026-12-30"
   }

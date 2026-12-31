@@ -20,6 +20,10 @@
           "ref": "#player",
           "type": "ref"
         },
+        "extra": {
+          "type": "boolean",
+          "description": "In #match: true for a game played because the regular games ended level: a tie-break, sudden death or Armageddon. Its points are not in the score of the match. Left out for a regular game."
+        },
         "moves": {
           "type": "string",
           "maxLength": 20000,
@@ -44,6 +48,16 @@
             "away"
           ]
         },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "In #match: which game of the match this is, counted on through the extra ones, e.g. 5 for the sudden-death game after four. The record's period names the same game: {number: 5, label: 'Sudden death'}."
+        },
+        "result": {
+          "ref": "com.professorbutts.sports.defs#result",
+          "type": "ref",
+          "description": "In #match: how this game ended, once it is over. outcome names the home or away side of the match, whatever color they had; method as in CFU's chess profile, e.g. 'checkmate', 'resignation', 'time-forfeit', 'stalemate', 'agreement', 'repetition', 'fifty-move', 'insufficient-material', or 'forfeit' for a game lost by not appearing, which counts in the score; left out when the source doesn't say. A single game has its result on the record."
+        },
         "opening": {
           "type": "string",
           "maxLength": 256
@@ -55,6 +69,15 @@
           "knownValues": [
             "standard",
             "chess960"
+          ]
+        },
+        "drawOdds": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "The color that wins the match when this game is drawn, as in Armageddon. The game itself is still a draw in its result. When one such game is the whole match, that is a #match with this one game, without extra and with regularGames 1: drawn, the score is 0 to 0 with '½' on both sides, and the record's winner and result.outcome name the side with the draw odds, method 'sudden-death'.",
+          "knownValues": [
+            "white",
+            "black"
           ]
         },
         "finalFen": {
@@ -76,6 +99,7 @@
         "timeClass": {
           "type": "string",
           "maxLength": 32,
+          "description": "'armageddon' for every game with drawOdds, whatever its speed is called.",
           "knownValues": [
             "classical",
             "rapid",
@@ -89,9 +113,65 @@
           "type": "string",
           "maxLength": 64,
           "description": "As the source writes it, e.g. '15+10' or '40/7200:3600'."
+        },
+        "blackTimeControl": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The same for Black."
+        },
+        "whiteTimeControl": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Only when the two sides start with different times, as in most Armageddon games: White's, in seconds as in PGN, e.g. '240+2'. timeControl is then left out, and the match's does not apply. A time that is not known is left out."
         }
       },
-      "description": "One chess game, for com.professorbutts.sports.game stats. A win is score 1 to 0; a draw is 0 to 0 with result outcome 'draw' and scoreDisplay '½' on both sides."
+      "description": "One chess game, for com.professorbutts.sports.game stats. A win is score 1 to 0; a draw is 0 to 0 with result outcome 'draw' and scoreDisplay '½' on both sides. Several games between the same two players that decide one winner are one record with #match, and this describes one of them there: colors and result are seen from the sides of the match."
+    },
+    "match": {
+      "type": "object",
+      "properties": {
+        "away": {
+          "ref": "#player",
+          "type": "ref"
+        },
+        "home": {
+          "ref": "#player",
+          "type": "ref"
+        },
+        "games": {
+          "type": "array",
+          "items": {
+            "ref": "#game",
+            "type": "ref"
+          },
+          "maxLength": 512,
+          "description": "The games played so far and the one being played, in order. A game without a result is not over. Games that were planned and not needed are left out, and so are those after a match was given up; a game lost by forfeit is listed. What is the same for every game (players, speed) stands on the match. A game's own timeControl is in seconds here too. In a long match the moves go in the playLog, not in the games here."
+        },
+        "timeClass": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Speed of the regular games. A game with another speed says so itself; a game with drawOdds never has the speed or the time control of the match.",
+          "knownValues": [
+            "classical",
+            "rapid",
+            "blitz",
+            "bullet",
+            "armageddon",
+            "correspondence"
+          ]
+        },
+        "timeControl": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Of the regular games, in seconds as in PGN: '180+2' is 3 minutes and 2 seconds added a move. Convert it when the source writes minutes ('3+2')."
+        },
+        "regularGames": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many games are planned before any tie-break, e.g. 4. The match ends sooner once it is decided. Left out when not known. Use this and not bestOf, which would count the extra games too."
+        }
+      },
+      "description": "A match of several games, for com.professorbutts.sports.game stats: one record for the whole match. home is the side with white in the first game, if that is known when the record is first written. The sides are never swapped afterwards: who has white stands in each game's white. On the record, score is the points rounded down and scoreDisplay the points with their half, always with the sign ½ whatever the source writes: 2 and '2½' to 1 and '1½', '½' alone for half a point, never '2.5' or '0½'. When the regular games end level the score stays level, and winner and result.outcome name the side that won the match that way. When the regular games of a chess match end level, method names what decided the match in the end: 'sudden-death' for a single last game (Armageddon too, also when it had to be repeated), 'extra-time' for a set of further games at any speed, 'drawing-lots' for a lot. When nobody won, it names the last games played for it, and is left out when there were none. A match can also end level with no winner, e.g. when the champion keeps the title or it is shared: outcome is then 'draw'. A match that is given up is final, with the score as it officially stands (0 to 0 when nothing was played); the other side has winner and outcome, by 'resignation' when a player gave the match up and by 'forfeit' when a player did not appear. A match stopped without a winner has outcome 'no-result' and the reason in statusReason. A game that was broken off and never finished has result outcome 'no-result'. The moves go in a com.professorbutts.sports.playLog record, with the game as period."
     },
     "player": {
       "type": "object",
@@ -112,6 +192,86 @@
         }
       },
       "description": "What the game adds about one player."
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The round being played, or the last one played."
+        },
+        "totalRounds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Planned rounds."
+        }
+      },
+      "description": "Where a Swiss or round-robin tournament stands, for com.professorbutts.sports.leaderboard progress."
+    },
+    "standing": {
+      "type": "object",
+      "properties": {
+        "wins": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Games won, those by forfeit too. A bye is no win: its points are only in the score."
+        },
+        "draws": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Games drawn. A half-point bye is no draw: its points are only in the score."
+        },
+        "losses": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Games lost, those by forfeit too."
+        },
+        "played": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Games really played. A bye is not in it, and neither is a game won or lost by forfeit."
+        },
+        "player": {
+          "ref": "#player",
+          "type": "ref"
+        },
+        "tiebreaks": {
+          "type": "array",
+          "items": {
+            "ref": "#tiebreak",
+            "type": "ref"
+          },
+          "maxLength": 8,
+          "description": "What decides between players with the same points, in the order it is applied."
+        },
+        "performance": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Performance rating so far."
+        }
+      },
+      "description": "One player's line in a chess table, for the stats of an entrant on a com.professorbutts.sports.leaderboard: a Swiss or a round-robin tournament. The points go in the entrant's score, always with the sign ½ whatever the source writes: '8½', '½' alone for half a point, never '8.5' or '0½'; a whole number stands alone: '8'. Its points field is a whole number and is left out."
+    },
+    "tiebreak": {
+      "type": "object",
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "As the tournament calls it, e.g. 'Buchholz Cut 1', 'Sonneborn-Berger', 'Direct encounter'."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "As text and as the tournament prints it, e.g. '87.5'."
+        }
+      },
+      "description": "One tie-break figure of a table."
     },
     "situation": {
       "type": "object",
@@ -160,5 +320,5 @@
   },
   "$type": "com.atproto.lexicon.schema",
   "lexicon": 1,
-  "description": "Chess detail for game records."
+  "description": "Chess detail for game records. Matches and tables too."
 }

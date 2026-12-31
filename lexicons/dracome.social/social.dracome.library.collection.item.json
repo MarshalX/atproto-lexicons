@@ -22,7 +22,7 @@
           "position": {
             "type": "integer",
             "minimum": 0,
-            "description": "Sparse integer ordering within one custom collection. Gaps are allowed so reorder writes can stay bounded."
+            "description": "Sort key within one custom collection, lowest first. Only the order of the values matters: they are not list indexes, can be large and can have gaps, so that reordering rewrites few records."
           },
           "collection": {
             "ref": "#collectionRef",
