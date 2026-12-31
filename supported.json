@@ -1676,12 +1676,12 @@
     {
       "domain": "zeens.app",
       "status": "full",
-      "lexicons": 81,
-      "generated": 81,
+      "lexicons": 72,
+      "generated": 72,
       "provided_by_sdk": 0,
       "kinds": {
         "record": 27,
-        "query": 46,
+        "query": 38,
         "procedure": 0,
         "subscription": 0
       },

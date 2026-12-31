@@ -116,7 +116,8 @@
                 "com.professorbutts.sports.defs#soccerBoxScore",
                 "com.professorbutts.sports.cricket#scorecard",
                 "com.professorbutts.sports.combat#bout",
-                "com.professorbutts.sports.chess#game"
+                "com.professorbutts.sports.chess#game",
+                "com.professorbutts.sports.chess#match"
               ],
               "type": "union",
               "description": "Optional extra detail. Viewers keep the card one fixed size unless they draw stats."
@@ -142,11 +143,12 @@
           "gender": {
             "type": "string",
             "maxLength": 16,
-            "description": "Who plays in this game: 'men', 'women', or 'mixed' only when men and women play together on one side, as in mixed doubles. Never copy 'mixed' from the league's record: there it can mean that the league has both men's and women's games, and each game then says which it is. Left out when none of them fits. Set it whenever it is known, above all in such a league. Names don't tell a men's game from a women's: without this, here or on the league record, another app can't match the game by its league key and names.",
+            "description": "Who plays in this game: 'men', 'women', or 'mixed' only when men and women play together on one side, as in mixed doubles. Never copy 'mixed' from the league's record: there it can mean that the league has both men's and women's games, and each game then says which it is. Left out when none of them fits. Set it whenever it is known, above all in such a league. Names don't tell a men's game from a women's: without this, here or on the league record, another app can't match the game by its league key and names. 'open': no restriction, as in the open section of a chess tournament.",
             "knownValues": [
               "men",
               "women",
-              "mixed"
+              "mixed",
+              "open"
             ]
           },
           "league": {

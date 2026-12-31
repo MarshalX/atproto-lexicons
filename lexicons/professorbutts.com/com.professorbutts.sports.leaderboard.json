@@ -33,7 +33,8 @@
               "golf",
               "motorsport",
               "biathlon",
-              "snooker"
+              "snooker",
+              "chess"
             ]
           },
           "venue": {
@@ -88,7 +89,8 @@
           "progress": {
             "refs": [
               "com.professorbutts.sports.defs#golfProgress",
-              "com.professorbutts.sports.defs#raceProgress"
+              "com.professorbutts.sports.defs#raceProgress",
+              "com.professorbutts.sports.chess#progress"
             ],
             "type": "union",
             "description": "Where a leaderboard event stands. Open."

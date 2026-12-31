@@ -25,6 +25,11 @@
             "ref": "nl.agroconnect.ecrop.defs#productDetails",
             "type": "ref"
           },
+          "productionLocation": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.productionLocation record of the grower at which the product is delivered. Set this, location (a copy of the production location's details), or both: a writer that cannot read the farm's records, such as a supplier, writes location.",
+            "format": "at-uri",
+            "type": "string"
+          },
           "quantity": {
             "description": "Quantity of the product delivered to the grower.",
             "ref": "nl.agroconnect.ecrop.defs#measureType",
@@ -46,7 +51,6 @@
           "dateOfDelivery",
           "quantity",
           "product",
-          "location",
           "supplier",
           "grower"
         ],

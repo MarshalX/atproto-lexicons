@@ -23,11 +23,6 @@
             "maximum": 100,
             "minimum": 1
           },
-          "owner": {
-            "type": "string",
-            "format": "did",
-            "description": "Legacy: the community account alone, with standing in the output. Removed once every caller sends `owners`."
-          },
           "owners": {
             "type": "string",
             "description": "Comma-separated DIDs, up to 100: the owners of the community collections."

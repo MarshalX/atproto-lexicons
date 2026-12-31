@@ -27,6 +27,13 @@
             "type": "ref",
             "description": "Optional plain-text heading + paragraph shown ABOVE the home page's existing content (the collection card grid, or homeCollection's photos when one is set). Absent means the home page renders exactly as it did before this field existed, so no portfolio changes without its owner acting."
           },
+          "icon": {
+            "type": "blob",
+            "accept": [
+              "image/*"
+            ],
+            "description": "The site's icon (favicon). Absent = the owner's profile avatar."
+          },
           "menu": {
             "ref": "#menuSettings",
             "type": "ref",

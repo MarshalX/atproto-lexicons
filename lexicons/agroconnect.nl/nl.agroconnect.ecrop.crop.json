@@ -54,9 +54,10 @@
             "type": "array"
           },
           "plots": {
+            "description": "AT-URIs of the nl.agroconnect.ecrop.plot records this crop is grown on. Replaces the OpenAPI copies of the plots, which identify them by their server assigned id.",
             "items": {
-              "ref": "nl.agroconnect.ecrop.defs#plot",
-              "type": "ref"
+              "format": "at-uri",
+              "type": "string"
             },
             "type": "array"
           },

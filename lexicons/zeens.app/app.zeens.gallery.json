@@ -99,7 +99,7 @@
         },
         "ratio": {
           "type": "string",
-          "description": "Reshape the photo's frame (width:height), the largest of that shape inside the space its slot gives it; `fit` then says how the photo sits in it. Not on the cover, which always runs to the edges. Absent: on a slide of one or two, the photo's own shape; in the grid, the whole cell; on a templated Zine's page, the template's box.",
+          "description": "Reshape the photo's frame (width:height), the largest of that shape inside the space its slot gives it; `fit` then says how the photo sits in it. Not on the cover, which always runs to the edges. Absent: on a slide of one or two, the photo's own shape; in the grid, the whole cell; ignored on a 'full' page; on a templated Zine's page, the template's box.",
           "knownValues": [
             "1:1",
             "4:5",
@@ -118,13 +118,13 @@
           "type": "integer",
           "maximum": 1000,
           "minimum": 0,
-          "description": "Horizontal focal point under 'fill', in thousandths (ATProto has no floats). 0 is the left edge; absent means 500."
+          "description": "Horizontal focal point under 'fill', in thousandths (ATProto has no floats). 0 is the left edge; absent means 500. On a 'full' page also under 'contain': where the photo sits in the space it leaves."
         },
         "focalY": {
           "type": "integer",
           "maximum": 1000,
           "minimum": 0,
-          "description": "Vertical focal point under 'fill', in thousandths. 0 is the top; absent means 500."
+          "description": "Vertical focal point under 'fill', in thousandths. 0 is the top; absent means 500. On a 'full' page also under 'contain'."
         }
       },
       "description": "How one photo sits in its slot. Every field is optional."
@@ -172,7 +172,7 @@
         "layout": {
           "type": "string",
           "maxLength": 32,
-          "description": "The arrangement within the kind. A Zine's cover: 'square' (a square photo over the title), 'framed' (the title on a photo with a margin), 'bottom' or 'top' (the photo to the edges, the title at its foot or head; 'bottom' when absent), or a template, which also names the Zine's template and so how its other slides are drawn: 'band' (Portraits: the title on a band across a photo to the edges), 'band-framed' (Vistas: the title on a band under a framed photo), 'side-band' (Reportage: the title up a band on the left of a photo to the edges), 'inset' (People: a large title over the foot of a photo set in), 'script' (Meow: a script title low on a photo to the edges), 'noir' (Chiaroscuro: a title in boxes over the left edge of a framed photo), 'shapes' (the title up a band beside three photos), 'yellowcab' (a large title in the accent over a photo to the edges, the byline on an arrow). 'type', 'pair' and 'poster' are earlier templates, now drawn as 'bottom'. A template's words are in `cover`. A reader that does not know a template draws 'bottom'. 'photoText': the photo's shape, width to height ('3:2' when absent). 'three' in a templated Zine: 'stack' (one over another, the default) or 'mixed' (two side by side over one). 'text' in a templated Zine: 'plain' sets the heading in the text's colour rather than the template's. Ignored elsewhere.",
+          "description": "The arrangement within the kind. A Zine's cover: 'square' (a square photo over the title), 'framed' (the title on a photo with a margin), 'bottom' or 'top' (the photo to the edges, the title at its foot or head; 'bottom' when absent), or a template, which also names the Zine's template and so how its other slides are drawn: 'band' (Portraits: the title on a band across a photo to the edges), 'band-framed' (Vistas: the title on a band under a framed photo), 'side-band' (Reportage: the title up a band on the left of a photo to the edges), 'inset' (People: a large title over the foot of a photo set in), 'script' (Meow: a script title low on a photo to the edges), 'noir' (Chiaroscuro: a title in boxes over the left edge of a framed photo), 'shapes' (the title up a band beside three photos), 'yellowcab' (a large title in the accent over a photo to the edges, the byline on an arrow), 'scrapbook' (the title on a torn strip of paper across a photo to the edges), 'stories' (words alone, no photo). 'type', 'pair' and 'poster' are earlier templates, now drawn as 'bottom'. A template's words are in `cover`. A reader that does not know a template draws 'bottom'. 'photoText': the photo's shape, width to height ('3:2' when absent). 'one' in a templated Zine: 'full' (the photo's frame is the whole page, no margins, its lines not shown). 'three' in a templated Zine: 'stack' (one over another, the default) or 'mixed' (two side by side over one). 'text' in a templated Zine: 'plain' sets the heading in the text's colour rather than the template's. Ignored elsewhere.",
           "knownValues": [
             "square",
             "framed",
@@ -186,6 +186,8 @@
             "noir",
             "shapes",
             "yellowcab",
+            "scrapbook",
+            "stories",
             "type",
             "pair",
             "poster",
@@ -196,6 +198,7 @@
             "5:4",
             "1:1",
             "7:8",
+            "full",
             "stack",
             "mixed",
             "plain"
@@ -281,12 +284,10 @@
         "ratio": {
           "type": "string",
           "maxLength": 16,
-          "description": "The page's shape, width to height: 'a' an A-series sheet (absent means 'a'), or '3:4', '4:5' or '1:1'.",
+          "description": "The page's shape, width to height: '3:4', or 'a' for an A-series sheet, which only older Zines have (absent means 'a').",
           "knownValues": [
             "a",
-            "3:4",
-            "4:5",
-            "1:1"
+            "3:4"
           ]
         },
         "motion": {
@@ -301,10 +302,11 @@
         "bodyFont": {
           "type": "string",
           "maxLength": 64,
-          "description": "The face of running text: 'sans' is Inter, 'serif' Noto Serif.",
+          "description": "The face of running text: 'sans' is Roboto, 'serif' Noto Serif, 'hand' a handwritten one.",
           "knownValues": [
             "sans",
-            "serif"
+            "serif",
+            "hand"
           ]
         },
         "pageColor": {
@@ -323,7 +325,10 @@
           "description": "The face of the title and headings.",
           "knownValues": [
             "gravitas-one",
+            "abril-fatface",
+            "roboto-black",
             "pacifico",
+            "barriecito",
             "sen",
             "noto-serif-display",
             "noto-serif",
@@ -408,12 +413,13 @@
         "role": {
           "type": "string",
           "maxLength": 32,
-          "description": "The part recolored: 'ground' the page, 'title', 'text' the smaller words, 'accent' a rule or issue mark.",
+          "description": "The part recolored: 'ground' the page, 'title', 'text' the smaller words, 'accent' a rule or issue mark, 'band' the band under the title.",
           "knownValues": [
             "ground",
             "title",
             "text",
-            "accent"
+            "accent",
+            "band"
           ]
         },
         "color": {
@@ -442,13 +448,13 @@
             "type": "ref"
           },
           "maxLength": 8,
-          "description": "Colors the author picked, on earlier covers. A templated cover now takes its template's colors and the Zine's page and accent; these are not written."
+          "description": "Colors the author picked for parts of the cover. A templated cover takes its template's colors and the Zine's page and accent, except 'band': the band under the title on 'side-band', the torn paper on 'scrapbook'. The other roles are from earlier covers and are no longer written."
         },
         "titleTop": {
           "type": "integer",
           "maximum": 1600,
           "minimum": 0,
-          "description": "On a cover whose title can be moved ('band' with the words above and below its band, 'noir'): the title's top, in 1600ths of the page's height. Absent: the template's place. Zeens keeps it where everything still fits on the page."
+          "description": "On a cover whose title can be moved ('band' with the words above and below its band, 'noir', 'scrapbook' with its paper and the words above and below it): the title's top, or its band's or paper's, in 1600ths of the page's height. Absent: the template's place. Zeens keeps it where everything still fits on the page."
         }
       },
       "description": "What the author put into a cover template. The template itself (where each part sits) is Zeens', not the record's."

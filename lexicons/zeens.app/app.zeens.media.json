@@ -83,6 +83,10 @@
           "monochrome": {
             "type": "boolean"
           },
+          "app.zeens.v": {
+            "type": "integer",
+            "description": "Zeens marker, identifying the record as written by Zeens."
+          },
           "aspectRatio": {
             "ref": "#aspectRatio",
             "type": "ref"

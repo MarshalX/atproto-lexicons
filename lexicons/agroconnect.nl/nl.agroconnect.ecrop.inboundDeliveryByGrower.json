@@ -25,14 +25,20 @@
             "ref": "nl.agroconnect.ecrop.defs#productDetails",
             "type": "ref"
           },
+          "productionLocation": {
+            "description": "AT-URI of the nl.agroconnect.ecrop.productionLocation record of the grower at which the product is delivered. Set this, location (a copy of the production location's details), or both: a writer that cannot read the farm's records, such as a supplier, writes location.",
+            "format": "at-uri",
+            "type": "string"
+          },
           "quantity": {
             "description": "Quantity of the product delivered to the grower.",
             "ref": "nl.agroconnect.ecrop.defs#measureType",
             "type": "ref"
           },
           "supplier": {
-            "ref": "nl.agroconnect.ecrop.defs#supplierDetails",
-            "type": "ref"
+            "description": "AT-URI of the nl.agroconnect.ecrop.supplier record of the grower for the supplier that delivered the product. Replaces the OpenAPI copy of the supplier's details.",
+            "format": "at-uri",
+            "type": "string"
           },
           "thirdPartyIds": {
             "description": "List of alternative identifiers (\\\"AKA, also-know-as\\\") with which the inbound delivery is identified by third parties.",
@@ -45,7 +51,6 @@
           "dateOfDelivery",
           "quantity",
           "product",
-          "location",
           "supplier",
           "grower"
         ],

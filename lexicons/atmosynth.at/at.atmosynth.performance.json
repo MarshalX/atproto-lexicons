@@ -11,7 +11,7 @@
         "tick": {
           "type": "string",
           "maxLength": 32,
-          "description": "How far it had reached, 96 to the beat, as decimal text, since a loop is rarely caught on a whole tick. For a sequencer playing a loop of its own, the tick of its pattern; for anything else, ticks from its downbeat: an arranger's from its song's first beat, an automation block's into its lane, a scenes block's from the downbeat its lines are counted from, and a sequencer an arranger or a scenes block chooses the loops of from its own."
+          "description": "How far it had reached, 96 to the beat, as decimal text, since a loop is rarely caught on a whole tick. For a sequencer playing a loop of its own, the tick of its pattern; for anything else, ticks from its downbeat: an arranger's from its song's first beat, an automation block's into its lane, a scenes block's from the downbeat its lines are counted from, a sample pad's from its loop's own top, and a sequencer an arranger or a scenes block chooses the loops of from its own."
         },
         "scene": {
           "type": "integer",
@@ -27,7 +27,7 @@
           "type": "string",
           "maxLength": 64,
           "minLength": 1,
-          "description": "What is playing, by its instance id in the patch: a sequencer, an arranger, a scenes block or an automation block."
+          "description": "What is playing, by its instance id in the patch: a sequencer, an arranger, a scenes block or an automation block, or a sample pad that is a loop as `<instanceId>/<node id>`."
         }
       },
       "description": "One thing on the transport, playing: a sequencer's loop, an arranger's song, a scenes block, or an automation block's lane."
@@ -276,7 +276,7 @@
           "type": "string",
           "maxLength": 64,
           "minLength": 1,
-          "description": "The sequencer, arranger, scenes block or automation block. Optional: absent is everything on the transport in the patch."
+          "description": "The sequencer, arranger, scenes block or automation block, or a sample pad that is a loop as `<instanceId>/<node id>`. Optional: absent is everything on the transport in the patch."
         }
       },
       "description": "Something on the transport starting, or everything: a sequencer's loop, an arranger's song, a scenes block or an automation block's lane. The moment is when it was heard to start, not when it was asked for."
@@ -288,7 +288,7 @@
           "type": "string",
           "maxLength": 64,
           "minLength": 1,
-          "description": "The sequencer, arranger, scenes block or automation block. Optional: absent is everything on the transport in the patch."
+          "description": "The sequencer, arranger, scenes block or automation block, or a sample pad that is a loop as `<instanceId>/<node id>`. Optional: absent is everything on the transport in the patch."
         }
       },
       "description": "Something on the transport stopping, or everything."
