@@ -35,6 +35,10 @@
             "type": "string",
             "format": "datetime"
           },
+          "originBot": {
+            "type": "boolean",
+            "description": "True when the trusted bridge reports an automated account on its home instance. Display only; does not register an aggregator."
+          },
           "originUrl": {
             "type": "string",
             "format": "uri",

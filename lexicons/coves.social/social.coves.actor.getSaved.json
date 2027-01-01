@@ -1,0 +1,175 @@
+{
+  "id": "social.coves.actor.getSaved",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "ConsentRequired",
+          "description": "The owner has not enabled saves on this instance, or its grant is no longer usable."
+        },
+        {
+          "name": "UnsupportedProvider",
+          "description": "The owner's PDS does not support private Spaces."
+        },
+        {
+          "name": "InvalidRequest",
+          "description": "The filter or page limit is invalid."
+        },
+        {
+          "name": "InvalidCursor",
+          "description": "The cursor is malformed, expired or was issued for another owner, filter or enrollment."
+        },
+        {
+          "name": "TemporarilyUnavailable",
+          "description": "The library cannot be read right now; retry later."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "#output",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "Opaque cursor from a previous page with the same filter. It never confers permission."
+          },
+          "filter": {
+            "enum": [
+              "all",
+              "posts",
+              "comments"
+            ],
+            "type": "string",
+            "default": "all"
+          }
+        }
+      },
+      "description": "List the authenticated owner's saved posts and comments, most recent save first, one item per subject. Requires the owner's session; there is no actor parameter. Items whose target is hidden or gone stay listed as unavailable."
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "items",
+        "syncState"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "ref": "#savedItem",
+            "type": "ref"
+          }
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "With ready, invalid-records is a non-retryable warning. Valid items and empty-library checks remain authoritative. With delayed or failed, absence is not authoritative. Never a raw provider error.",
+          "knownValues": [
+            "invalid-records",
+            "provider-unavailable"
+          ]
+        },
+        "retryable": {
+          "type": "boolean",
+          "description": "Whether the client may offer a retry for a delayed or failed state."
+        },
+        "syncState": {
+          "enum": [
+            "syncing",
+            "ready",
+            "delayed",
+            "failed"
+          ],
+          "type": "string",
+          "description": "syncing while import or verification prevents display; ready when all valid bookmarks are current, even if malformed records were skipped; delayed when pending changes, unverified rejections or identity conflicts make absence uncertain; failed when sync must recover before display."
+        }
+      }
+    },
+    "savedItem": {
+      "type": "object",
+      "required": [
+        "subject",
+        "savedAt",
+        "saveVersion",
+        "view"
+      ],
+      "properties": {
+        "view": {
+          "refs": [
+            "#savedPost",
+            "#savedComment",
+            "#unavailableItem"
+          ],
+          "type": "union"
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "The earliest valid save time among the subject's surviving saves."
+        },
+        "subject": {
+          "ref": "social.coves.feed.bookmark#subject",
+          "type": "ref"
+        },
+        "saveVersion": {
+          "ref": "social.coves.feed.bookmark#saveVersion",
+          "type": "ref"
+        }
+      }
+    },
+    "savedPost": {
+      "type": "object",
+      "required": [
+        "post"
+      ],
+      "properties": {
+        "post": {
+          "ref": "social.coves.community.post.defs#postView",
+          "type": "ref"
+        }
+      }
+    },
+    "savedComment": {
+      "type": "object",
+      "required": [
+        "comment",
+        "root"
+      ],
+      "properties": {
+        "root": {
+          "ref": "social.coves.community.post.defs#postView",
+          "type": "ref"
+        },
+        "comment": {
+          "ref": "social.coves.community.comment.defs#commentView",
+          "type": "ref"
+        }
+      },
+      "description": "A saved comment with the visible root post of its thread."
+    },
+    "unavailableItem": {
+      "type": "object",
+      "properties": {},
+      "description": "The saved target, or its thread root, is hidden, private, removed or not indexed. Carries no content; the item can still be unsaved."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

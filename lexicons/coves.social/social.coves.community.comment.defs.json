@@ -265,6 +265,10 @@
             "down"
           ]
         },
+        "saved": {
+          "type": "boolean",
+          "description": "Whether the viewer has saved this comment. Omitted when unknown or not authorized."
+        },
         "voteUri": {
           "type": "string",
           "format": "at-uri",
@@ -283,6 +287,11 @@
             ]
           },
           "description": "Moderation actions the viewer may take on this comment, using the modlog action tokens: remove plus label, or remove plus retract-label when this instance's nsfw label is active, on a live comment; restore on a comment this instance removed. Omitted when there are none."
+        },
+        "saveVersion": {
+          "ref": "social.coves.feed.bookmark#saveVersion",
+          "type": "ref",
+          "description": "Opaque version of the viewer's current save, present only when saved is true."
         },
         "communityModeration": {
           "type": "array",

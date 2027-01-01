@@ -24,7 +24,7 @@
             },
             "cursor": {
               "type": "string",
-              "description": "Present on a full page: pass it back as cursor to read the next one, which may be empty."
+              "description": "Present when more notes may follow: pass it back as cursor to read the next page, which may be empty."
             }
           }
         },
@@ -44,11 +44,16 @@
           "limit": {
             "type": "integer",
             "default": 50,
-            "maximum": 100,
+            "maximum": 1000,
             "minimum": 1
           },
           "cursor": {
             "type": "string"
+          },
+          "includeContent": {
+            "type": "boolean",
+            "default": false,
+            "description": "Give each note its content. A page may then end before limit, with a cursor."
           },
           "includeDeleted": {
             "type": "boolean",
@@ -57,7 +62,7 @@
           }
         }
       },
-      "description": "List a wiki's notes, each with its head revision. A private wiki needs a service-auth token from a DID that may read it. Compare latestRevisionUri with what you hold, then call getNote for the notes that changed."
+      "description": "List a wiki's notes, each with its head revision. A private wiki needs a service-auth token from a DID that may read it. Compare latestRevisionUri with what you hold, then call getNote for the notes that changed, or list with includeContent to read them all."
     },
     "noteView": {
       "type": "object",
@@ -87,6 +92,10 @@
             "live",
             "deleted"
           ]
+        },
+        "content": {
+          "type": "string",
+          "description": "The note's body at latestRevisionUri, the same text getNote returns. Present with includeContent, except on a deleted note."
         },
         "updatedAt": {
           "type": "string",

@@ -428,13 +428,13 @@
     {
       "domain": "coves.social",
       "status": "full",
-      "lexicons": 123,
-      "generated": 123,
+      "lexicons": 131,
+      "generated": 131,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 17,
-        "query": 43,
-        "procedure": 49,
+        "record": 18,
+        "query": 47,
+        "procedure": 51,
         "subscription": 0
       },
       "skipped_lexicons": [],
@@ -444,11 +444,11 @@
     {
       "domain": "craftsky.social",
       "status": "full",
-      "lexicons": 18,
-      "generated": 18,
+      "lexicons": 19,
+      "generated": 19,
       "provided_by_sdk": 0,
       "kinds": {
-        "record": 6,
+        "record": 7,
         "query": 0,
         "procedure": 0,
         "subscription": 0

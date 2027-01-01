@@ -2,7 +2,7 @@
   "id": "actor.rpg.sprite",
   "defs": {
     "main": {
-      "key": "literal:self",
+      "key": "any",
       "type": "record",
       "record": {
         "type": "object",
@@ -58,8 +58,13 @@
           "origin": {
             "type": "string",
             "maxLength": 32,
-            "description": "Optional tag indicating how this sprite was generated. Known values: 'minecraft' (converted from a Minecraft skin via the rpg.actor Minecraft Spriter).",
+            "description": "Optional tag indicating where this sprite came from. Set to 'rpg.actor' by the Character Creator. A domain (e.g. 'cozysky.quest') names the site that made it. Known values: 'minecraft' (converted from a Minecraft skin via the rpg.actor Minecraft Spriter).",
             "maxGraphemes": 32
+          },
+          "outfit": {
+            "type": "string",
+            "format": "record-key",
+            "description": "On \"self\" only: the record key of the saved wardrobe look being worn. A hint that applies only while that record has the same spriteSheet."
           },
           "source": {
             "type": "string",
@@ -71,6 +76,11 @@
             "maximum": 16,
             "minimum": 1,
             "description": "Number of columns per animation cycle"
+          },
+          "backdrop": {
+            "ref": "#backdrop",
+            "type": "ref",
+            "description": "Backdrop shown behind the sprite preview. New sprites use a randomized daytime, sunrise, sunset, or twilight backdrop. Omission identifies a legacy record; older records used a spriteBackdrop string."
           },
           "colorway": {
             "ref": "#colorway",
@@ -168,7 +178,7 @@
           },
           "spriteBackdrop": {
             "type": "string",
-            "description": "Backdrop shown behind the sprite preview. New sprites use a randomized daytime, sunrise, sunset, or twilight backdrop. Omission identifies a legacy default that is migrated when its owner opens the profile; an explicit default remains a user choice.",
+            "description": "Deprecated: read and write \"backdrop\". Older records name their backdrop here.",
             "knownValues": [
               "default",
               "clear",
@@ -185,7 +195,7 @@
           }
         }
       },
-      "description": "A user's RPG character sprite. Single-record user asset stored on the user's PDS."
+      "description": "A sprite sheet for an RPG character. \"self\" is the character. Saved wardrobe looks use TID record keys and carry their name in \"name\", so renaming never breaks a reference. Other apps may keep their own keys."
     },
     "anchor": {
       "type": "object",
@@ -205,6 +215,58 @@
           "minimum": 0
         }
       }
+    },
+    "backdrop": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Scene to draw. \"color\" uses color1; \"gradient\" runs from color1 to color2. Consumers that don't know a type may show their default.",
+          "knownValues": [
+            "greybox",
+            "color",
+            "gradient",
+            "daytime",
+            "sunrise",
+            "sunset",
+            "twilight",
+            "night",
+            "overcast",
+            "snowday",
+            "storm",
+            "skybox",
+            "void"
+          ]
+        },
+        "color1": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "#rrggbb."
+        },
+        "color2": {
+          "type": "string",
+          "maxLength": 7,
+          "description": "#rrggbb."
+        },
+        "direction": {
+          "type": "string",
+          "description": "Gradient direction; defaults to down.",
+          "knownValues": [
+            "up",
+            "up-right",
+            "right",
+            "down-right",
+            "down",
+            "down-left",
+            "left",
+            "up-left"
+          ]
+        }
+      },
+      "description": "Colors and direction may be kept alongside a preset type so a custom choice can be restored."
     },
     "colorway": {
       "type": "object",

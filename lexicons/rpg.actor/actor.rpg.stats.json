@@ -70,6 +70,11 @@
             "maxLength": 100,
             "description": "Per-system rkey envelope: the system identifier for this record (e.g. 'dcc', 'fashionista')."
           },
+          "gameUri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Optional record describing the game or system these stats belong to: a games.atmosphere.define or games.gamesgamesgamesgames.game record. Other record types may be supported later. Keep it when rewriting the record."
+          },
           "reverie": {
             "ref": "#reverieStats",
             "type": "ref",

@@ -33,7 +33,7 @@
         },
         "aggregator": {
           "type": "boolean",
-          "description": "True when this account has a registered aggregator service declaration (social.coves.aggregator.service). Clients may show it as an automated account."
+          "description": "Automated account badge for a registered aggregator or a bot reported by a trusted bridge. Display only, not proof of registration."
         },
         "displayName": {
           "type": "string",
@@ -177,7 +177,7 @@
         },
         "aggregator": {
           "type": "boolean",
-          "description": "True when this account has a registered aggregator service declaration (social.coves.aggregator.service). Clients may show it as an automated account."
+          "description": "Automated account badge for a registered aggregator or a bot reported by a trusted bridge. Display only, not proof of registration."
         },
         "description": {
           "type": "string",

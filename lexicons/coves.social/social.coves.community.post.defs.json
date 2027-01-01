@@ -164,7 +164,7 @@
         },
         "aggregator": {
           "type": "boolean",
-          "description": "True when this account has a registered aggregator service declaration (social.coves.aggregator.service). Clients may show it as an automated account."
+          "description": "Automated account badge for a registered aggregator or a bot reported by a trusted bridge. Display only, not proof of registration."
         },
         "reputation": {
           "type": "integer",
@@ -296,6 +296,11 @@
             ]
           },
           "description": "Moderation actions the viewer may take on this post, using the modlog action tokens. Omitted when there are none."
+        },
+        "saveVersion": {
+          "ref": "social.coves.feed.bookmark#saveVersion",
+          "type": "ref",
+          "description": "Opaque version of the viewer's current save, present only when saved is true."
         },
         "communityModeration": {
           "type": "array",
