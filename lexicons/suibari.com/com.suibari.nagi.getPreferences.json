@@ -38,7 +38,7 @@
             "adventRead": {
               "ref": "#adventRead",
               "type": "ref",
-              "description": "今年のアドベントカレンダーの既読と、開封演出を見終えた自分のカードの日。"
+              "description": "直近の回（1月のうちは前年）のアドベントカレンダーの既読と、開封演出を見終えた自分のカードの日。"
             },
             "replyLength": {
               "type": "string",

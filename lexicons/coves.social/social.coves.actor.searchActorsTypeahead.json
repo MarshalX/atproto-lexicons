@@ -1,0 +1,58 @@
+{
+  "id": "social.coves.actor.searchActorsTypeahead",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "InvalidRequest",
+          "description": "q is missing or blank, contains a NUL character or invalid UTF-8, or a parameter is out of range."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "#output",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "q"
+        ],
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Search query. Surrounding spaces, bidirectional control characters and one leading @ are ignored, and matching is case-insensitive."
+          },
+          "limit": {
+            "type": "integer",
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1
+          }
+        }
+      },
+      "description": "Find accounts for typeahead, as searchActors matches and ranks them, without pagination."
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "actors"
+      ],
+      "properties": {
+        "actors": {
+          "type": "array",
+          "items": {
+            "ref": "social.coves.actor.defs#profileView",
+            "type": "ref"
+          }
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -2427,7 +2427,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.actor.defs": {
-        "cid": "bafyreigvtcyvd7dmmo6w5dwsndhyidhu7zwxx4n3cdkiwsoolkttpundju",
+        "cid": "bafyreihtavlhw2c5li4dvhx4u447q3n5uvfv4vdwrhmoeo3njfpkfrhdn4",
         "did": "did:web:coves.social"
       },
       "social.coves.actor.dismissBlueskyProfileImport": {
@@ -2462,6 +2462,10 @@
         "cid": "bafyreigj2kl6u2g6yw2hpm37luerkq2f734ysxrhc2enuxrfyubjxg5jnu",
         "did": "did:web:coves.social"
       },
+      "social.coves.actor.getSaved": {
+        "cid": "bafyreidzx6gsk6xhe2ly6sglfa6yvskhrbcd6wz5h43yb4wcuvs4sbmjxy",
+        "did": "did:web:coves.social"
+      },
       "social.coves.actor.getViewerAuthority": {
         "cid": "bafyreidmpejlerrchmvghchp5vnq7q7wcoq62ksjxlganptnz7l4amrx6m",
         "did": "did:web:coves.social"
@@ -2471,11 +2475,19 @@
         "did": "did:web:coves.social"
       },
       "social.coves.actor.profile": {
-        "cid": "bafyreihj3cbdfmueau37znkr3agpkdcbgbqbnf5gau7x65x6nbwl6astxa",
+        "cid": "bafyreib67vuugr66aiflnrrhdcdlesumt5gsvnwwp3uahr6t4tzsl6x3am",
         "did": "did:web:coves.social"
       },
       "social.coves.actor.requestEmailVerification": {
         "cid": "bafyreiayt3yzmp36xcphjbuifyshr4dxkpbyq3jravyiultll4txjy67he",
+        "did": "did:web:coves.social"
+      },
+      "social.coves.actor.searchActors": {
+        "cid": "bafyreigwx6vkz7d2yjkk6iukj2jnfkrql4mifltgv6ewmauvu7hudwbsja",
+        "did": "did:web:coves.social"
+      },
+      "social.coves.actor.searchActorsTypeahead": {
+        "cid": "bafyreigchjzcs2bfmacknnvvp23wlhhpt2lsxb456gmg3gjisn5jcepeoy",
         "did": "did:web:coves.social"
       },
       "social.coves.actor.signup": {
@@ -2563,7 +2575,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.comment.defs": {
-        "cid": "bafyreigwfolh76iaa56kwasnii5d244xaaxlvsewk2jetfgwiru5wukqq4",
+        "cid": "bafyreigs3llqcjnrwal36qfqzeqoquuszyrabj5q6onlauvipwoit4a4pm",
         "did": "did:web:coves.social"
       },
       "social.coves.community.comment.delete": {
@@ -2663,7 +2675,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.post.defs": {
-        "cid": "bafyreiaowtvmc52vlz2teg3ppoivth4p7lgdjmmchwm7edwdj2r3coknmq",
+        "cid": "bafyreiccsomvalu6dzu4gcn3rjnb7zeyjbsu3cl2t7hgaxynqgqkwq3yzy",
         "did": "did:web:coves.social"
       },
       "social.coves.community.post.delete": {
@@ -2719,7 +2731,7 @@
         "did": "did:web:coves.social"
       },
       "social.coves.community.search": {
-        "cid": "bafyreibpb5brtxflc4oor2cdkmjvpop52sviynd75dl575sqvkucfwcdkq",
+        "cid": "bafyreifimdgzqmv2ztufc6uyaqfw62yhfziwqvxin37bcg77olgk7vspry",
         "did": "did:web:coves.social"
       },
       "social.coves.community.subscribe": {
@@ -2766,6 +2778,18 @@
         "cid": "bafyreiezy4gpe4ynoehb4wkhphrgaetbhd3tkwgwt6ujzkndt3gazalkjy",
         "did": "did:web:coves.social"
       },
+      "social.coves.feed.bookmark": {
+        "cid": "bafyreig2bxvii3lfeohh4ucbdbf2xvjphjfnhnj6scbwhxk6vu2xgjh2fe",
+        "did": "did:web:coves.social"
+      },
+      "social.coves.feed.bookmark.create": {
+        "cid": "bafyreifd3bbdhygh4nroutx6qxmbygemkyqmbosyykvq3wnpdktln64p7u",
+        "did": "did:web:coves.social"
+      },
+      "social.coves.feed.bookmark.delete": {
+        "cid": "bafyreignjo42ohi3qn6tv2upyzrfwvum5yttjpfwtxbvclngzcaro4p634",
+        "did": "did:web:coves.social"
+      },
       "social.coves.feed.defs": {
         "cid": "bafyreifdhyjmousteve3lpyjfcan2p65pks3zanhaw7d7q6wryxtx7aypu",
         "did": "did:web:coves.social"
@@ -2800,6 +2824,14 @@
       },
       "social.coves.feed.getTimeline": {
         "cid": "bafyreidcrehlbqnurtmfp3rargdhy2bqjqicdipt3546f5fwjm3e2ltgku",
+        "did": "did:web:coves.social"
+      },
+      "social.coves.feed.saves": {
+        "cid": "bafyreief3oep5us3zohlxc7h6q52lcz3lhj7sudyj2m3wu4xlf3y7qsrhi",
+        "did": "did:web:coves.social"
+      },
+      "social.coves.feed.searchComments": {
+        "cid": "bafyreiajndvv4xaorfmh6k33rjnba34znkx2yxecgqyl7yodmvyykq7qly",
         "did": "did:web:coves.social"
       },
       "social.coves.feed.searchPosts": {
@@ -2913,7 +2945,7 @@
         "did": "did:plc:lmmx63zcns6gewgxqfdt4kof"
       },
       "social.craftsky.authFull": {
-        "cid": "bafyreihashx46tgexf62abstnvdk3w5ahg333rnagcb6m3gyv6uumlgone",
+        "cid": "bafyreifu3gprxyhqnjpcarj5umiek7lkwky4n6sxioa7z4wizs7duljp74",
         "did": "did:plc:lmmx63zcns6gewgxqfdt4kof"
       },
       "social.craftsky.business.defs": {
@@ -2942,6 +2974,10 @@
       },
       "social.craftsky.feed.repost": {
         "cid": "bafyreigjui4pohpzasjeupjdvx3rtx435qz6tes7whtjrzd7lj4zvdmyfm",
+        "did": "did:plc:lmmx63zcns6gewgxqfdt4kof"
+      },
+      "social.craftsky.project.collection": {
+        "cid": "bafyreihku7477yql36ochghfaahrfkdxe2ychnlbmz5syt273j33ubrslm",
         "did": "did:plc:lmmx63zcns6gewgxqfdt4kof"
       },
       "social.craftsky.project.crochet": {
@@ -6717,7 +6753,7 @@
         "did": "did:plc:xfs42pjf3n7imvgrdrp7xvez"
       },
       "wiki.lichen.listNotes": {
-        "cid": "bafyreibdjmemp72itxdyaksxeaqpjum5ldxhbftffjs5irhmxkhmi6qzpe",
+        "cid": "bafyreiclbaugsh5qbddjlv6jsfnfh5qpmrdcnrdskty4nflwg3u3npyyu4",
         "did": "did:plc:xfs42pjf3n7imvgrdrp7xvez"
       },
       "wiki.lichen.listWikis": {
@@ -8416,11 +8452,11 @@
         "did": "did:plc:kwgllf365cwmxbnxitx4pjdj"
       },
       "actor.rpg.sprite": {
-        "cid": "bafyreiamptvuf5jhcwpqv3ipu4vkak5dh2nsp5ot75bmvhxeredr5ev2zq",
+        "cid": "bafyreiedgsiz3rgaugu46nru6ynxyq6fogxnfm2dirmqb7su64hb57m37i",
         "did": "did:plc:kwgllf365cwmxbnxitx4pjdj"
       },
       "actor.rpg.stats": {
-        "cid": "bafyreigxs4i4cwto2wzbq4aq3nu2eqgohvdnnxtnw7fnfbyxvv22cfrjve",
+        "cid": "bafyreig27gdlrgegdpg5rvt4f7jhzxsevextyyaolxn6jds2iyrkzsxasa",
         "did": "did:plc:kwgllf365cwmxbnxitx4pjdj"
       }
     },
@@ -10280,7 +10316,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getAdventCalendar": {
-        "cid": "bafyreiff2hlbe3et5ky7knr4ikt3agy3p37kvxvtdosilmx3glmcdpuqpu",
+        "cid": "bafyreic3ncfxawuymmw5nvlalmc4xctxyms7nfvzt742pimvarwy6h5ama",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getAdventPresent": {
@@ -10452,7 +10488,7 @@
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getPreferences": {
-        "cid": "bafyreicd7r3cbznccehz5bmsesvsbcyolni3i2toggliiuk7a7hxexfn4u",
+        "cid": "bafyreifrewgggxn7adkfysbzlujnyywynyklhjhhao7h63ltmyo2zl7bxi",
         "did": "did:plc:uixgxpiqf4i63p6rgpu7ytmx"
       },
       "com.suibari.nagi.getPrivateList": {
@@ -12350,8 +12386,8 @@
     "cocore.dev": "2026-11-13",
     "colibri.social": "2026-12-26",
     "cosmik.network": "2026-11-13",
-    "coves.social": "2026-12-10",
-    "craftsky.social": "2026-11-13",
+    "coves.social": "2027-01-01",
+    "craftsky.social": "2027-01-01",
     "currents.is": "2026-11-13",
     "dailygame.space": "2026-12-27",
     "delve.town": "2026-12-24",
@@ -12371,7 +12407,7 @@
     "knotless.dev": "2026-12-28",
     "leaflet.pub": "2026-12-15",
     "lexicon.community": "2026-12-20",
-    "lichen.wiki": "2026-12-21",
+    "lichen.wiki": "2027-01-01",
     "linkedclaims.com": "2026-11-13",
     "logue.is": "2026-12-11",
     "margin.at": "2026-11-13",
@@ -12395,7 +12431,7 @@
     "rcape.org": "2026-11-13",
     "release.software": "2026-12-15",
     "rocksky.app": "2026-11-29",
-    "rpg.actor": "2026-12-21",
+    "rpg.actor": "2027-01-01",
     "sensorthings.dev": "2026-11-13",
     "sequential.work": "2026-12-07",
     "shelf.cafe": "2026-11-13",
@@ -12407,7 +12443,7 @@
     "standard.site": "2026-11-13",
     "stream.place": "2026-12-30",
     "substratum.cloud": "2026-12-27",
-    "suibari.com": "2026-12-28",
+    "suibari.com": "2027-01-01",
     "sylvanus.garden": "2026-11-13",
     "syui.ai": "2026-12-25",
     "tangled.org": "2026-11-13",

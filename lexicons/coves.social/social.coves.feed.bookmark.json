@@ -1,0 +1,41 @@
+{
+  "id": "social.coves.feed.bookmark",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "createdAt"
+        ],
+        "properties": {
+          "subject": {
+            "ref": "#subject",
+            "type": "ref"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the save was made, in UTC."
+          }
+        }
+      },
+      "description": "An immutable private save of a post or comment, stored only in the owner's social.coves.feed.saves Space. Each save uses a fresh, never-reused TID key; records are never updated. Writers and readers enforce a DID-authority subject, fresh keys, immutability and the absence of content snapshots or target CIDs at runtime."
+    },
+    "subject": {
+      "type": "string",
+      "format": "at-uri",
+      "description": "AT URI of the saved post or comment. Its authority must be a DID, not a handle. Writers may create saves only for visible public social.coves.community.postv2 or social.coves.community.comment records. Imported legacy social.coves.community.post saves remain removable under their original URI."
+    },
+    "saveVersion": {
+      "type": "string",
+      "maxLength": 4096,
+      "minLength": 1,
+      "description": "Opaque version of the owner's observed save of a subject, issued by one AppView. Pass it back unchanged; never parse, compare or transfer it."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

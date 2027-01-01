@@ -36,6 +36,16 @@
             "maxLength": 500,
             "description": "Search query"
           },
+          "sort": {
+            "type": "string",
+            "default": "relevance",
+            "maxLength": 64,
+            "description": "Result order. relevance keeps the match tiers (exact name or display name, starts with, contains, description only) and orders by subscriber count inside each; popular orders every match by subscriber count. The cursor offset is valid only for the same q and sort.",
+            "knownValues": [
+              "relevance",
+              "popular"
+            ]
+          },
           "limit": {
             "type": "integer",
             "default": 50,

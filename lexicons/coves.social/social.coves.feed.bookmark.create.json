@@ -1,0 +1,81 @@
+{
+  "id": "social.coves.feed.bookmark.create",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "ref": "#input",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "ConsentRequired",
+          "description": "The owner has not enabled saves on this instance, or its grant is no longer usable."
+        },
+        {
+          "name": "UnsupportedProvider",
+          "description": "The owner's PDS does not support private Spaces."
+        },
+        {
+          "name": "InvalidRequest",
+          "description": "The request is malformed or missing the subject."
+        },
+        {
+          "name": "InvalidSubject",
+          "description": "The subject is not a visible public social.coves.community.postv2 or social.coves.community.comment record."
+        },
+        {
+          "name": "TemporarilyUnavailable",
+          "description": "The save was not attempted or definitely failed."
+        },
+        {
+          "name": "OutcomeUnknown",
+          "description": "The save may have been written. Do not automatically resend. Refresh the saved state and wait for a new user action."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "#output",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "description": "Privately save a visible public social.coves.community.postv2 or social.coves.community.comment record. Requires the owner's session; the Space and owner are derived server-side. Saving an already saved subject keeps it saved with its earliest valid surviving save date."
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "subject"
+      ],
+      "properties": {
+        "subject": {
+          "ref": "social.coves.feed.bookmark#subject",
+          "type": "ref"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "subject",
+        "saveVersion"
+      ],
+      "properties": {
+        "subject": {
+          "ref": "social.coves.feed.bookmark#subject",
+          "type": "ref"
+        },
+        "saveVersion": {
+          "ref": "social.coves.feed.bookmark#saveVersion",
+          "type": "ref"
+        }
+      },
+      "description": "The confirmed save."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -1,0 +1,120 @@
+{
+  "id": "social.craftsky.project.collection",
+  "defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "make"
+      ],
+      "properties": {
+        "make": {
+          "type": "string",
+          "format": "tid",
+          "description": "Original project post key in this repository's social.craftsky.feed.post collection."
+        },
+        "photo": {
+          "ref": "#photo",
+          "type": "ref"
+        }
+      }
+    },
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "createdAt",
+          "position",
+          "items"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 500,
+            "maxGraphemes": 50
+          },
+          "cover": {
+            "ref": "#cover",
+            "type": "ref"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "ref": "#item",
+              "type": "ref"
+            },
+            "maxLength": 200
+          },
+          "position": {
+            "type": "integer",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000,
+            "maxGraphemes": 500
+          }
+        }
+      },
+      "description": "Ordered selection of the maker’s own projects displayed on their profile."
+    },
+    "cover": {
+      "type": "object",
+      "required": [
+        "make",
+        "photo",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "maximum": 10000,
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "maximum": 10000,
+          "minimum": 0
+        },
+        "make": {
+          "type": "string",
+          "format": "tid",
+          "description": "Original project post key in this repository's social.craftsky.feed.post collection."
+        },
+        "photo": {
+          "ref": "#photo",
+          "type": "ref"
+        }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "required": [
+        "source",
+        "image"
+      ],
+      "properties": {
+        "image": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the selected image blob on the source post."
+        },
+        "source": {
+          "type": "string",
+          "format": "tid",
+          "description": "Source post key in this repository's social.craftsky.feed.post collection for this make."
+        }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

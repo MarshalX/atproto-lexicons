@@ -1,0 +1,108 @@
+{
+  "id": "social.coves.feed.searchComments",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [
+        {
+          "name": "InvalidRequest",
+          "description": "q is missing or blank, or a parameter is out of range."
+        },
+        {
+          "name": "InvalidCursor",
+          "description": "The cursor is malformed or was minted for a different query, community or sort."
+        },
+        {
+          "name": "CommunityNotFound",
+          "description": "The community parameter does not resolve to a community."
+        }
+      ],
+      "output": {
+        "schema": {
+          "ref": "#output",
+          "type": "ref"
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": [
+          "q"
+        ],
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Search query. Supports quoted phrases and -negation. A query with no searchable terms returns no results."
+          },
+          "sort": {
+            "type": "string",
+            "default": "relevance",
+            "maxLength": 64,
+            "knownValues": [
+              "relevance",
+              "new",
+              "top"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "default": 15,
+            "maximum": 50,
+            "minimum": 1
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "community": {
+            "type": "string",
+            "maxLength": 320,
+            "description": "Restrict results to comments under one community's posts: DID, handle, name@origin, or bare local name. Omit to search every community."
+          }
+        }
+      },
+      "description": "Full-text search over visible comments, across every community or restricted to one. Each result pairs the comment with the root post of its thread. Results honour the same deletion, moderation, admission and viewer-block rules as the comment thread and the post feeds; a signed-in viewer's blocks of the commenter, the root post's author and, without a community filter, the root post's community also apply."
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "comments"
+      ],
+      "properties": {
+        "cursor": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "ref": "#commentResult",
+            "type": "ref"
+          }
+        }
+      }
+    },
+    "commentResult": {
+      "type": "object",
+      "required": [
+        "comment",
+        "post"
+      ],
+      "properties": {
+        "post": {
+          "ref": "social.coves.community.post.defs#postView",
+          "type": "ref",
+          "description": "The root post of the comment's thread."
+        },
+        "comment": {
+          "ref": "social.coves.community.comment.defs#commentView",
+          "type": "ref"
+        }
+      },
+      "description": "A matching comment, with the root post of its thread."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
